@@ -1,0 +1,725 @@
+# Full-precision values of pdf, cdf and quantile, computed with mpmath at 50 digits from the formulas of the
+# distributions; the quantiles of discrete distributions are the smallest integer x with CDF(x) >= p. Columns: the
+# function, the arguments (d:<double> or i:<bigint>) and the value rounded to the nearest DOUBLE.
+dist_normal_pdf	d:0.0	d:1.0	d:-3.0	0.0044318484119380075
+dist_normal_cdf	d:0.0	d:1.0	d:-3.0	0.0013498980316300946
+dist_normal_pdf	d:0.0	d:1.0	d:-1.0	0.24197072451914334
+dist_normal_cdf	d:0.0	d:1.0	d:-1.0	0.15865525393145705
+dist_normal_pdf	d:0.0	d:1.0	d:0.3	0.3813878154605241
+dist_normal_cdf	d:0.0	d:1.0	d:0.3	0.6179114221889527
+dist_normal_pdf	d:0.0	d:1.0	d:2.0	0.05399096651318805
+dist_normal_cdf	d:0.0	d:1.0	d:2.0	0.9772498680518208
+dist_normal_quantile	d:0.0	d:1.0	d:1e-10	-6.361340902404057
+dist_normal_quantile	d:0.0	d:1.0	d:0.01	-2.326347874040841
+dist_normal_quantile	d:0.0	d:1.0	d:0.1	-1.2815515655446004
+dist_normal_quantile	d:0.0	d:1.0	d:0.5	0.0
+dist_normal_quantile	d:0.0	d:1.0	d:0.9	1.2815515655446006
+dist_normal_quantile	d:0.0	d:1.0	d:0.99	2.3263478740408408
+dist_normal_quantile	d:0.0	d:1.0	d:0.9999999990686774	6.009353565530744
+dist_normal_pdf	d:3.0	d:2.5	d:-4.5	0.0017727393647752028
+dist_normal_cdf	d:3.0	d:2.5	d:-4.5	0.0013498980316300946
+dist_normal_pdf	d:3.0	d:2.5	d:0.5	0.09678828980765734
+dist_normal_cdf	d:3.0	d:2.5	d:0.5	0.15865525393145705
+dist_normal_pdf	d:3.0	d:2.5	d:3.75	0.15255512618420963
+dist_normal_cdf	d:3.0	d:2.5	d:3.75	0.6179114221889527
+dist_normal_pdf	d:3.0	d:2.5	d:8.0	0.02159638660527522
+dist_normal_cdf	d:3.0	d:2.5	d:8.0	0.9772498680518208
+dist_normal_quantile	d:3.0	d:2.5	d:1e-10	-12.903352256010141
+dist_normal_quantile	d:3.0	d:2.5	d:0.01	-2.815869685102103
+dist_normal_quantile	d:3.0	d:2.5	d:0.1	-0.2038789138615011
+dist_normal_quantile	d:3.0	d:2.5	d:0.5	3.0
+dist_normal_quantile	d:3.0	d:2.5	d:0.9	6.203878913861502
+dist_normal_quantile	d:3.0	d:2.5	d:0.99	8.815869685102102
+dist_normal_quantile	d:3.0	d:2.5	d:0.9999999990686774	18.02338391382686
+dist_lognormal_pdf	d:0.0	d:1.0	d:0.2	0.5462678707581801
+dist_lognormal_cdf	d:0.0	d:1.0	d:0.2	0.05376031045166313
+dist_lognormal_pdf	d:0.0	d:1.0	d:1.0	0.3989422804014327
+dist_lognormal_cdf	d:0.0	d:1.0	d:1.0	0.5
+dist_lognormal_pdf	d:0.0	d:1.0	d:2.5	0.10487106688964982
+dist_lognormal_cdf	d:0.0	d:1.0	d:2.5	0.8202427861042146
+dist_lognormal_pdf	d:0.0	d:1.0	d:7.0	0.008581626313996366
+dist_lognormal_cdf	d:0.0	d:1.0	d:7.0	0.9741672331954079
+dist_lognormal_quantile	d:0.0	d:1.0	d:1e-10	0.0017270493538983824
+dist_lognormal_quantile	d:0.0	d:1.0	d:0.01	0.09765173307033596
+dist_lognormal_quantile	d:0.0	d:1.0	d:0.1	0.2776062418520098
+dist_lognormal_quantile	d:0.0	d:1.0	d:0.5	1.0
+dist_lognormal_quantile	d:0.0	d:1.0	d:0.9	3.6022244792791582
+dist_lognormal_quantile	d:0.0	d:1.0	d:0.99	10.240473656312131
+dist_lognormal_quantile	d:0.0	d:1.0	d:0.9999999990686774	407.2199941307471
+dist_lognormal_pdf	d:1.5	d:0.4	d:0.2	3.76598109296985e-13
+dist_lognormal_cdf	d:1.5	d:0.4	d:0.2	3.81447610916064e-15
+dist_lognormal_pdf	d:1.5	d:0.4	d:1.0	0.0008814892059186141
+dist_lognormal_cdf	d:1.5	d:0.4	d:1.0	8.841728520080394e-05
+dist_lognormal_pdf	d:1.5	d:0.4	d:2.5	0.13756240283836868
+dist_lognormal_cdf	d:1.5	d:0.4	d:2.5	0.07224496838991508
+dist_lognormal_pdf	d:1.5	d:0.4	d:7.0	0.07654166727966702
+dist_lognormal_cdf	d:1.5	d:0.4	d:7.0	0.8675266537765642
+dist_lognormal_quantile	d:1.5	d:0.4	d:1e-10	0.3518549152408914
+dist_lognormal_quantile	d:1.5	d:0.4	d:0.01	1.7673139478871676
+dist_lognormal_quantile	d:1.5	d:0.4	d:0.1	2.684190985936283
+dist_lognormal_quantile	d:1.5	d:0.4	d:0.5	4.4816890703380645
+dist_lognormal_quantile	d:1.5	d:0.4	d:0.9	7.482901562677575
+dist_lognormal_quantile	d:1.5	d:0.4	d:0.99	11.36500786812667
+dist_lognormal_quantile	d:1.5	d:0.4	d:0.9999999990686774	49.58763092961192
+dist_uniform_real_pdf	d:0.0	d:1.0	d:0.1	1.0
+dist_uniform_real_cdf	d:0.0	d:1.0	d:0.1	0.1
+dist_uniform_real_pdf	d:0.0	d:1.0	d:0.7	1.0
+dist_uniform_real_cdf	d:0.0	d:1.0	d:0.7	0.7
+dist_uniform_real_quantile	d:0.0	d:1.0	d:1e-10	1e-10
+dist_uniform_real_quantile	d:0.0	d:1.0	d:0.01	0.01
+dist_uniform_real_quantile	d:0.0	d:1.0	d:0.1	0.1
+dist_uniform_real_quantile	d:0.0	d:1.0	d:0.5	0.5
+dist_uniform_real_quantile	d:0.0	d:1.0	d:0.9	0.9
+dist_uniform_real_quantile	d:0.0	d:1.0	d:0.99	0.99
+dist_uniform_real_quantile	d:0.0	d:1.0	d:0.9999999990686774	0.9999999990686774
+dist_uniform_real_pdf	d:-2.0	d:5.0	d:-1.2999999999999998	0.14285714285714285
+dist_uniform_real_cdf	d:-2.0	d:5.0	d:-1.2999999999999998	0.10000000000000002
+dist_uniform_real_pdf	d:-2.0	d:5.0	d:2.8999999999999995	0.14285714285714285
+dist_uniform_real_cdf	d:-2.0	d:5.0	d:2.8999999999999995	0.7
+dist_uniform_real_quantile	d:-2.0	d:5.0	d:1e-10	-1.9999999993
+dist_uniform_real_quantile	d:-2.0	d:5.0	d:0.01	-1.93
+dist_uniform_real_quantile	d:-2.0	d:5.0	d:0.1	-1.3
+dist_uniform_real_quantile	d:-2.0	d:5.0	d:0.5	1.5
+dist_uniform_real_quantile	d:-2.0	d:5.0	d:0.9	4.3
+dist_uniform_real_quantile	d:-2.0	d:5.0	d:0.99	4.93
+dist_uniform_real_quantile	d:-2.0	d:5.0	d:0.9999999990686774	4.999999993480742
+dist_exponential_pdf	d:1.0	d:0.1	0.9048374180359595
+dist_exponential_cdf	d:1.0	d:0.1	0.09516258196404043
+dist_exponential_pdf	d:1.0	d:1.0	0.36787944117144233
+dist_exponential_cdf	d:1.0	d:1.0	0.6321205588285577
+dist_exponential_pdf	d:1.0	d:4.0	0.01831563888873418
+dist_exponential_cdf	d:1.0	d:4.0	0.9816843611112658
+dist_exponential_pdf	d:1.0	d:20.0	2.061153622438558e-09
+dist_exponential_cdf	d:1.0	d:20.0	0.9999999979388464
+dist_exponential_quantile	d:1.0	d:1e-10	1.00000000005e-10
+dist_exponential_quantile	d:1.0	d:0.01	0.010050335853501442
+dist_exponential_quantile	d:1.0	d:0.1	0.10536051565782631
+dist_exponential_quantile	d:1.0	d:0.5	0.6931471805599453
+dist_exponential_quantile	d:1.0	d:0.9	2.302585092994046
+dist_exponential_quantile	d:1.0	d:0.99	4.605170185988091
+dist_exponential_quantile	d:1.0	d:0.9999999990686774	20.79441541679836
+dist_exponential_pdf	d:0.25	d:0.1	0.24382747800708315
+dist_exponential_cdf	d:0.25	d:0.1	0.024690087971667333
+dist_exponential_pdf	d:0.25	d:1.0	0.19470019576785122
+dist_exponential_cdf	d:0.25	d:1.0	0.22119921692859512
+dist_exponential_pdf	d:0.25	d:4.0	0.09196986029286058
+dist_exponential_cdf	d:0.25	d:4.0	0.6321205588285577
+dist_exponential_pdf	d:0.25	d:20.0	0.0016844867497713668
+dist_exponential_cdf	d:0.25	d:20.0	0.9932620530009145
+dist_exponential_quantile	d:0.25	d:1e-10	4.0000000002e-10
+dist_exponential_quantile	d:0.25	d:0.01	0.04020134341400577
+dist_exponential_quantile	d:0.25	d:0.1	0.42144206263130524
+dist_exponential_quantile	d:0.25	d:0.5	2.772588722239781
+dist_exponential_quantile	d:0.25	d:0.9	9.210340371976184
+dist_exponential_quantile	d:0.25	d:0.99	18.420680743952364
+dist_exponential_quantile	d:0.25	d:0.9999999990686774	83.17766166719343
+dist_gamma_pdf	d:2.0	d:1.0	d:0.05	0.047561471225035706
+dist_gamma_cdf	d:2.0	d:1.0	d:0.05	0.0012091042742502906
+dist_gamma_pdf	d:2.0	d:1.0	d:0.7	0.34760971265398666
+dist_gamma_cdf	d:2.0	d:1.0	d:0.7	0.15580498355460382
+dist_gamma_pdf	d:2.0	d:1.0	d:2.5	0.205212496559747
+dist_gamma_cdf	d:2.0	d:1.0	d:2.5	0.7127025048163542
+dist_gamma_pdf	d:2.0	d:1.0	d:9.0	0.001110688236780116
+dist_gamma_cdf	d:2.0	d:1.0	d:9.0	0.9987659019591332
+dist_gamma_quantile	d:2.0	d:1.0	d:1e-10	1.4142202290829742e-05
+dist_gamma_quantile	d:2.0	d:1.0	d:0.01	0.14855474025326595
+dist_gamma_quantile	d:2.0	d:1.0	d:0.1	0.5318116083896121
+dist_gamma_quantile	d:2.0	d:1.0	d:0.5	1.6783469900166605
+dist_gamma_quantile	d:2.0	d:1.0	d:0.9	3.8897201698674295
+dist_gamma_quantile	d:2.0	d:1.0	d:0.99	6.638352067993811
+dist_gamma_quantile	d:2.0	d:1.0	d:0.9999999990686774	24.01384488372761
+dist_gamma_pdf	d:0.5	d:3.0	d:0.05	1.432653591206558
+dist_gamma_cdf	d:0.5	d:3.0	d:0.05	0.14486785941529412
+dist_gamma_pdf	d:0.5	d:3.0	d:0.7	0.3083046231372348
+dist_gamma_cdf	d:0.5	d:3.0	d:0.7	0.5054753321161294
+dist_gamma_pdf	d:0.5	d:3.0	d:2.5	0.08953284063561567
+dist_gamma_cdf	d:0.5	d:3.0	d:2.5	0.8032943975410531
+dist_gamma_pdf	d:0.5	d:3.0	d:9.0	0.005405797036626829
+dist_gamma_cdf	d:0.5	d:3.0	d:9.0	0.9856941215645704
+dist_gamma_quantile	d:0.5	d:3.0	d:1e-10	2.356194490192345e-20
+dist_gamma_quantile	d:0.5	d:3.0	d:0.01	0.000235631786864553
+dist_gamma_quantile	d:0.5	d:3.0	d:0.1	0.02368616114014684
+dist_gamma_quantile	d:0.5	d:3.0	d:0.5	0.6824046346793591
+dist_gamma_quantile	d:0.5	d:3.0	d:0.9	4.058315181143122
+dist_gamma_quantile	d:0.5	d:3.0	d:0.99	9.95234490153182
+dist_gamma_quantile	d:0.5	d:3.0	d:0.9999999990686774	56.19548626839754
+dist_beta_pdf	d:2.0	d:5.0	d:0.01	0.288178803
+dist_beta_cdf	d:2.0	d:5.0	d:0.01	0.001460447605
+dist_beta_pdf	d:2.0	d:5.0	d:0.2	2.4576000000000007
+dist_beta_cdf	d:2.0	d:5.0	d:0.2	0.34464
+dist_beta_pdf	d:2.0	d:5.0	d:0.5	0.9375
+dist_beta_cdf	d:2.0	d:5.0	d:0.5	0.890625
+dist_beta_pdf	d:2.0	d:5.0	d:0.93	0.0006698789999999981
+dist_beta_cdf	d:2.0	d:5.0	d:0.93	0.999990504045
+dist_beta_quantile	d:2.0	d:5.0	d:1e-10	2.581997786411184e-06
+dist_beta_quantile	d:2.0	d:5.0	d:0.01	0.026763191142755056
+dist_beta_quantile	d:2.0	d:5.0	d:0.1	0.09259525891312875
+dist_beta_quantile	d:2.0	d:5.0	d:0.5	0.26444998329565994
+dist_beta_quantile	d:2.0	d:5.0	d:0.9	0.5103163065514916
+dist_beta_quantile	d:2.0	d:5.0	d:0.99	0.7056863283197075
+dist_beta_quantile	d:2.0	d:5.0	d:0.9999999990686774	0.9890608088267082
+dist_beta_pdf	d:0.5	d:0.5	d:0.01	3.199134725855654
+dist_beta_cdf	d:0.5	d:0.5	d:0.01	0.06376856085851985
+dist_beta_pdf	d:0.5	d:0.5	d:0.2	0.7957747154594769
+dist_beta_cdf	d:0.5	d:0.5	d:0.2	0.2951672353008666
+dist_beta_pdf	d:0.5	d:0.5	d:0.5	0.6366197723675815
+dist_beta_cdf	d:0.5	d:0.5	d:0.5	0.5
+dist_beta_pdf	d:0.5	d:0.5	d:0.93	1.2475548043663902
+dist_beta_cdf	d:0.5	d:0.5	d:0.93	0.829536571616801
+dist_beta_quantile	d:0.5	d:0.5	d:1e-10	2.4674011002723397e-20
+dist_beta_quantile	d:0.5	d:0.5	d:0.01	0.0002467198171342215
+dist_beta_quantile	d:0.5	d:0.5	d:0.1	0.024471741852423217
+dist_beta_quantile	d:0.5	d:0.5	d:0.5	0.5
+dist_beta_quantile	d:0.5	d:0.5	d:0.9	0.9755282581475768
+dist_beta_quantile	d:0.5	d:0.5	d:0.99	0.9997532801828658
+dist_beta_quantile	d:0.5	d:0.5	d:0.9999999990686774	1.0
+dist_chi_squared_pdf	d:5.0	d:0.1	0.0040001298281004535
+dist_chi_squared_cdf	d:5.0	d:0.1	0.00016231661192261503
+dist_chi_squared_pdf	d:5.0	d:1.0	0.08065690817304778
+dist_chi_squared_cdf	d:5.0	d:1.0	0.03743422675270363
+dist_chi_squared_pdf	d:5.0	d:3.0	0.15418032980376928
+dist_chi_squared_cdf	d:5.0	d:3.0	0.3000141641213725
+dist_chi_squared_pdf	d:5.0	d:11.0	0.01982705395232407
+dist_chi_squared_cdf	d:5.0	d:11.0	0.9486200165169305
+dist_chi_squared_quantile	d:5.0	d:1e-10	0.00032335571462496933
+dist_chi_squared_quantile	d:5.0	d:0.01	0.5542980767282771
+dist_chi_squared_quantile	d:5.0	d:0.1	1.6103079869623231
+dist_chi_squared_quantile	d:5.0	d:0.5	4.351460191095527
+dist_chi_squared_quantile	d:5.0	d:0.9	9.23635689978112
+dist_chi_squared_quantile	d:5.0	d:0.99	15.086272469388987
+dist_chi_squared_quantile	d:5.0	d:0.9999999990686774	50.843064267005744
+dist_chi_squared_pdf	d:1.5	d:0.1	0.82078419233456
+dist_chi_squared_cdf	d:1.5	d:0.1	0.11262230614794556
+dist_chi_squared_pdf	d:1.5	d:1.0	0.2943042046621911
+dist_chi_squared_cdf	d:1.5	d:1.0	0.5279371098346718
+dist_chi_squared_pdf	d:1.5	d:3.0	0.08226624436010417
+dist_chi_squared_cdf	d:1.5	d:3.0	0.8524004456352495
+dist_chi_squared_pdf	d:1.5	d:11.0	0.0010888696327026716
+dist_chi_squared_cdf	d:1.5	d:11.0	0.9979047594476704
+dist_chi_squared_quantile	d:1.5	d:1e-10	8.295134027984452e-14
+dist_chi_squared_quantile	d:1.5	d:0.01	0.0038545018721001588
+dist_chi_squared_quantile	d:1.5	d:0.1	0.0849809727878609
+dist_chi_squared_quantile	d:1.5	d:0.5	0.9083339566477122
+dist_chi_squared_quantile	d:1.5	d:0.9	3.704259907819832
+dist_chi_squared_quantile	d:1.5	d:0.99	8.008903281127795
+dist_chi_squared_quantile	d:1.5	d:0.9999999990686774	39.66469124961572
+dist_students_t_pdf	d:10.0	d:-4.0	0.002031033911041216
+dist_students_t_cdf	d:10.0	d:-4.0	0.0012591663123683462
+dist_students_t_pdf	d:10.0	d:-0.5	0.33969513635207776
+dist_students_t_cdf	d:10.0	d:-0.5	0.31394680287148646
+dist_students_t_pdf	d:10.0	d:1.5	0.12744479428709168
+dist_students_t_cdf	d:10.0	d:1.5	0.9177463367772799
+dist_students_t_pdf	d:10.0	d:6.0	8.808511267941239e-05
+dist_students_t_cdf	d:10.0	d:6.0	0.9999339455698226
+dist_students_t_quantile	d:10.0	d:1e-10	-25.466008021697725
+dist_students_t_quantile	d:10.0	d:0.01	-2.763769458112696
+dist_students_t_quantile	d:10.0	d:0.1	-1.3721836411103356
+dist_students_t_quantile	d:10.0	d:0.5	0.0
+dist_students_t_quantile	d:10.0	d:0.9	1.3721836411103359
+dist_students_t_quantile	d:10.0	d:0.99	2.7637694581126957
+dist_students_t_quantile	d:10.0	d:0.9999999990686774	20.291769281991485
+dist_students_t_pdf	d:2.5	d:-4.0	0.010897415871881472
+dist_students_t_cdf	d:2.5	d:-4.0	0.019506487920659125
+dist_students_t_pdf	d:2.5	d:-0.5	0.3062258405858296
+dist_students_t_cdf	d:2.5	d:-0.5	0.32884895993485735
+dist_students_t_pdf	d:2.5	d:1.5	0.11766850421719718
+dist_students_t_cdf	d:2.5	d:1.5	0.8760817734568519
+dist_students_t_pdf	d:2.5	d:6.0	0.0030221622258788344
+dist_students_t_cdf	d:2.5	d:6.0	0.9923591350572385
+dist_students_t_quantile	d:2.5	d:1e-10	-8765.437771364572
+dist_students_t_quantile	d:2.5	d:0.01	-5.353111173030874
+dist_students_t_quantile	d:2.5	d:0.1	-1.7302509288071766
+dist_students_t_quantile	d:2.5	d:0.5	0.0
+dist_students_t_quantile	d:2.5	d:0.9	1.7302509288071768
+dist_students_t_quantile	d:2.5	d:0.99	5.3531111730308725
+dist_students_t_quantile	d:2.5	d:0.9999999990686774	3590.3230857922795
+dist_fisher_f_pdf	d:5.0	d:10.0	d:0.1	0.2274000935619068
+dist_fisher_f_cdf	d:5.0	d:10.0	d:0.1	0.01011508946974278
+dist_fisher_f_pdf	d:5.0	d:10.0	d:0.5	0.6876070027706234
+dist_fisher_f_cdf	d:5.0	d:10.0	d:0.5	0.22997511934989837
+dist_fisher_f_pdf	d:5.0	d:10.0	d:1.5	0.28645862666105676
+dist_fisher_f_cdf	d:5.0	d:10.0	d:1.5	0.7267134845242298
+dist_fisher_f_pdf	d:5.0	d:10.0	d:4.0	0.021897319677765287
+dist_fisher_f_cdf	d:5.0	d:10.0	d:4.0	0.9703247047779213
+dist_fisher_f_quantile	d:5.0	d:10.0	d:1e-10	5.6613263822819515e-05
+dist_fisher_f_quantile	d:5.0	d:10.0	d:0.01	0.09949241734983866
+dist_fisher_f_quantile	d:5.0	d:10.0	d:0.1	0.3032690890210715
+dist_fisher_f_quantile	d:5.0	d:10.0	d:0.5	0.9319331608510479
+dist_fisher_f_quantile	d:5.0	d:10.0	d:0.9	2.521640686209624
+dist_fisher_f_quantile	d:5.0	d:10.0	d:0.99	5.636326187669078
+dist_fisher_f_quantile	d:5.0	d:10.0	d:0.9999999990686774	206.9438896084179
+dist_fisher_f_pdf	d:2.0	d:30.0	d:0.1	0.899143456794377
+dist_fisher_f_cdf	d:2.0	d:30.0	d:0.1	0.09486225349366048
+dist_fisher_f_pdf	d:2.0	d:30.0	d:0.5	0.5917700402017303
+dist_fisher_f_cdf	d:2.0	d:30.0	d:0.5	0.38850429179154533
+dist_fisher_f_pdf	d:2.0	d:30.0	d:1.5	0.21762913579014878
+dist_fisher_f_cdf	d:2.0	d:30.0	d:1.5	0.7606079506308363
+dist_fisher_f_pdf	d:2.0	d:30.0	d:4.0	0.022772071022918547
+dist_fisher_f_cdf	d:2.0	d:30.0	d:4.0	0.9711553767043032
+dist_fisher_f_quantile	d:2.0	d:30.0	d:1e-10	1.0000000000533334e-10
+dist_fisher_f_quantile	d:2.0	d:30.0	d:0.01	0.01005370358063591
+dist_fisher_f_quantile	d:2.0	d:30.0	d:0.1	0.10573141148629132
+dist_fisher_f_quantile	d:2.0	d:30.0	d:0.5	0.7094118423094008
+dist_fisher_f_quantile	d:2.0	d:30.0	d:0.9	2.488716017697476
+dist_fisher_f_quantile	d:2.0	d:30.0	d:0.99	5.390345863177883
+dist_fisher_f_quantile	d:2.0	d:30.0	d:0.9999999990686774	45.0
+dist_cauchy_pdf	d:0.0	d:1.0	d:-30.0	0.00035328511230165447
+dist_cauchy_cdf	d:0.0	d:1.0	d:-30.0	0.010606402405535424
+dist_cauchy_pdf	d:0.0	d:1.0	d:-0.5	0.25464790894703254
+dist_cauchy_cdf	d:0.0	d:1.0	d:-0.5	0.35241638234956674
+dist_cauchy_pdf	d:0.0	d:1.0	d:0.4	0.2744050742963713
+dist_cauchy_cdf	d:0.0	d:1.0	d:0.4	0.6211189415908434
+dist_cauchy_pdf	d:0.0	d:1.0	d:12.0	0.00219524059437097
+dist_cauchy_cdf	d:0.0	d:1.0	d:12.0	0.9735353239404101
+dist_cauchy_quantile	d:0.0	d:1.0	d:1e-10	-3183098861.837907
+dist_cauchy_quantile	d:0.0	d:1.0	d:0.01	-31.820515953773956
+dist_cauchy_quantile	d:0.0	d:1.0	d:0.1	-3.077683537175253
+dist_cauchy_quantile	d:0.0	d:1.0	d:0.5	0.0
+dist_cauchy_quantile	d:0.0	d:1.0	d:0.9	3.077683537175254
+dist_cauchy_quantile	d:0.0	d:1.0	d:0.99	31.82051595377393
+dist_cauchy_quantile	d:0.0	d:1.0	d:0.9999999990686774	341782637.7882158
+dist_cauchy_pdf	d:-1.0	d:0.5	d:-30.0	0.00018918863963375375
+dist_cauchy_cdf	d:-1.0	d:0.5	d:-30.0	0.005487557775776722
+dist_cauchy_pdf	d:-1.0	d:0.5	d:-0.5	0.3183098861837907
+dist_cauchy_cdf	d:-1.0	d:0.5	d:-0.5	0.75
+dist_cauchy_pdf	d:-1.0	d:0.5	d:0.4	0.0720158113537988
+dist_cauchy_cdf	d:-1.0	d:0.5	d:0.4	0.8908120885663705
+dist_cauchy_pdf	d:-1.0	d:0.5	d:12.0	0.0009403541689329118
+dist_cauchy_cdf	d:-1.0	d:0.5	d:12.0	0.9877633435457456
+dist_cauchy_quantile	d:-1.0	d:0.5	d:1e-10	-1591549431.9189534
+dist_cauchy_quantile	d:-1.0	d:0.5	d:0.01	-16.910257976886978
+dist_cauchy_quantile	d:-1.0	d:0.5	d:0.1	-2.5388417685876266
+dist_cauchy_quantile	d:-1.0	d:0.5	d:0.5	-1.0
+dist_cauchy_quantile	d:-1.0	d:0.5	d:0.9	0.5388417685876271
+dist_cauchy_quantile	d:-1.0	d:0.5	d:0.99	14.910257976886966
+dist_cauchy_quantile	d:-1.0	d:0.5	d:0.9999999990686774	170891317.8941079
+dist_logistic_pdf	d:0.0	d:1.0	d:-3.0	0.04517665973091213
+dist_logistic_cdf	d:0.0	d:1.0	d:-3.0	0.04742587317756678
+dist_logistic_pdf	d:0.0	d:1.0	d:0.5	0.2350037122015945
+dist_logistic_cdf	d:0.0	d:1.0	d:0.5	0.6224593312018546
+dist_logistic_pdf	d:0.0	d:1.0	d:2.2	0.08980032904006871
+dist_logistic_cdf	d:0.0	d:1.0	d:2.2	0.9002495108803149
+dist_logistic_pdf	d:0.0	d:1.0	d:6.0	0.0024665092913600476
+dist_logistic_cdf	d:0.0	d:1.0	d:6.0	0.9975273768433652
+dist_logistic_quantile	d:0.0	d:1.0	d:1e-10	-23.025850929840455
+dist_logistic_quantile	d:0.0	d:1.0	d:0.01	-4.59511985013459
+dist_logistic_quantile	d:0.0	d:1.0	d:0.1	-2.197224577336219
+dist_logistic_quantile	d:0.0	d:1.0	d:0.5	0.0
+dist_logistic_quantile	d:0.0	d:1.0	d:0.9	2.1972245773362196
+dist_logistic_quantile	d:0.0	d:1.0	d:0.99	4.595119850134589
+dist_logistic_quantile	d:0.0	d:1.0	d:0.9999999990686774	20.794415415867036
+dist_logistic_pdf	d:2.0	d:0.5	d:-3.0	9.079161547190335e-05
+dist_logistic_cdf	d:2.0	d:0.5	d:-3.0	4.5397868702434395e-05
+dist_logistic_pdf	d:2.0	d:0.5	d:0.5	0.09035331946182426
+dist_logistic_cdf	d:2.0	d:0.5	d:0.5	0.04742587317756678
+dist_logistic_pdf	d:2.0	d:0.5	d:2.2	0.4805214914830583
+dist_logistic_cdf	d:2.0	d:0.5	d:2.2	0.5986876601124521
+dist_logistic_pdf	d:2.0	d:0.5	d:6.0	0.0006704753415129485
+dist_logistic_cdf	d:2.0	d:0.5	d:6.0	0.9996646498695335
+dist_logistic_quantile	d:2.0	d:0.5	d:1e-10	-9.512925464920228
+dist_logistic_quantile	d:2.0	d:0.5	d:0.01	-0.29755992506729495
+dist_logistic_quantile	d:2.0	d:0.5	d:0.1	0.9013877113318903
+dist_logistic_quantile	d:2.0	d:0.5	d:0.5	2.0
+dist_logistic_quantile	d:2.0	d:0.5	d:0.9	3.09861228866811
+dist_logistic_quantile	d:2.0	d:0.5	d:0.99	4.2975599250672945
+dist_logistic_quantile	d:2.0	d:0.5	d:0.9999999990686774	12.397207707933518
+dist_laplace_pdf	d:0.0	d:1.0	d:-3.0	0.024893534183931972
+dist_laplace_cdf	d:0.0	d:1.0	d:-3.0	0.024893534183931972
+dist_laplace_pdf	d:0.0	d:1.0	d:0.5	0.3032653298563167
+dist_laplace_cdf	d:0.0	d:1.0	d:0.5	0.6967346701436833
+dist_laplace_pdf	d:0.0	d:1.0	d:1.7	0.09134176202636733
+dist_laplace_cdf	d:0.0	d:1.0	d:1.7	0.9086582379736327
+dist_laplace_pdf	d:0.0	d:1.0	d:9.0	6.170490204333978e-05
+dist_laplace_cdf	d:0.0	d:1.0	d:9.0	0.9999382950979566
+dist_laplace_quantile	d:0.0	d:1.0	d:1e-10	-22.33270374938051
+dist_laplace_quantile	d:0.0	d:1.0	d:0.01	-3.912023005428146
+dist_laplace_quantile	d:0.0	d:1.0	d:0.1	-1.6094379124341003
+dist_laplace_quantile	d:0.0	d:1.0	d:0.5	0.0
+dist_laplace_quantile	d:0.0	d:1.0	d:0.9	1.6094379124341005
+dist_laplace_quantile	d:0.0	d:1.0	d:0.99	3.912023005428145
+dist_laplace_quantile	d:0.0	d:1.0	d:0.9999999990686774	20.101268236238415
+dist_laplace_pdf	d:1.0	d:2.0	d:-3.0	0.033833820809153176
+dist_laplace_cdf	d:1.0	d:2.0	d:-3.0	0.06766764161830635
+dist_laplace_pdf	d:1.0	d:2.0	d:0.5	0.19470019576785122
+dist_laplace_cdf	d:1.0	d:2.0	d:0.5	0.38940039153570244
+dist_laplace_pdf	d:1.0	d:2.0	d:1.7	0.17617202242967836
+dist_laplace_cdf	d:1.0	d:2.0	d:1.7	0.6476559551406432
+dist_laplace_pdf	d:1.0	d:2.0	d:9.0	0.004578909722183545
+dist_laplace_cdf	d:1.0	d:2.0	d:9.0	0.9908421805556329
+dist_laplace_quantile	d:1.0	d:2.0	d:1e-10	-43.66540749876102
+dist_laplace_quantile	d:1.0	d:2.0	d:0.01	-6.824046010856292
+dist_laplace_quantile	d:1.0	d:2.0	d:0.1	-2.2188758248682006
+dist_laplace_quantile	d:1.0	d:2.0	d:0.5	1.0
+dist_laplace_quantile	d:1.0	d:2.0	d:0.9	4.218875824868201
+dist_laplace_quantile	d:1.0	d:2.0	d:0.99	8.824046010856291
+dist_laplace_quantile	d:1.0	d:2.0	d:0.9999999990686774	41.20253647247683
+dist_extreme_value_pdf	d:0.0	d:1.0	d:-2.0	0.004566281420127915
+dist_extreme_value_cdf	d:0.0	d:1.0	d:-2.0	0.0006179789893310935
+dist_extreme_value_pdf	d:0.0	d:1.0	d:0.5	0.3307042988904181
+dist_extreme_value_cdf	d:0.0	d:1.0	d:0.5	0.545239211892605
+dist_extreme_value_pdf	d:0.0	d:1.0	d:1.3	0.2075191212335163
+dist_extreme_value_cdf	d:0.0	d:1.0	d:1.3	0.7614492200094153
+dist_extreme_value_pdf	d:0.0	d:1.0	d:7.0	0.0009110508158482203
+dist_extreme_value_cdf	d:0.0	d:1.0	d:7.0	0.9990885336724579
+dist_extreme_value_quantile	d:0.0	d:1.0	d:1e-10	-3.1366175382420014
+dist_extreme_value_quantile	d:0.0	d:1.0	d:0.01	-1.5271796258079011
+dist_extreme_value_quantile	d:0.0	d:1.0	d:0.1	-0.8340324452479557
+dist_extreme_value_quantile	d:0.0	d:1.0	d:0.5	0.36651292058166435
+dist_extreme_value_quantile	d:0.0	d:1.0	d:0.9	2.2503673273124454
+dist_extreme_value_quantile	d:0.0	d:1.0	d:0.99	4.600149226776579
+dist_extreme_value_quantile	d:0.0	d:1.0	d:0.9999999990686774	20.794415416332697
+dist_extreme_value_pdf	d:1.0	d:2.0	d:-2.0	0.02535355680499036
+dist_extreme_value_cdf	d:1.0	d:2.0	d:-2.0	0.011314286380459624
+dist_extreme_value_pdf	d:1.0	d:2.0	d:0.5	0.17778637369097205
+dist_extreme_value_cdf	d:1.0	d:2.0	d:0.5	0.2769203340999089
+dist_extreme_value_pdf	d:1.0	d:2.0	d:1.3	0.1819806061888715
+dist_extreme_value_cdf	d:1.0	d:2.0	d:1.3	0.4228625995653629
+dist_extreme_value_pdf	d:1.0	d:2.0	d:7.0	0.023684504838953957
+dist_extreme_value_cdf	d:1.0	d:2.0	d:7.0	0.9514319929004534
+dist_extreme_value_quantile	d:1.0	d:2.0	d:1e-10	-5.273235076484003
+dist_extreme_value_quantile	d:1.0	d:2.0	d:0.01	-2.0543592516158022
+dist_extreme_value_quantile	d:1.0	d:2.0	d:0.1	-0.6680648904959116
+dist_extreme_value_quantile	d:1.0	d:2.0	d:0.5	1.7330258411633286
+dist_extreme_value_quantile	d:1.0	d:2.0	d:0.9	5.500734654624891
+dist_extreme_value_quantile	d:1.0	d:2.0	d:0.99	10.200298453553158
+dist_extreme_value_quantile	d:1.0	d:2.0	d:0.9999999990686774	42.588830832665394
+dist_pareto_pdf	d:1.0	d:3.0	d:1.01	2.8829410334484487
+dist_pareto_cdf	d:1.0	d:3.0	d:1.01	0.02940985207235558
+dist_pareto_pdf	d:1.0	d:3.0	d:1.5	0.5925925925925926
+dist_pareto_cdf	d:1.0	d:3.0	d:1.5	0.7037037037037037
+dist_pareto_pdf	d:1.0	d:3.0	d:4.0	0.01171875
+dist_pareto_cdf	d:1.0	d:3.0	d:4.0	0.984375
+dist_pareto_pdf	d:1.0	d:3.0	d:30.0	3.7037037037037037e-06
+dist_pareto_cdf	d:1.0	d:3.0	d:30.0	0.9999629629629629
+dist_pareto_quantile	d:1.0	d:3.0	d:1e-10	1.0000000000333333
+dist_pareto_quantile	d:1.0	d:3.0	d:0.01	1.0033557298479858
+dist_pareto_quantile	d:1.0	d:3.0	d:0.1	1.0357441686512863
+dist_pareto_quantile	d:1.0	d:3.0	d:0.5	1.2599210498948732
+dist_pareto_quantile	d:1.0	d:3.0	d:0.9	2.154434690031884
+dist_pareto_quantile	d:1.0	d:3.0	d:0.99	4.6415888336127775
+dist_pareto_quantile	d:1.0	d:3.0	d:0.9999999990686774	1024.0
+dist_pareto_pdf	d:2.0	d:1.5	d:2.02	0.7315732699318614
+dist_pareto_cdf	d:2.0	d:1.5	d:2.02	0.01481466315842661
+dist_pareto_pdf	d:2.0	d:1.5	d:3.0	0.2721655269759087
+dist_pareto_cdf	d:2.0	d:1.5	d:3.0	0.45566894604818264
+dist_pareto_pdf	d:2.0	d:1.5	d:8.0	0.0234375
+dist_pareto_cdf	d:2.0	d:1.5	d:8.0	0.875
+dist_pareto_pdf	d:2.0	d:1.5	d:60.0	0.00015214515486254614
+dist_pareto_cdf	d:2.0	d:1.5	d:60.0	0.9939141938054982
+dist_pareto_quantile	d:2.0	d:1.5	d:1e-10	2.0000000001333333
+dist_pareto_quantile	d:2.0	d:1.5	d:0.01	2.0134454412375686
+dist_pareto_quantile	d:2.0	d:1.5	d:0.1	2.1455319657902883
+dist_pareto_quantile	d:2.0	d:1.5	d:0.5	3.174802103936399
+dist_pareto_quantile	d:2.0	d:1.5	d:0.9	9.283177667225559
+dist_pareto_quantile	d:2.0	d:1.5	d:0.99	43.08869380063765
+dist_pareto_quantile	d:2.0	d:1.5	d:0.9999999990686774	2097152.0
+dist_weibull_pdf	d:1.5	d:1.0	d:0.05	0.3316810818551362
+dist_weibull_cdf	d:1.5	d:1.0	d:0.05	0.011118072161658004
+dist_weibull_pdf	d:1.5	d:1.0	d:0.5	0.744783376438844
+dist_weibull_cdf	d:1.5	d:1.0	d:0.5	0.2978114986734404
+dist_weibull_pdf	d:1.5	d:1.0	d:1.7	0.2131520359420593
+dist_weibull_cdf	d:1.5	d:1.0	d:1.7	0.8910132340872695
+dist_weibull_pdf	d:1.5	d:1.0	d:8.0	6.319371840663964e-10
+dist_weibull_cdf	d:1.5	d:1.0	d:8.0	0.9999999998510509
+dist_weibull_quantile	d:1.5	d:1.0	d:1e-10	2.1544346901036981e-07
+dist_weibull_quantile	d:1.5	d:1.0	d:0.01	0.04657151684701968
+dist_weibull_quantile	d:1.5	d:1.0	d:0.1	0.2230755256369171
+dist_weibull_quantile	d:1.5	d:1.0	d:0.5	0.7832197687746514
+dist_weibull_quantile	d:1.5	d:1.0	d:0.9	1.7437215135964117
+dist_weibull_quantile	d:1.5	d:1.0	d:0.99	2.7679853650225246
+dist_weibull_quantile	d:1.5	d:1.0	d:0.9999999990686774	7.561903725652018
+dist_weibull_pdf	d:0.7	d:3.0	d:0.05	0.7528361316770338
+dist_weibull_cdf	d:0.7	d:3.0	d:0.05	0.055333979617404994
+dist_weibull_pdf	d:0.7	d:3.0	d:0.5	0.3002756573431936
+dist_weibull_cdf	d:0.7	d:3.0	d:0.5	0.2482075395510517
+dist_weibull_pdf	d:0.7	d:3.0	d:1.7	0.14130561166785122
+dist_weibull_cdf	d:0.7	d:3.0	d:1.7	0.48928228292900056
+dist_weibull_pdf	d:0.7	d:3.0	d:8.0	0.023838684254691676
+dist_weibull_cdf	d:0.7	d:3.0	d:8.0	0.8628814803839455
+dist_weibull_quantile	d:0.7	d:3.0	d:1e-10	1.553842403880349e-14
+dist_weibull_quantile	d:0.7	d:3.0	d:0.01	0.004198493687437375
+dist_weibull_quantile	d:0.7	d:3.0	d:0.1	0.12048883584640811
+dist_weibull_quantile	d:0.7	d:3.0	d:0.5	1.7771703388564013
+dist_weibull_quantile	d:0.7	d:3.0	d:0.9	9.875798916494821
+dist_weibull_quantile	d:0.7	d:3.0	d:0.99	26.583679328217578
+dist_weibull_quantile	d:0.7	d:3.0	d:0.9999999990686774	229.03522312458526
+dist_inverse_gamma_pdf	d:3.0	d:2.0	d:0.1	8.244614489754239e-05
+dist_inverse_gamma_cdf	d:3.0	d:2.0	d:0.1	4.555149505589217e-07
+dist_inverse_gamma_pdf	d:3.0	d:2.0	d:0.5	1.1722008888789874
+dist_inverse_gamma_cdf	d:3.0	d:2.0	d:0.5	0.23810330555354434
+dist_inverse_gamma_pdf	d:3.0	d:2.0	d:1.3	0.3007053987489195
+dist_inverse_gamma_cdf	d:3.0	d:2.0	d:1.3	0.7991321148102224
+dist_inverse_gamma_pdf	d:3.0	d:2.0	d:6.0	0.002211516390659843
+dist_inverse_gamma_cdf	d:3.0	d:2.0	d:6.0	0.9951823757969295
+dist_inverse_gamma_quantile	d:3.0	d:2.0	d:1e-10	0.0686202827334994
+dist_inverse_gamma_quantile	d:3.0	d:2.0	d:0.01	0.23792679400084588
+dist_inverse_gamma_quantile	d:3.0	d:2.0	d:0.1	0.37577595354094223
+dist_inverse_gamma_quantile	d:3.0	d:2.0	d:0.5	0.7479262863802243
+dist_inverse_gamma_quantile	d:3.0	d:2.0	d:0.9	1.8147744500565022
+dist_inverse_gamma_quantile	d:3.0	d:2.0	d:0.99	4.586680830736636
+dist_inverse_gamma_quantile	d:3.0	d:2.0	d:0.9999999990686774	1126.5577455190116
+dist_inverse_gamma_pdf	d:1.5	d:0.5	d:0.1	0.8500366602520343
+dist_inverse_gamma_cdf	d:1.5	d:0.5	d:0.1	0.018566135463043237
+dist_inverse_gamma_pdf	d:1.5	d:0.5	d:0.5	0.8302149948411894
+dist_inverse_gamma_cdf	d:1.5	d:0.5	d:0.5	0.5724067044708798
+dist_inverse_gamma_pdf	d:1.5	d:0.5	d:1.3	0.14093385967315694
+dist_inverse_gamma_cdf	d:1.5	d:0.5	d:1.3	0.856811570945659
+dist_inverse_gamma_pdf	d:1.5	d:0.5	d:6.0	0.00416237048194573
+dist_inverse_gamma_cdf	d:1.5	d:0.5	d:6.0	0.9827820730097013
+dist_inverse_gamma_quantile	d:1.5	d:0.5	d:1e-10	0.020184830096270385
+dist_inverse_gamma_quantile	d:1.5	d:0.5	d:0.01	0.08814559252096867
+dist_inverse_gamma_quantile	d:1.5	d:0.5	d:0.1	0.15996445893858785
+dist_inverse_gamma_quantile	d:1.5	d:0.5	d:0.5	0.42265893406681404
+dist_inverse_gamma_quantile	d:1.5	d:0.5	d:0.9	1.711231779192367
+dist_inverse_gamma_quantile	d:1.5	d:0.5	d:0.99	8.708388995572214
+dist_inverse_gamma_quantile	d:1.5	d:0.5	d:0.9999999990686774	433656.22423018655
+dist_inverse_gaussian_pdf	d:1.0	d:2.0	d:0.1	0.005415514964427322
+dist_inverse_gaussian_cdf	d:1.0	d:2.0	d:0.1	5.220146760574262e-05
+dist_inverse_gaussian_pdf	d:1.0	d:2.0	d:0.5	0.9678828980765734
+dist_inverse_gaussian_cdf	d:1.0	d:2.0	d:0.5	0.23235718919184303
+dist_inverse_gaussian_pdf	d:1.0	d:2.0	d:1.3	0.355175903696802
+dist_inverse_gaussian_cdf	d:1.0	d:2.0	d:1.3	0.7633957387871838
+dist_inverse_gaussian_pdf	d:1.0	d:2.0	d:6.0	0.0005951656347464254
+dist_inverse_gaussian_cdf	d:1.0	d:2.0	d:6.0	0.999503953289825
+dist_inverse_gaussian_quantile	d:1.0	d:2.0	d:1e-10	0.043808472438447356
+dist_inverse_gaussian_quantile	d:1.0	d:2.0	d:0.01	0.2009995047711905
+dist_inverse_gaussian_quantile	d:1.0	d:2.0	d:0.1	0.35698511685306883
+dist_inverse_gaussian_quantile	d:1.0	d:2.0	d:0.5	0.8043390412960016
+dist_inverse_gaussian_quantile	d:1.0	d:2.0	d:0.9	1.8859953361265276
+dist_inverse_gaussian_quantile	d:1.0	d:2.0	d:0.99	3.580930331370919
+dist_inverse_gaussian_quantile	d:1.0	d:2.0	d:0.9999999990686774	17.774502418997297
+dist_inverse_gaussian_pdf	d:3.0	d:0.5	d:0.1	0.862650549550992
+dist_inverse_gaussian_cdf	d:3.0	d:0.5	d:0.1	0.029879701459019692
+dist_inverse_gaussian_pdf	d:3.0	d:0.5	d:0.5	0.5638237508206051
+dist_inverse_gaussian_cdf	d:3.0	d:0.5	d:0.5	0.3721360401389936
+dist_inverse_gaussian_pdf	d:3.0	d:0.5	d:1.3	0.17892104551840166
+dist_inverse_gaussian_cdf	d:3.0	d:0.5	d:1.3	0.6236455605673531
+dist_inverse_gaussian_pdf	d:3.0	d:0.5	d:6.0	0.018410796981432984
+dist_inverse_gaussian_cdf	d:3.0	d:0.5	d:6.0	0.8832705184901618
+dist_inverse_gaussian_quantile	d:3.0	d:0.5	d:1e-10	0.01186331308781672
+dist_inverse_gaussian_quantile	d:3.0	d:0.5	d:0.01	0.07215570447322278
+dist_inverse_gaussian_quantile	d:3.0	d:0.5	d:0.1	0.16846336414840282
+dist_inverse_gaussian_quantile	d:3.0	d:0.5	d:0.5	0.7940429976340725
+dist_inverse_gaussian_quantile	d:3.0	d:0.5	d:0.9	7.035772910306899
+dist_inverse_gaussian_quantile	d:3.0	d:0.5	d:0.99	35.729563853778984
+dist_inverse_gaussian_quantile	d:3.0	d:0.5	d:0.9999999990686774	499.0514026815178
+dist_triangular_pdf	d:0.0	d:0.5	d:1.0	d:0.1	0.4
+dist_triangular_cdf	d:0.0	d:0.5	d:1.0	d:0.1	0.020000000000000004
+dist_triangular_pdf	d:0.0	d:0.5	d:1.0	d:0.45	1.8
+dist_triangular_cdf	d:0.0	d:0.5	d:1.0	d:0.45	0.405
+dist_triangular_pdf	d:0.0	d:0.5	d:1.0	d:0.8	0.7999999999999998
+dist_triangular_cdf	d:0.0	d:0.5	d:1.0	d:0.8	0.92
+dist_triangular_quantile	d:0.0	d:0.5	d:1.0	d:1e-10	7.0710678118654756e-06
+dist_triangular_quantile	d:0.0	d:0.5	d:1.0	d:0.01	0.07071067811865475
+dist_triangular_quantile	d:0.0	d:0.5	d:1.0	d:0.1	0.22360679774997896
+dist_triangular_quantile	d:0.0	d:0.5	d:1.0	d:0.5	0.5
+dist_triangular_quantile	d:0.0	d:0.5	d:1.0	d:0.9	0.7763932022500211
+dist_triangular_quantile	d:0.0	d:0.5	d:1.0	d:0.99	0.9292893218813452
+dist_triangular_quantile	d:0.0	d:0.5	d:1.0	d:0.9999999990686774	0.9999784208135625
+dist_triangular_pdf	d:-1.0	d:2.0	d:4.0	d:-0.5	0.06666666666666667
+dist_triangular_cdf	d:-1.0	d:2.0	d:4.0	d:-0.5	0.016666666666666666
+dist_triangular_pdf	d:-1.0	d:2.0	d:4.0	d:1.25	0.3
+dist_triangular_cdf	d:-1.0	d:2.0	d:4.0	d:1.25	0.3375
+dist_triangular_pdf	d:-1.0	d:2.0	d:4.0	d:3.0	0.2
+dist_triangular_cdf	d:-1.0	d:2.0	d:4.0	d:3.0	0.9
+dist_triangular_quantile	d:-1.0	d:2.0	d:4.0	d:1e-10	-0.9999612701665379
+dist_triangular_quantile	d:-1.0	d:2.0	d:4.0	d:0.01	-0.6127016653792583
+dist_triangular_quantile	d:-1.0	d:2.0	d:4.0	d:0.1	0.22474487139158908
+dist_triangular_quantile	d:-1.0	d:2.0	d:4.0	d:0.5	1.7386127875258306
+dist_triangular_quantile	d:-1.0	d:2.0	d:4.0	d:0.9	3.0
+dist_triangular_quantile	d:-1.0	d:2.0	d:4.0	d:0.99	3.683772233983162
+dist_triangular_quantile	d:-1.0	d:2.0	d:4.0	d:0.9999999990686774	3.9999034949444527
+dist_bernoulli_pdf	d:0.3	d:0.0	0.7
+dist_bernoulli_cdf	d:0.3	d:0.0	0.7
+dist_bernoulli_pdf	d:0.3	d:1.0	0.3
+dist_bernoulli_cdf	d:0.3	d:1.0	1.0
+dist_bernoulli_quantile	d:0.3	d:1e-10	0.0
+dist_bernoulli_quantile	d:0.3	d:0.01	0.0
+dist_bernoulli_quantile	d:0.3	d:0.1	0.0
+dist_bernoulli_quantile	d:0.3	d:0.5	0.0
+dist_bernoulli_quantile	d:0.3	d:0.9	1.0
+dist_bernoulli_quantile	d:0.3	d:0.99	1.0
+dist_bernoulli_quantile	d:0.3	d:0.9999999990686774	1.0
+dist_bernoulli_pdf	d:0.75	d:0.0	0.25
+dist_bernoulli_cdf	d:0.75	d:0.0	0.25
+dist_bernoulli_pdf	d:0.75	d:1.0	0.75
+dist_bernoulli_cdf	d:0.75	d:1.0	1.0
+dist_bernoulli_quantile	d:0.75	d:1e-10	0.0
+dist_bernoulli_quantile	d:0.75	d:0.01	0.0
+dist_bernoulli_quantile	d:0.75	d:0.1	0.0
+dist_bernoulli_quantile	d:0.75	d:0.5	1.0
+dist_bernoulli_quantile	d:0.75	d:0.9	1.0
+dist_bernoulli_quantile	d:0.75	d:0.99	1.0
+dist_bernoulli_quantile	d:0.75	d:0.9999999990686774	1.0
+dist_binomial_pdf	i:10	d:0.5	d:0.0	0.0009765625
+dist_binomial_cdf	i:10	d:0.5	d:0.0	0.0009765625
+dist_binomial_pdf	i:10	d:0.5	d:3.0	0.1171875
+dist_binomial_cdf	i:10	d:0.5	d:3.0	0.171875
+dist_binomial_pdf	i:10	d:0.5	d:6.0	0.205078125
+dist_binomial_cdf	i:10	d:0.5	d:6.0	0.828125
+dist_binomial_pdf	i:10	d:0.5	d:9.0	0.009765625
+dist_binomial_cdf	i:10	d:0.5	d:9.0	0.9990234375
+dist_binomial_quantile	i:10	d:0.5	d:1e-10	0.0
+dist_binomial_quantile	i:10	d:0.5	d:0.01	1.0
+dist_binomial_quantile	i:10	d:0.5	d:0.1	3.0
+dist_binomial_quantile	i:10	d:0.5	d:0.5	5.0
+dist_binomial_quantile	i:10	d:0.5	d:0.9	7.0
+dist_binomial_quantile	i:10	d:0.5	d:0.99	9.0
+dist_binomial_quantile	i:10	d:0.5	d:0.9999999990686774	10.0
+dist_binomial_pdf	i:40	d:0.15	d:0.0	0.001502301249891435
+dist_binomial_cdf	i:40	d:0.15	d:0.0	0.001502301249891435
+dist_binomial_pdf	i:40	d:0.15	d:3.0	0.08157009595380402
+dist_binomial_cdf	i:40	d:0.15	d:3.0	0.13016876164665878
+dist_binomial_pdf	i:40	d:0.15	d:6.0	0.17415622257427787
+dist_binomial_cdf	i:40	d:0.15	d:6.0	0.6066565007639027
+dist_binomial_pdf	i:40	d:0.15	d:39.0	2.506328659413066e-31
+dist_binomial_cdf	i:40	d:0.15	d:39.0	1.0
+dist_binomial_quantile	i:40	d:0.15	d:1e-10	0.0
+dist_binomial_quantile	i:40	d:0.15	d:0.01	1.0
+dist_binomial_quantile	i:40	d:0.15	d:0.1	3.0
+dist_binomial_quantile	i:40	d:0.15	d:0.5	6.0
+dist_binomial_quantile	i:40	d:0.15	d:0.9	9.0
+dist_binomial_quantile	i:40	d:0.15	d:0.99	12.0
+dist_binomial_quantile	i:40	d:0.15	d:0.9999999990686774	22.0
+dist_poisson_pdf	d:5.0	d:0.0	0.006737946999085467
+dist_poisson_cdf	d:5.0	d:0.0	0.006737946999085467
+dist_poisson_pdf	d:5.0	d:2.0	0.08422433748856833
+dist_poisson_cdf	d:5.0	d:2.0	0.12465201948308115
+dist_poisson_pdf	d:5.0	d:5.0	0.1754673697678507
+dist_poisson_cdf	d:5.0	d:5.0	0.6159606548330632
+dist_poisson_pdf	d:5.0	d:12.0	0.0034342402855723243
+dist_poisson_cdf	d:5.0	d:12.0	0.997981148372563
+dist_poisson_quantile	d:5.0	d:1e-10	0.0
+dist_poisson_quantile	d:5.0	d:0.01	1.0
+dist_poisson_quantile	d:5.0	d:0.1	2.0
+dist_poisson_quantile	d:5.0	d:0.5	5.0
+dist_poisson_quantile	d:5.0	d:0.9	8.0
+dist_poisson_quantile	d:5.0	d:0.99	11.0
+dist_poisson_quantile	d:5.0	d:0.9999999990686774	23.0
+dist_poisson_pdf	d:0.4	d:0.0	0.6703200460356393
+dist_poisson_cdf	d:0.4	d:0.0	0.6703200460356393
+dist_poisson_pdf	d:0.4	d:2.0	0.05362560368285115
+dist_poisson_cdf	d:0.4	d:2.0	0.9920736681327461
+dist_poisson_pdf	d:0.4	d:5.0	5.720064392837457e-05
+dist_poisson_cdf	d:0.4	d:5.0	0.999995957316826
+dist_poisson_pdf	d:0.4	d:12.0	2.3478218447432894e-14
+dist_poisson_cdf	d:0.4	d:12.0	0.9999999999999992
+dist_poisson_quantile	d:0.4	d:1e-10	0.0
+dist_poisson_quantile	d:0.4	d:0.01	0.0
+dist_poisson_quantile	d:0.4	d:0.1	0.0
+dist_poisson_quantile	d:0.4	d:0.5	0.0
+dist_poisson_quantile	d:0.4	d:0.9	1.0
+dist_poisson_quantile	d:0.4	d:0.99	2.0
+dist_poisson_quantile	d:0.4	d:0.9999999990686774	8.0
+dist_geometric_pdf	d:0.5	d:0.0	0.5
+dist_geometric_cdf	d:0.5	d:0.0	0.5
+dist_geometric_pdf	d:0.5	d:2.0	0.125
+dist_geometric_cdf	d:0.5	d:2.0	0.875
+dist_geometric_pdf	d:0.5	d:7.0	0.00390625
+dist_geometric_cdf	d:0.5	d:7.0	0.99609375
+dist_geometric_pdf	d:0.5	d:30.0	4.656612873077393e-10
+dist_geometric_cdf	d:0.5	d:30.0	0.9999999995343387
+dist_geometric_quantile	d:0.5	d:1e-10	0.0
+dist_geometric_quantile	d:0.5	d:0.01	0.0
+dist_geometric_quantile	d:0.5	d:0.1	0.0
+dist_geometric_quantile	d:0.5	d:0.5	0.0
+dist_geometric_quantile	d:0.5	d:0.9	3.0
+dist_geometric_quantile	d:0.5	d:0.99	6.0
+dist_geometric_quantile	d:0.5	d:0.9999999990686774	29.0
+dist_geometric_pdf	d:0.1	d:0.0	0.1
+dist_geometric_cdf	d:0.1	d:0.0	0.1
+dist_geometric_pdf	d:0.1	d:2.0	0.081
+dist_geometric_cdf	d:0.1	d:2.0	0.271
+dist_geometric_pdf	d:0.1	d:7.0	0.04782969
+dist_geometric_cdf	d:0.1	d:7.0	0.56953279
+dist_geometric_pdf	d:0.1	d:30.0	0.00423911582752162
+dist_geometric_cdf	d:0.1	d:30.0	0.9618479575523055
+dist_geometric_quantile	d:0.1	d:1e-10	0.0
+dist_geometric_quantile	d:0.1	d:0.01	0.0
+dist_geometric_quantile	d:0.1	d:0.1	0.0
+dist_geometric_quantile	d:0.1	d:0.5	6.0
+dist_geometric_quantile	d:0.1	d:0.9	21.0
+dist_geometric_quantile	d:0.1	d:0.99	43.0
+dist_geometric_quantile	d:0.1	d:0.9999999990686774	197.0
+dist_negative_binomial_pdf	i:10	d:0.5	d:0.0	0.0009765625
+dist_negative_binomial_cdf	i:10	d:0.5	d:0.0	0.0009765625
+dist_negative_binomial_pdf	i:10	d:0.5	d:4.0	0.04364013671875
+dist_negative_binomial_cdf	i:10	d:0.5	d:4.0	0.08978271484375
+dist_negative_binomial_pdf	i:10	d:0.5	d:11.0	0.08008956909179688
+dist_negative_binomial_cdf	i:10	d:0.5	d:11.0	0.6681880950927734
+dist_negative_binomial_pdf	i:10	d:0.5	d:30.0	0.00019273568977951072
+dist_negative_binomial_cdf	i:10	d:0.5	d:30.0	0.9996602258725034
+dist_negative_binomial_quantile	i:10	d:0.5	d:1e-10	0.0
+dist_negative_binomial_quantile	i:10	d:0.5	d:0.01	2.0
+dist_negative_binomial_quantile	i:10	d:0.5	d:0.1	5.0
+dist_negative_binomial_quantile	i:10	d:0.5	d:0.5	9.0
+dist_negative_binomial_quantile	i:10	d:0.5	d:0.9	16.0
+dist_negative_binomial_quantile	i:10	d:0.5	d:0.99	23.0
+dist_negative_binomial_quantile	i:10	d:0.5	d:0.9999999990686774	56.0
+dist_negative_binomial_pdf	i:3	d:0.2	d:0.0	0.008000000000000002
+dist_negative_binomial_cdf	i:3	d:0.2	d:0.0	0.008000000000000002
+dist_negative_binomial_pdf	i:3	d:0.2	d:4.0	0.04915200000000001
+dist_negative_binomial_cdf	i:3	d:0.2	d:4.0	0.14803200000000002
+dist_negative_binomial_pdf	i:3	d:0.2	d:11.0	0.05360119185408
+dist_negative_binomial_cdf	i:3	d:0.2	d:11.0	0.5519490116812801
+dist_negative_binomial_pdf	i:3	d:0.2	d:30.0	0.004912146075884387
+dist_negative_binomial_cdf	i:3	d:0.2	d:30.0	0.9732208810701787
+dist_negative_binomial_quantile	i:3	d:0.2	d:1e-10	0.0
+dist_negative_binomial_quantile	i:3	d:0.2	d:0.01	1.0
+dist_negative_binomial_quantile	i:3	d:0.2	d:0.1	4.0
+dist_negative_binomial_quantile	i:3	d:0.2	d:0.5	11.0
+dist_negative_binomial_quantile	i:3	d:0.2	d:0.9	22.0
+dist_negative_binomial_quantile	i:3	d:0.2	d:0.99	36.0
+dist_negative_binomial_quantile	i:3	d:0.2	d:0.9999999990686774	118.0
+dist_hypergeometric_pdf	i:10	i:5	i:50	d:0.0	0.3105627820045687
+dist_hypergeometric_cdf	i:10	i:5	i:50	d:0.0	0.3105627820045687
+dist_hypergeometric_pdf	i:10	i:5	i:50	d:2.0	0.20983971757065453
+dist_hypergeometric_cdf	i:10	i:5	i:50	d:2.0	0.9517396968037909
+dist_hypergeometric_pdf	i:10	i:5	i:50	d:4.0	0.003964583058015066
+dist_hypergeometric_cdf	i:10	i:5	i:50	d:4.0	0.9998810625082596
+dist_hypergeometric_quantile	i:10	i:5	i:50	d:1e-10	0.0
+dist_hypergeometric_quantile	i:10	i:5	i:50	d:0.01	0.0
+dist_hypergeometric_quantile	i:10	i:5	i:50	d:0.1	0.0
+dist_hypergeometric_quantile	i:10	i:5	i:50	d:0.5	1.0
+dist_hypergeometric_quantile	i:10	i:5	i:50	d:0.9	2.0
+dist_hypergeometric_quantile	i:10	i:5	i:50	d:0.99	3.0
+dist_hypergeometric_quantile	i:10	i:5	i:50	d:0.9999999990686774	5.0
+dist_hypergeometric_pdf	i:30	i:20	i:60	d:0.0	7.16749272507345e-09
+dist_hypergeometric_cdf	i:30	i:20	i:60	d:0.0	7.16749272507345e-09
+dist_hypergeometric_pdf	i:30	i:20	i:60	d:2.0	8.975655662535163e-06
+dist_hypergeometric_cdf	i:30	i:20	i:60	d:2.0	9.373777303900606e-06
+dist_hypergeometric_pdf	i:30	i:20	i:60	d:19.0	3.9095414864037004e-07
+dist_hypergeometric_cdf	i:30	i:20	i:60	d:19.0	0.9999999928325073
+dist_hypergeometric_quantile	i:30	i:20	i:60	d:1e-10	0.0
+dist_hypergeometric_quantile	i:30	i:20	i:60	d:0.01	6.0
+dist_hypergeometric_quantile	i:30	i:20	i:60	d:0.1	8.0
+dist_hypergeometric_quantile	i:30	i:20	i:60	d:0.5	10.0
+dist_hypergeometric_quantile	i:30	i:20	i:60	d:0.9	12.0
+dist_hypergeometric_quantile	i:30	i:20	i:60	d:0.99	14.0
+dist_hypergeometric_quantile	i:30	i:20	i:60	d:0.9999999990686774	20.0
+dist_uniform_int_pdf	d:1.0	d:6.0	i:1	0.16666666666666666
+dist_uniform_int_cdf	d:1.0	d:6.0	i:1	0.16666666666666666
+dist_uniform_int_pdf	d:1.0	d:6.0	i:3	0.16666666666666666
+dist_uniform_int_cdf	d:1.0	d:6.0	i:3	0.5
+dist_uniform_int_pdf	d:1.0	d:6.0	i:5	0.16666666666666666
+dist_uniform_int_cdf	d:1.0	d:6.0	i:5	0.8333333333333334
+dist_uniform_int_quantile	d:1.0	d:6.0	d:1e-10	1.0
+dist_uniform_int_quantile	d:1.0	d:6.0	d:0.01	1.0
+dist_uniform_int_quantile	d:1.0	d:6.0	d:0.1	1.0
+dist_uniform_int_quantile	d:1.0	d:6.0	d:0.5	3.0
+dist_uniform_int_quantile	d:1.0	d:6.0	d:0.9	6.0
+dist_uniform_int_quantile	d:1.0	d:6.0	d:0.99	6.0
+dist_uniform_int_quantile	d:1.0	d:6.0	d:0.9999999990686774	6.0
+dist_uniform_int_pdf	d:-3.0	d:10.0	i:-3	0.07142857142857142
+dist_uniform_int_cdf	d:-3.0	d:10.0	i:-3	0.07142857142857142
+dist_uniform_int_pdf	d:-3.0	d:10.0	i:-1	0.07142857142857142
+dist_uniform_int_cdf	d:-3.0	d:10.0	i:-1	0.21428571428571427
+dist_uniform_int_pdf	d:-3.0	d:10.0	i:9	0.07142857142857142
+dist_uniform_int_cdf	d:-3.0	d:10.0	i:9	0.9285714285714286
+dist_uniform_int_quantile	d:-3.0	d:10.0	d:1e-10	-3.0
+dist_uniform_int_quantile	d:-3.0	d:10.0	d:0.01	-3.0
+dist_uniform_int_quantile	d:-3.0	d:10.0	d:0.1	-2.0
+dist_uniform_int_quantile	d:-3.0	d:10.0	d:0.5	3.0
+dist_uniform_int_quantile	d:-3.0	d:10.0	d:0.9	9.0
+dist_uniform_int_quantile	d:-3.0	d:10.0	d:0.99	10.0
+dist_uniform_int_quantile	d:-3.0	d:10.0	d:0.9999999990686774	10.0

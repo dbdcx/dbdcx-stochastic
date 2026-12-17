@@ -1,0 +1,100 @@
+load("@dbdcx//bazel:defs.bzl", "clang_format_test", "clippy_test", "dbdcx_browser_test", "dbdcx_cc", "rustfmt_test")
+load("@rules_cc//cc:cc_library.bzl", "cc_library")
+load("@rules_cc//cc:cc_test.bzl", "cc_test")
+load("@rules_rust//rust:defs.bzl", "rust_test")
+
+exports_files([
+    ".clang-format",
+    "rustfmt.toml",
+])
+
+# Boost's headers are system headers, without warnings: Bazel includes those of other repositories with -I
+WARNINGS = [
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "--system-header-prefix=boost/",
+]
+
+# The distributions and their functions, without the SDK: the extension and the unit tests build them
+cc_library(
+    name = "distributions",
+    hdrs = [
+        "src/distributions.h",
+        "src/errors.h",
+        "src/functions.h",
+    ],
+    # Every policy of Boost.Math reports its errors to the handlers of src/errors.h, also those that it uses within, as
+    # there are no exceptions. Instances have no threads
+    defines = [
+        "BOOST_MATH_DOMAIN_ERROR_POLICY=user_error",
+        "BOOST_MATH_POLE_ERROR_POLICY=user_error",
+        "BOOST_MATH_OVERFLOW_ERROR_POLICY=ignore_error",
+        "BOOST_MATH_EVALUATION_ERROR_POLICY=user_error",
+        "BOOST_MATH_ROUNDING_ERROR_POLICY=user_error",
+        "BOOST_MATH_PROMOTE_DOUBLE_POLICY=false",
+        "BOOST_MATH_DISABLE_THREADS",
+    ],
+    deps = ["@boost.math"],
+)
+
+# The extension: stochastic.wasm
+dbdcx_cc(
+    name = "stochastic",
+    srcs = ["src/extension.cc"],
+    # Optimized in every compilation mode: Boost.Math is slow without
+    copts = WARNINGS + ["-O2"],
+    deps = [":distributions"],
+)
+
+# The distributions natively, without exceptions like the extension
+cc_test(
+    name = "unit_test",
+    srcs = ["tests/unit_test.cc"],
+    copts = WARNINGS + [
+        "-std=c++23",
+        "-fno-exceptions",
+    ],
+    linkopts = ["-fno-exceptions"],
+    deps = [":distributions"],
+)
+
+# The compiled extension on dbdcx-driver, with the cases of DuckDB's tests and full-precision references
+rust_test(
+    name = "driver_test",
+    srcs = ["tests/driver.rs"],
+    data = [
+        "dbdcx.yaml",
+        "tests/reference.tsv",
+        "tests/upstream.tsv",
+        ":stochastic",
+    ],
+    env = {
+        "MANIFEST": "$(rootpath dbdcx.yaml)",
+        "REFERENCE_TSV": "$(rootpath tests/reference.tsv)",
+        "STOCHASTIC_WASM": "$(rootpath :stochastic)",
+        "UPSTREAM_TSV": "$(rootpath tests/upstream.tsv)",
+    },
+    deps = [
+        "@dbdcx//packages/dbdcx-driver:dbdcx_driver",
+        "@dbdcx//packages/dbdcx-rust:dbdcx",
+    ],
+)
+
+# The extension in browsers: browser_test_chromium, browser_test_firefox and browser_test_webkit
+dbdcx_browser_test(
+    name = "browser_test",
+    srcs = ["tests/browser.mjs"],
+    extension = ":stochastic",
+)
+
+# Not the default `**`, which follows the bazel-* links at the root
+clang_format_test(srcs = glob([
+    "src/**/*.cc",
+    "src/**/*.h",
+    "tests/**/*.cc",
+]))
+
+rustfmt_test(srcs = glob(["tests/**/*.rs"]))
+
+clippy_test(deps = [":driver_test"])

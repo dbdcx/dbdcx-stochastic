@@ -1,0 +1,583 @@
+# The cases of the tests of the stochastic extension of DuckDB (test/sql/*.test at commit 7ac93b8), translated:
+# https://github.com/query-farm/stochastic, Copyright 2025 Rusty Conover, MIT license in LICENSE-stochastic.
+# The queries that call only the ported functions, with literal arguments; the queries with several rows of
+# uniform_int.test and common_behavior.test by hand. pmf is pdf, which has the same implementation upstream.
+# Columns: the source, the function, the arguments (d:<double>, i:<bigint> or null) and the expectation:
+# round:<digits>:<value> (rounded as DuckDB's round), value:<value>, int:<value>, near:<tolerance>:<value>
+# (|result - value| <= tolerance * max(1, |value|)), null, or error:<part of the message>.
+bernoulli.test:8	dist_bernoulli_pdf	d:0.5 d:0.0	round:6:0.500000
+bernoulli.test:13	dist_bernoulli_pdf	d:0.5 d:1.0	round:6:0.500000
+bernoulli.test:25	dist_bernoulli_cdf	d:0.5 d:0.0	round:6:0.500000
+bernoulli.test:30	dist_bernoulli_cdf	d:0.5 d:1.0	round:6:1.000000
+bernoulli.test:60	dist_bernoulli_quantile	d:0.5 d:0.5	round:6:0.000000
+bernoulli.test:65	dist_bernoulli_quantile	d:0.5 d:0.95	round:6:1.000000
+beta.test:8	dist_beta_pdf	d:2.0 d:5.0 d:0.3	round:6:2.160900
+beta.test:13	dist_beta_pdf	d:2.0 d:5.0 d:0.5	round:6:0.937500
+beta.test:18	dist_beta_pdf	d:2.0 d:5.0 d:0.1	round:6:1.968300
+beta.test:30	dist_beta_cdf	d:2.0 d:5.0 d:0.3	round:6:0.579825
+beta.test:35	dist_beta_cdf	d:2.0 d:5.0 d:0.5	round:6:0.890625
+beta.test:40	dist_beta_cdf	d:2.0 d:5.0 d:0.1	round:6:0.114265
+beta.test:70	dist_beta_quantile	d:2.0 d:5.0 d:0.5	round:6:0.264450
+beta.test:75	dist_beta_quantile	d:2.0 d:5.0 d:0.95	round:6:0.581803
+binomial.test:8	dist_binomial_pdf	i:10 d:0.5 d:5.0	round:6:0.246094
+binomial.test:13	dist_binomial_pdf	i:10 d:0.5 d:3.0	round:6:0.117188
+binomial.test:18	dist_binomial_pdf	i:10 d:0.5 d:7.0	round:6:0.117188
+binomial.test:30	dist_binomial_cdf	i:10 d:0.5 d:5.0	round:6:0.623047
+binomial.test:35	dist_binomial_cdf	i:10 d:0.5 d:3.0	round:6:0.171875
+binomial.test:42	dist_binomial_cdf	i:10 d:0.5 d:7.0	round:5:0.94531
+binomial.test:72	dist_binomial_quantile	i:10 d:0.5 d:0.5	int:5
+binomial.test:77	dist_binomial_quantile	i:10 d:0.5 d:0.95	int:8
+cauchy.test:8	dist_cauchy_pdf	d:0.0 d:1.0 d:0.0	round:6:0.318310
+cauchy.test:13	dist_cauchy_pdf	d:0.0 d:1.0 d:1.0	round:6:0.159155
+cauchy.test:18	dist_cauchy_pdf	d:0.0 d:1.0 d:-1.0	round:6:0.159155
+cauchy.test:30	dist_cauchy_cdf	d:0.0 d:1.0 d:0.0	round:6:0.500000
+cauchy.test:35	dist_cauchy_cdf	d:0.0 d:1.0 d:1.0	round:6:0.750000
+cauchy.test:40	dist_cauchy_cdf	d:0.0 d:1.0 d:-1.0	round:6:0.250000
+cauchy.test:70	dist_cauchy_quantile	d:0.0 d:1.0 d:0.5	round:6:0.000000
+cauchy.test:75	dist_cauchy_quantile	d:0.0 d:1.0 d:0.95	round:6:6.313752
+chi_squared.test:8	dist_chi_squared_pdf	d:5.0 d:3.0	round:6:0.154180
+chi_squared.test:13	dist_chi_squared_pdf	d:5.0 d:5.0	round:6:0.122042
+chi_squared.test:18	dist_chi_squared_pdf	d:5.0 d:1.0	round:6:0.080657
+chi_squared.test:30	dist_chi_squared_cdf	d:5.0 d:3.0	round:6:0.300014
+chi_squared.test:35	dist_chi_squared_cdf	d:5.0 d:5.0	round:6:0.584120
+chi_squared.test:40	dist_chi_squared_cdf	d:5.0 d:1.0	round:6:0.037434
+chi_squared.test:70	dist_chi_squared_quantile	d:5.0 d:0.5	round:6:4.351460
+chi_squared.test:75	dist_chi_squared_quantile	d:5.0 d:0.95	round:6:11.070498
+common_behavior.test:9	dist_normal_quantile	d:0.0 d:1.0 d:1.5	error:normal: Probability argument is 1.5, but must be >= 0 and <= 1
+common_behavior.test:14	dist_gamma_quantile	d:2.0 d:1.0 d:-0.5	error:gamma: Probability argument is -0.5, but must be >= 0 and <= 1
+common_behavior.test:21	dist_beta_pdf	d:2.0 d:5.0 d:1.5	value:0.0
+common_behavior.test:21	dist_beta_cdf	d:2.0 d:5.0 d:1.5	value:1.0
+common_behavior.test:21	dist_beta_cdf	d:2.0 d:5.0 d:-0.5	value:0.0
+common_behavior.test:27	dist_exponential_pdf	d:1.0 d:-1.0	value:0.0
+common_behavior.test:27	dist_exponential_cdf	d:1.0 d:-1.0	value:0.0
+common_behavior.test:33	dist_pareto_pdf	d:1.0 d:3.0 d:0.5	value:0.0
+common_behavior.test:33	dist_pareto_cdf	d:1.0 d:3.0 d:0.5	value:0.0
+common_behavior.test:38	dist_poisson_pdf	d:5.0 d:-1.0	value:0.0
+common_behavior.test:38	dist_poisson_cdf	d:5.0 d:-1.0	value:0.0
+common_behavior.test:38	dist_binomial_pdf	i:10 d:0.5 d:11.0	value:0.0
+common_behavior.test:38	dist_binomial_cdf	i:10 d:0.5 d:11.0	value:1.0
+common_behavior.test:44	dist_exponential_pdf	d:2.0 d:0.0	value:2.0
+common_behavior.test:44	dist_uniform_real_pdf	d:0.0 d:2.0 d:2.0	value:0.5
+common_behavior.test:55	dist_poisson_pdf	d:5.0 d:2.5	value:0.0
+common_behavior.test:82	dist_normal_quantile	d:0.0 d:1.0 d:1.0	value:inf
+common_behavior.test:82	dist_normal_quantile	d:0.0 d:1.0 d:0.0	value:-inf
+common_behavior.test:87	dist_exponential_quantile	d:1.0 d:1.0	value:inf
+common_behavior.test:94	dist_normal_pdf	d:0.0 d:nan d:1.0	error:normal: stddev must be finite, got nan
+common_behavior.test:99	dist_normal_cdf	d:inf d:1.0 d:0.0	error:normal: mean must be finite, got inf
+common_behavior.test:109	dist_uniform_real_sample	d:0.0 d:inf	error:uniform_real: max must be finite, got inf
+common_behavior.test:115	dist_normal_pdf	d:0.0 d:1.0 d:inf	value:0.0
+common_behavior.test:115	dist_normal_cdf	d:0.0 d:1.0 d:-inf	value:0.0
+common_behavior.test:122	dist_poisson_sample	d:1e+300	error:poisson: parameters are too extreme to sample
+common_behavior.test:127	dist_geometric_sample	d:0.0	error:geometric: prob must be > 0, got 0
+common_behavior.test:132	dist_geometric_sample	d:1e-300	error:geometric: parameters are too extreme to sample
+common_behavior.test:137	dist_negative_binomial_sample	i:1000000000000 d:1e-12	error:negative_binomial: parameters are too extreme to sample
+common_behavior.test:142	dist_negative_binomial_sample	i:10 d:0.0	error:negative_binomial: prob must be > 0, got 0
+common_behavior.test:198	dist_poisson_quantile	d:5.0 d:0.3	value:4.0
+common_behavior.test:198	dist_poisson_quantile	d:5.0 d:0.5	value:5.0
+common_behavior.test:198	dist_poisson_quantile	d:5.0 d:0.95	value:9.0
+common_behavior.test:203	dist_binomial_quantile	i:10 d:0.5 d:0.2	int:4
+common_behavior.test:203	dist_binomial_quantile	i:10 d:0.5 d:0.95	int:8
+common_behavior.test:208	dist_geometric_quantile	d:0.5 d:0.6	value:1.0
+common_behavior.test:215	dist_binomial_pdf	i:10 d:0.5 d:3.0	value:0.1171875
+common_behavior.test:215	dist_binomial_pdf	i:10 d:0.5 d:3.0	value:0.1171875
+common_behavior.test:220	dist_poisson_pdf	d:5.0 d:3.0	round:6:0.140374
+common_behavior.test:225	dist_bernoulli_pdf	d:0.3 d:1.0	value:0.3
+common_behavior.test:225	dist_geometric_pdf	d:0.5 d:2.0	round:6:0.125
+common_behavior.test:235	dist_uniform_int_pdf	d:1.0 d:6.0 i:3	round:6:0.166667
+common_behavior.test:343	dist_triangular_pdf	d:0.0 d:2.0 d:1.0 d:0.5	error:triangular: parameters must satisfy lower <= mode <= upper and lower < upper
+common_behavior.test:348	dist_hypergeometric_pdf	i:60 i:5 i:50 d:2.0	error:hypergeometric: successes and draws must be <= population
+common_behavior.test:374	dist_negative_binomial_quantile	i:10 d:0.5 d:1.0	error:negative_binomial: quantile is inf and cannot be returned as BIGINT
+common_behavior.test:384	dist_binomial_quantile	i:10 d:0.5 d:1.0	int:10
+common_behavior.test:384	dist_hypergeometric_quantile	i:10 i:5 i:50 d:1.0	int:5
+common_behavior.test:384	dist_poisson_quantile	d:5.0 d:1.0	value:inf
+edge_cases.test:8	dist_geometric_quantile	d:1e-10 d:0.9999999999999999	int:363313354597
+edge_cases.test:18	dist_poisson_quantile	d:1e+300 d:0.95	error:poisson: the quantile is above 2^53, where DOUBLE cannot represent every integer
+edge_cases.test:23	dist_binomial_quantile	i:4611686018427387904 d:0.5 d:0.95	error:binomial: the quantile is above 2^53
+edge_cases.test:33	dist_poisson_quantile	d:4.5 d:0.0	int:0
+edge_cases.test:33	dist_binomial_quantile	i:10 d:0.5 d:1.0	int:10
+edge_cases.test:38	dist_poisson_quantile	d:4.5 d:1.5	error:poisson: Probability argument is 1.5, but must be >= 0 and <= 1
+edge_cases.test:116	dist_binomial_pdf	i:10 d:1e-300 d:0.0	int:1.0
+exponential.test:8	dist_exponential_pdf	d:1.0 d:0.5	round:6:0.606531
+exponential.test:13	dist_exponential_pdf	d:1.0 d:1.0	round:6:0.367879
+exponential.test:18	dist_exponential_pdf	d:1.0 d:2.0	round:6:0.135335
+exponential.test:30	dist_exponential_cdf	d:1.0 d:0.5	round:6:0.393469
+exponential.test:35	dist_exponential_cdf	d:1.0 d:1.0	round:6:0.632121
+exponential.test:40	dist_exponential_cdf	d:1.0 d:2.0	round:6:0.864665
+exponential.test:70	dist_exponential_quantile	d:1.0 d:0.5	round:6:0.693147
+exponential.test:75	dist_exponential_quantile	d:1.0 d:0.95	round:6:2.995732
+extreme_value.test:8	dist_extreme_value_pdf	d:0.0 d:1.0 d:0.0	round:6:0.367879
+extreme_value.test:13	dist_extreme_value_pdf	d:0.0 d:1.0 d:1.0	round:6:0.254646
+extreme_value.test:18	dist_extreme_value_pdf	d:0.0 d:1.0 d:-1.0	round:6:0.179374
+extreme_value.test:30	dist_extreme_value_cdf	d:0.0 d:1.0 d:0.0	round:6:0.367879
+extreme_value.test:35	dist_extreme_value_cdf	d:0.0 d:1.0 d:1.0	round:6:0.692201
+extreme_value.test:40	dist_extreme_value_cdf	d:0.0 d:1.0 d:-1.0	round:6:0.065988
+extreme_value.test:70	dist_extreme_value_quantile	d:0.0 d:1.0 d:0.5	round:6:0.366513
+extreme_value.test:75	dist_extreme_value_quantile	d:0.0 d:1.0 d:0.95	round:6:2.970195
+fisher_f.test:8	dist_fisher_f_pdf	d:5.0 d:10.0 d:1.0	round:6:0.495480
+fisher_f.test:13	dist_fisher_f_pdf	d:5.0 d:10.0 d:2.0	round:6:0.162006
+fisher_f.test:18	dist_fisher_f_pdf	d:5.0 d:10.0 d:0.5	round:6:0.687607
+fisher_f.test:30	dist_fisher_f_cdf	d:5.0 d:10.0 d:1.0	round:6:0.534881
+fisher_f.test:35	dist_fisher_f_cdf	d:5.0 d:10.0 d:2.0	round:6:0.835805
+fisher_f.test:40	dist_fisher_f_cdf	d:5.0 d:10.0 d:0.5	round:6:0.229975
+fisher_f.test:70	dist_fisher_f_quantile	d:5.0 d:10.0 d:0.5	round:6:0.931933
+fisher_f.test:75	dist_fisher_f_quantile	d:5.0 d:10.0 d:0.95	round:6:3.325835
+gamma.test:8	dist_gamma_pdf	d:2.0 d:1.0 d:1.0	round:6:0.367879
+gamma.test:13	dist_gamma_pdf	d:2.0 d:1.0 d:2.0	round:6:0.270671
+gamma.test:18	dist_gamma_pdf	d:2.0 d:1.0 d:0.5	round:6:0.303265
+gamma.test:30	dist_gamma_cdf	d:2.0 d:1.0 d:1.0	round:6:0.264241
+gamma.test:35	dist_gamma_cdf	d:2.0 d:1.0 d:2.0	round:6:0.593994
+gamma.test:40	dist_gamma_cdf	d:2.0 d:1.0 d:0.5	round:6:0.090204
+gamma.test:70	dist_gamma_quantile	d:2.0 d:1.0 d:0.5	round:6:1.678347
+gamma.test:75	dist_gamma_quantile	d:2.0 d:1.0 d:0.95	round:6:4.743865
+geometric.test:8	dist_geometric_pdf	d:0.5 d:0.0	round:6:0.500000
+geometric.test:13	dist_geometric_pdf	d:0.5 d:1.0	round:6:0.250000
+geometric.test:18	dist_geometric_pdf	d:0.5 d:2.0	round:6:0.125000
+geometric.test:30	dist_geometric_cdf	d:0.5 d:0.0	round:6:0.500000
+geometric.test:35	dist_geometric_cdf	d:0.5 d:1.0	round:6:0.750000
+geometric.test:40	dist_geometric_cdf	d:0.5 d:2.0	round:6:0.875000
+geometric.test:70	dist_geometric_quantile	d:0.5 d:0.5	round:6:0.000000
+geometric.test:75	dist_geometric_quantile	d:0.5 d:0.95	round:6:4.000000
+hypergeometric.test:7	dist_hypergeometric_pdf	i:10 i:5 i:50 d:2.0	near:1e-8:0.2098397175706545
+hypergeometric.test:12	dist_hypergeometric_cdf	i:10 i:5 i:50 d:2.0	near:1e-8:0.9517396968037909
+hypergeometric.test:27	dist_hypergeometric_quantile	i:10 i:5 i:50 d:0.95	int:2
+inverse_gamma.test:7	dist_inverse_gamma_pdf	d:3.0 d:2.0 d:0.5	near:1e-8:1.1722008888789872
+inverse_gamma.test:12	dist_inverse_gamma_cdf	d:3.0 d:2.0 d:0.5	near:1e-8:0.2381033055535443
+inverse_gamma.test:27	dist_inverse_gamma_quantile	d:3.0 d:2.0 d:0.95	near:1e-8:2.445910382133402
+inverse_gaussian.test:7	dist_inverse_gaussian_pdf	d:1.0 d:2.0 d:0.5	near:1e-8:0.9678828980765735
+inverse_gaussian.test:12	dist_inverse_gaussian_cdf	d:1.0 d:2.0 d:0.5	near:1e-8:0.23235718919184303
+inverse_gaussian.test:27	dist_inverse_gaussian_quantile	d:1.0 d:2.0 d:0.95	near:1e-8:2.3773929962780707
+laplace.test:8	dist_laplace_pdf	d:0.0 d:1.0 d:0.0	round:6:0.500000
+laplace.test:13	dist_laplace_pdf	d:0.0 d:1.0 d:1.0	round:6:0.183940
+laplace.test:18	dist_laplace_pdf	d:0.0 d:1.0 d:-1.0	round:6:0.183940
+laplace.test:30	dist_laplace_cdf	d:0.0 d:1.0 d:0.0	round:6:0.500000
+laplace.test:35	dist_laplace_cdf	d:0.0 d:1.0 d:1.0	round:6:0.816060
+laplace.test:40	dist_laplace_cdf	d:0.0 d:1.0 d:-1.0	round:6:0.183940
+laplace.test:70	dist_laplace_quantile	d:0.0 d:1.0 d:0.5	round:6:0.000000
+laplace.test:75	dist_laplace_quantile	d:0.0 d:1.0 d:0.95	round:6:2.302585
+logistic.test:8	dist_logistic_pdf	d:0.0 d:1.0 d:0.0	round:6:0.250000
+logistic.test:13	dist_logistic_pdf	d:0.0 d:1.0 d:1.0	round:6:0.196612
+logistic.test:18	dist_logistic_pdf	d:0.0 d:1.0 d:-1.0	round:6:0.196612
+logistic.test:30	dist_logistic_cdf	d:0.0 d:1.0 d:0.0	round:6:0.500000
+logistic.test:35	dist_logistic_cdf	d:0.0 d:1.0 d:1.0	round:6:0.731059
+logistic.test:40	dist_logistic_cdf	d:0.0 d:1.0 d:-1.0	round:6:0.268941
+logistic.test:70	dist_logistic_quantile	d:0.0 d:1.0 d:0.5	round:6:0.000000
+logistic.test:75	dist_logistic_quantile	d:0.0 d:1.0 d:0.95	round:6:2.944439
+lognormal.test:8	dist_lognormal_pdf	d:0.0 d:1.0 d:1.0	round:6:0.398942
+lognormal.test:13	dist_lognormal_pdf	d:0.0 d:1.0 d:2.0	round:6:0.156874
+lognormal.test:18	dist_lognormal_pdf	d:0.0 d:1.0 d:0.5	round:6:0.627496
+lognormal.test:30	dist_lognormal_cdf	d:0.0 d:1.0 d:1.0	round:6:0.500000
+lognormal.test:35	dist_lognormal_cdf	d:0.0 d:1.0 d:2.0	round:6:0.755891
+lognormal.test:40	dist_lognormal_cdf	d:0.0 d:1.0 d:0.5	round:6:0.244109
+lognormal.test:70	dist_lognormal_quantile	d:0.0 d:1.0 d:0.5	round:6:1.000000
+lognormal.test:75	dist_lognormal_quantile	d:0.0 d:1.0 d:0.95	round:6:5.180252
+negative_binomial.test:8	dist_negative_binomial_pdf	i:10 d:0.5 d:5.0	round:6:0.061096
+negative_binomial.test:13	dist_negative_binomial_pdf	i:10 d:0.5 d:10.0	round:6:0.088099
+negative_binomial.test:18	dist_negative_binomial_pdf	i:10 d:0.5 d:3.0	round:6:0.026855
+negative_binomial.test:30	dist_negative_binomial_cdf	i:10 d:0.5 d:5.0	round:6:0.150879
+negative_binomial.test:35	dist_negative_binomial_cdf	i:10 d:0.5 d:10.0	round:6:0.588099
+negative_binomial.test:40	dist_negative_binomial_cdf	i:10 d:0.5 d:3.0	round:6:0.046143
+negative_binomial.test:70	dist_negative_binomial_quantile	i:10 d:0.5 d:0.5	int:9
+negative_binomial.test:75	dist_negative_binomial_quantile	i:10 d:0.5 d:0.95	int:18
+normal.test:8	dist_normal_pdf	d:0.0 d:1.0 d:0.0	round:6:0.398942
+normal.test:13	dist_normal_pdf	d:0.0 d:1.0 d:1.0	round:6:0.241971
+normal.test:18	dist_normal_pdf	d:0.0 d:1.0 d:-1.0	round:6:0.241971
+normal.test:30	dist_normal_cdf	d:0.0 d:1.0 d:0.0	round:6:0.500000
+normal.test:35	dist_normal_cdf	d:0.0 d:1.0 d:1.0	round:6:0.841345
+normal.test:40	dist_normal_cdf	d:0.0 d:1.0 d:-1.0	round:6:0.158655
+normal.test:70	dist_normal_quantile	d:0.0 d:1.0 d:0.5	round:6:0.000000
+normal.test:75	dist_normal_quantile	d:0.0 d:1.0 d:0.95	round:6:1.644854
+pareto.test:8	dist_pareto_pdf	d:1.0 d:3.0 d:1.5	round:6:0.592593
+pareto.test:13	dist_pareto_pdf	d:1.0 d:3.0 d:2.0	round:6:0.187500
+pareto.test:18	dist_pareto_pdf	d:1.0 d:3.0 d:3.0	round:6:0.037037
+pareto.test:30	dist_pareto_cdf	d:1.0 d:3.0 d:1.5	round:6:0.703704
+pareto.test:35	dist_pareto_cdf	d:1.0 d:3.0 d:2.0	round:6:0.875000
+pareto.test:40	dist_pareto_cdf	d:1.0 d:3.0 d:3.0	round:6:0.962963
+pareto.test:70	dist_pareto_quantile	d:1.0 d:3.0 d:0.5	round:6:1.259921
+pareto.test:75	dist_pareto_quantile	d:1.0 d:3.0 d:0.95	round:6:2.714418
+poisson.test:8	dist_poisson_pdf	d:5.0 d:5.0	round:6:0.175467
+poisson.test:13	dist_poisson_pdf	d:5.0 d:3.0	round:6:0.140374
+poisson.test:18	dist_poisson_pdf	d:5.0 d:7.0	round:6:0.104445
+poisson.test:30	dist_poisson_cdf	d:5.0 d:5.0	round:6:0.615961
+poisson.test:35	dist_poisson_cdf	d:5.0 d:3.0	round:6:0.265026
+poisson.test:40	dist_poisson_cdf	d:5.0 d:7.0	round:6:0.866628
+poisson.test:70	dist_poisson_quantile	d:5.0 d:0.5	round:6:5.000000
+poisson.test:75	dist_poisson_quantile	d:5.0 d:0.95	round:6:9.000000
+students_t.test:8	dist_students_t_pdf	d:10.0 d:0.0	round:6:0.389108
+students_t.test:13	dist_students_t_pdf	d:10.0 d:1.0	round:6:0.230362
+students_t.test:18	dist_students_t_pdf	d:10.0 d:-1.0	round:6:0.230362
+students_t.test:30	dist_students_t_cdf	d:10.0 d:0.0	round:6:0.500000
+students_t.test:35	dist_students_t_cdf	d:10.0 d:1.0	round:6:0.829553
+students_t.test:40	dist_students_t_cdf	d:10.0 d:-1.0	round:6:0.170447
+students_t.test:70	dist_students_t_quantile	d:10.0 d:0.5	round:6:0.000000
+students_t.test:75	dist_students_t_quantile	d:10.0 d:0.95	round:6:1.812461
+triangular.test:7	dist_triangular_pdf	d:0.0 d:0.5 d:1.0 d:0.25	near:1e-8:1.0
+triangular.test:12	dist_triangular_cdf	d:0.0 d:0.5 d:1.0 d:0.25	near:1e-8:0.125
+triangular.test:27	dist_triangular_quantile	d:0.0 d:0.5 d:1.0 d:0.95	near:1e-8:0.841886116991581
+uniform_int.test:8	dist_uniform_int_pdf	d:1.0 d:6.0 i:3	round:9:0.166666667
+uniform_int.test:8	dist_uniform_int_cdf	d:1.0 d:6.0 i:3	value:0.5
+uniform_int.test:79	dist_uniform_int_quantile	d:-6.0 d:-1.0 d:0.95	int:-1
+uniform_int.test:79	dist_uniform_int_quantile	d:1.0 d:6.0 d:0.166666667	int:2
+uniform_int.test:97	dist_uniform_int_pdf	d:7.0 d:7.0 i:7	value:1.0
+uniform_int.test:97	dist_uniform_int_cdf	d:7.0 d:7.0 i:7	value:1.0
+uniform_int.test:97	dist_uniform_int_quantile	d:7.0 d:7.0 d:0.5	int:7
+uniform_int.test:139	dist_uniform_int_pdf	d:6.0 d:1.0 i:3	error:bounds must be finite BIGINT integers with min <= max
+uniform_int.test:144	dist_uniform_int_sample	d:1.5 d:6.0	error:bounds must be finite BIGINT integers with min <= max
+uniform_int.test:154	dist_uniform_int_sample	d:1.0 d:inf	error:bounds must be finite BIGINT integers with min <= max
+uniform_int.test:164	dist_uniform_int_sample	d:1.0 d:9.223372036854776e+18	error:bounds must be finite BIGINT integers with min <= max
+uniform_int.test:169	dist_uniform_int_quantile	d:1.0 d:6.0 d:-0.1	error:probability must be finite and between 0 and 1
+uniform_int.test:179	dist_uniform_int_quantile	d:1.0 d:6.0 d:1.1	error:probability must be finite and between 0 and 1
+uniform_int.test:189	dist_uniform_int_quantile	d:1.0 d:6.0 d:nan	error:probability must be finite and between 0 and 1
+uniform_int.test:199	dist_uniform_int_quantile	d:1.0 d:6.0 d:inf	error:probability must be finite and between 0 and 1
+uniform_int.test:210	dist_uniform_int_quantile	d:-9007199254740992.0 d:9007199254740992.0 d:0.5	int:0
+uniform_int.test:210	dist_uniform_int_quantile	d:-9.223372036854776e+18 d:9.223372036854775e+18 d:0.5	int:-512
+uniform_int.test:219	dist_uniform_int_quantile	d:-6.0 d:-1.0 d:5e-324	int:-6
+uniform_int.test:226	dist_uniform_int_quantile	d:1.0 d:10.0 d:0.1	int:2
+uniform_real.test:8	dist_uniform_real_pdf	d:0.0 d:1.0 d:0.5	round:6:1.000000
+uniform_real.test:13	dist_uniform_real_pdf	d:0.0 d:1.0 d:0.25	round:6:1.000000
+uniform_real.test:18	dist_uniform_real_pdf	d:0.0 d:1.0 d:0.75	round:6:1.000000
+uniform_real.test:30	dist_uniform_real_cdf	d:0.0 d:1.0 d:0.5	round:6:0.500000
+uniform_real.test:35	dist_uniform_real_cdf	d:0.0 d:1.0 d:0.25	round:6:0.250000
+uniform_real.test:40	dist_uniform_real_cdf	d:0.0 d:1.0 d:0.75	round:6:0.750000
+uniform_real.test:70	dist_uniform_real_quantile	d:0.0 d:1.0 d:0.5	round:6:0.500000
+uniform_real.test:75	dist_uniform_real_quantile	d:0.0 d:1.0 d:0.95	round:6:0.950000
+validation.test:87	dist_bernoulli_cdf	d:1.5 d:1.0	error:bernoulli: prob must be between 0 and 1, got 1.5
+validation.test:92	dist_bernoulli_pdf	d:nan d:1.0	error:bernoulli: prob must be finite, got nan
+validation.test:97	dist_bernoulli_sample	d:inf	error:bernoulli: prob must be finite, got inf
+validation.test:107	dist_bernoulli_quantile	d:0.5 d:1.5	error:bernoulli: Probability argument is 1.5, but must be >= 0 and <= 1
+validation.test:112	dist_bernoulli_quantile	d:0.5 d:nan	error:bernoulli:
+validation.test:117	dist_bernoulli_quantile	d:0.5 d:0.0	value:0.0
+validation.test:122	dist_bernoulli_quantile	d:0.5 d:1.0	value:1.0
+validation.test:139	dist_beta_cdf	d:0.0 d:5.0 d:0.5	error:beta: alpha must be > 0, got 0
+validation.test:144	dist_beta_cdf	d:2.0 d:-1.0 d:0.5	error:beta: beta must be > 0, got -1
+validation.test:149	dist_beta_pdf	d:nan d:5.0 d:0.5	error:beta: alpha must be finite, got nan
+validation.test:154	dist_beta_sample	d:inf d:5.0	error:beta: alpha must be finite, got inf
+validation.test:164	dist_beta_pdf	d:2.0 d:nan d:0.5	error:beta: beta must be finite, got nan
+validation.test:169	dist_beta_sample	d:2.0 d:inf	error:beta: beta must be finite, got inf
+validation.test:179	dist_beta_quantile	d:2.0 d:5.0 d:1.5	error:beta: Probability argument is 1.5, but must be >= 0 and <= 1
+validation.test:184	dist_beta_quantile	d:2.0 d:5.0 d:nan	error:beta:
+validation.test:189	dist_beta_quantile	d:2.0 d:5.0 d:0.0	value:0.0
+validation.test:194	dist_beta_quantile	d:2.0 d:5.0 d:1.0	value:1.0
+validation.test:209	dist_beta_cdf	d:2.0 d:5.0 d:-inf	value:0.0
+validation.test:209	dist_beta_cdf	d:2.0 d:5.0 d:inf	value:1.0
+validation.test:209	dist_beta_pdf	d:2.0 d:5.0 d:-inf	value:0.0
+validation.test:209	dist_beta_pdf	d:2.0 d:5.0 d:inf	value:0.0
+validation.test:214	dist_beta_cdf	d:2.0 d:5.0 d:nan	error:beta:
+validation.test:221	dist_binomial_cdf	i:0 d:0.5 d:5.0	error:binomial: trials must be > 0, got 0
+validation.test:226	dist_binomial_cdf	i:10 d:-0.1 d:5.0	error:binomial: prob must be between 0 and 1, got -0.1
+validation.test:231	dist_binomial_pdf	i:10 d:nan d:5.0	error:binomial: prob must be finite, got nan
+validation.test:236	dist_binomial_sample	i:10 d:inf	error:binomial: prob must be finite, got inf
+validation.test:246	dist_binomial_quantile	i:10 d:0.5 d:1.5	error:binomial: Probability argument is 1.5, but must be >= 0 and <= 1
+validation.test:251	dist_binomial_quantile	i:10 d:0.5 d:nan	error:binomial:
+validation.test:256	dist_binomial_quantile	i:10 d:0.5 d:0.0	int:0
+validation.test:261	dist_binomial_quantile	i:10 d:0.5 d:1.0	int:10
+validation.test:278	dist_cauchy_cdf	d:0.0 d:0.0 d:0.5	error:cauchy: scale must be > 0, got 0
+validation.test:283	dist_cauchy_pdf	d:nan d:1.0 d:0.5	error:cauchy: location must be finite, got nan
+validation.test:288	dist_cauchy_sample	d:inf d:1.0	error:cauchy: location must be finite, got inf
+validation.test:298	dist_cauchy_pdf	d:0.0 d:nan d:0.5	error:cauchy: scale must be finite, got nan
+validation.test:303	dist_cauchy_sample	d:0.0 d:inf	error:cauchy: scale must be finite, got inf
+validation.test:313	dist_cauchy_quantile	d:0.0 d:1.0 d:1.5	error:cauchy: Probability argument is 1.5, but must be >= 0 and <= 1
+validation.test:318	dist_cauchy_quantile	d:0.0 d:1.0 d:nan	error:cauchy:
+validation.test:323	dist_cauchy_quantile	d:0.0 d:1.0 d:0.0	value:-inf
+validation.test:328	dist_cauchy_quantile	d:0.0 d:1.0 d:1.0	value:inf
+validation.test:343	dist_cauchy_cdf	d:0.0 d:1.0 d:-inf	value:0.0
+validation.test:343	dist_cauchy_cdf	d:0.0 d:1.0 d:inf	value:1.0
+validation.test:343	dist_cauchy_pdf	d:0.0 d:1.0 d:-inf	value:0.0
+validation.test:343	dist_cauchy_pdf	d:0.0 d:1.0 d:inf	value:0.0
+validation.test:348	dist_cauchy_cdf	d:0.0 d:1.0 d:nan	error:cauchy:
+validation.test:355	dist_chi_squared_cdf	d:0.0 d:3.0	error:chi_squared: degrees_of_freedom must be > 0, got 0
+validation.test:360	dist_chi_squared_pdf	d:nan d:3.0	error:chi_squared: degrees_of_freedom must be finite, got nan
+validation.test:365	dist_chi_squared_sample	d:inf	error:chi_squared: degrees_of_freedom must be finite, got inf
+validation.test:375	dist_chi_squared_quantile	d:5.0 d:1.5	error:chi_squared: Probability argument is 1.5, but must be >= 0 and <= 1
+validation.test:380	dist_chi_squared_quantile	d:5.0 d:nan	error:chi_squared:
+validation.test:385	dist_chi_squared_quantile	d:5.0 d:0.0	value:0.0
+validation.test:390	dist_chi_squared_quantile	d:5.0 d:1.0	value:inf
+validation.test:405	dist_chi_squared_cdf	d:5.0 d:-inf	value:0.0
+validation.test:405	dist_chi_squared_cdf	d:5.0 d:inf	value:1.0
+validation.test:405	dist_chi_squared_pdf	d:5.0 d:-inf	value:0.0
+validation.test:405	dist_chi_squared_pdf	d:5.0 d:inf	value:0.0
+validation.test:410	dist_chi_squared_cdf	d:5.0 d:nan	error:chi_squared:
+validation.test:417	dist_exponential_cdf	d:-1.0 d:0.5	error:exponential: rate must be > 0, got -1
+validation.test:422	dist_exponential_pdf	d:nan d:0.5	error:exponential: rate must be finite, got nan
+validation.test:427	dist_exponential_sample	d:inf	error:exponential: rate must be finite, got inf
+validation.test:437	dist_exponential_quantile	d:1.0 d:1.5	error:exponential: Probability argument is 1.5, but must be >= 0 and <= 1
+validation.test:442	dist_exponential_quantile	d:1.0 d:nan	error:exponential:
+validation.test:447	dist_exponential_quantile	d:1.0 d:0.0	value:0.0
+validation.test:452	dist_exponential_quantile	d:1.0 d:1.0	value:inf
+validation.test:467	dist_exponential_cdf	d:1.0 d:-inf	value:0.0
+validation.test:467	dist_exponential_cdf	d:1.0 d:inf	value:1.0
+validation.test:467	dist_exponential_pdf	d:1.0 d:-inf	value:0.0
+validation.test:467	dist_exponential_pdf	d:1.0 d:inf	value:0.0
+validation.test:472	dist_exponential_cdf	d:1.0 d:nan	error:exponential:
+validation.test:479	dist_extreme_value_cdf	d:0.0 d:0.0 d:0.5	error:extreme_value: scale must be > 0, got 0
+validation.test:484	dist_extreme_value_pdf	d:nan d:1.0 d:0.5	error:extreme_value: location must be finite, got nan
+validation.test:489	dist_extreme_value_sample	d:inf d:1.0	error:extreme_value: location must be finite, got inf
+validation.test:499	dist_extreme_value_pdf	d:0.0 d:nan d:0.5	error:extreme_value: scale must be finite, got nan
+validation.test:504	dist_extreme_value_sample	d:0.0 d:inf	error:extreme_value: scale must be finite, got inf
+validation.test:514	dist_extreme_value_quantile	d:0.0 d:1.0 d:1.5	error:extreme_value: Probability argument is 1.5, but must be >= 0 and <= 1
+validation.test:519	dist_extreme_value_quantile	d:0.0 d:1.0 d:nan	error:extreme_value:
+validation.test:524	dist_extreme_value_quantile	d:0.0 d:1.0 d:0.0	value:-inf
+validation.test:529	dist_extreme_value_quantile	d:0.0 d:1.0 d:1.0	value:inf
+validation.test:544	dist_extreme_value_cdf	d:0.0 d:1.0 d:-inf	value:0.0
+validation.test:544	dist_extreme_value_cdf	d:0.0 d:1.0 d:inf	value:1.0
+validation.test:544	dist_extreme_value_pdf	d:0.0 d:1.0 d:-inf	value:0.0
+validation.test:544	dist_extreme_value_pdf	d:0.0 d:1.0 d:inf	value:0.0
+validation.test:549	dist_extreme_value_cdf	d:0.0 d:1.0 d:nan	error:extreme_value:
+validation.test:556	dist_fisher_f_cdf	d:0.0 d:10.0 d:0.5	error:fisher_f: d1 must be > 0, got 0
+validation.test:561	dist_fisher_f_cdf	d:5.0 d:0.0 d:0.5	error:fisher_f: d2 must be > 0, got 0
+validation.test:566	dist_fisher_f_pdf	d:nan d:10.0 d:0.5	error:fisher_f: d1 must be finite, got nan
+validation.test:571	dist_fisher_f_sample	d:inf d:10.0	error:fisher_f: d1 must be finite, got inf
+validation.test:581	dist_fisher_f_pdf	d:5.0 d:nan d:0.5	error:fisher_f: d2 must be finite, got nan
+validation.test:586	dist_fisher_f_sample	d:5.0 d:inf	error:fisher_f: d2 must be finite, got inf
+validation.test:596	dist_fisher_f_quantile	d:5.0 d:10.0 d:1.5	error:fisher_f: Probability argument is 1.5, but must be >= 0 and <= 1
+validation.test:601	dist_fisher_f_quantile	d:5.0 d:10.0 d:nan	error:fisher_f:
+validation.test:606	dist_fisher_f_quantile	d:5.0 d:10.0 d:0.0	value:0.0
+validation.test:611	dist_fisher_f_quantile	d:5.0 d:10.0 d:1.0	value:inf
+validation.test:626	dist_fisher_f_cdf	d:5.0 d:10.0 d:-inf	value:0.0
+validation.test:626	dist_fisher_f_cdf	d:5.0 d:10.0 d:inf	value:1.0
+validation.test:626	dist_fisher_f_pdf	d:5.0 d:10.0 d:-inf	value:0.0
+validation.test:626	dist_fisher_f_pdf	d:5.0 d:10.0 d:inf	value:0.0
+validation.test:631	dist_fisher_f_cdf	d:5.0 d:10.0 d:nan	error:fisher_f:
+validation.test:638	dist_gamma_cdf	d:0.0 d:1.0 d:1.5	error:gamma: shape must be > 0, got 0
+validation.test:643	dist_gamma_cdf	d:2.0 d:-1.0 d:1.5	error:gamma: scale must be > 0, got -1
+validation.test:648	dist_gamma_pdf	d:nan d:1.0 d:1.5	error:gamma: shape must be finite, got nan
+validation.test:653	dist_gamma_sample	d:inf d:1.0	error:gamma: shape must be finite, got inf
+validation.test:663	dist_gamma_pdf	d:2.0 d:nan d:1.5	error:gamma: scale must be finite, got nan
+validation.test:668	dist_gamma_sample	d:2.0 d:inf	error:gamma: scale must be finite, got inf
+validation.test:678	dist_gamma_quantile	d:2.0 d:1.0 d:1.5	error:gamma: Probability argument is 1.5, but must be >= 0 and <= 1
+validation.test:683	dist_gamma_quantile	d:2.0 d:1.0 d:nan	error:gamma:
+validation.test:688	dist_gamma_quantile	d:2.0 d:1.0 d:0.0	value:0.0
+validation.test:693	dist_gamma_quantile	d:2.0 d:1.0 d:1.0	value:inf
+validation.test:708	dist_gamma_cdf	d:2.0 d:1.0 d:-inf	value:0.0
+validation.test:708	dist_gamma_cdf	d:2.0 d:1.0 d:inf	value:1.0
+validation.test:708	dist_gamma_pdf	d:2.0 d:1.0 d:-inf	value:0.0
+validation.test:708	dist_gamma_pdf	d:2.0 d:1.0 d:inf	value:0.0
+validation.test:713	dist_gamma_cdf	d:2.0 d:1.0 d:nan	error:gamma:
+validation.test:720	dist_geometric_cdf	d:0.0 d:2.0	error:geometric: prob must be > 0, got 0
+validation.test:725	dist_geometric_cdf	d:1.5 d:2.0	error:geometric: prob must be between 0 and 1, got 1.5
+validation.test:730	dist_geometric_pdf	d:nan d:2.0	error:geometric: prob must be finite, got nan
+validation.test:735	dist_geometric_sample	d:inf	error:geometric: prob must be finite, got inf
+validation.test:745	dist_geometric_quantile	d:0.5 d:1.5	error:geometric: Probability argument is 1.5, but must be >= 0 and <= 1
+validation.test:750	dist_geometric_quantile	d:0.5 d:nan	error:geometric:
+validation.test:755	dist_geometric_quantile	d:0.5 d:0.0	value:0.0
+validation.test:760	dist_geometric_quantile	d:0.5 d:1.0	value:inf
+validation.test:777	dist_hypergeometric_cdf	i:-1 i:5 i:50 d:2.0	error:hypergeometric: successes must be >= 0, got -1
+validation.test:782	dist_hypergeometric_cdf	i:10 i:5 i:0 d:2.0	error:hypergeometric: population must be > 0, got 0
+validation.test:787	dist_hypergeometric_cdf	i:60 i:5 i:50 d:2.0	error:hypergeometric: successes and draws must be <= population
+validation.test:792	dist_hypergeometric_quantile	i:10 i:5 i:50 d:1.5	error:hypergeometric: Probability argument is 1.5, but must be >= 0 and <= 1
+validation.test:797	dist_hypergeometric_quantile	i:10 i:5 i:50 d:nan	error:hypergeometric:
+validation.test:802	dist_hypergeometric_quantile	i:10 i:5 i:50 d:0.0	int:0
+validation.test:807	dist_hypergeometric_quantile	i:10 i:5 i:50 d:1.0	int:5
+validation.test:906	dist_inverse_gamma_cdf	d:0.0 d:2.0 d:0.5	error:inverse_gamma: shape must be > 0, got 0
+validation.test:911	dist_inverse_gamma_cdf	d:3.0 d:0.0 d:0.5	error:inverse_gamma: scale must be > 0, got 0
+validation.test:916	dist_inverse_gamma_pdf	d:nan d:2.0 d:0.5	error:inverse_gamma: shape must be finite, got nan
+validation.test:921	dist_inverse_gamma_sample	d:inf d:2.0	error:inverse_gamma: shape must be finite, got inf
+validation.test:931	dist_inverse_gamma_pdf	d:3.0 d:nan d:0.5	error:inverse_gamma: scale must be finite, got nan
+validation.test:936	dist_inverse_gamma_sample	d:3.0 d:inf	error:inverse_gamma: scale must be finite, got inf
+validation.test:946	dist_inverse_gamma_quantile	d:3.0 d:2.0 d:1.5	error:inverse_gamma: Probability argument is 1.5, but must be >= 0 and <= 1
+validation.test:951	dist_inverse_gamma_quantile	d:3.0 d:2.0 d:nan	error:inverse_gamma:
+validation.test:956	dist_inverse_gamma_quantile	d:3.0 d:2.0 d:0.0	value:0.0
+validation.test:961	dist_inverse_gamma_quantile	d:3.0 d:2.0 d:1.0	value:inf
+validation.test:976	dist_inverse_gamma_cdf	d:3.0 d:2.0 d:-inf	value:0.0
+validation.test:976	dist_inverse_gamma_cdf	d:3.0 d:2.0 d:inf	value:1.0
+validation.test:976	dist_inverse_gamma_pdf	d:3.0 d:2.0 d:-inf	value:0.0
+validation.test:976	dist_inverse_gamma_pdf	d:3.0 d:2.0 d:inf	value:0.0
+validation.test:981	dist_inverse_gamma_cdf	d:3.0 d:2.0 d:nan	error:inverse_gamma:
+validation.test:988	dist_inverse_gaussian_cdf	d:0.0 d:2.0 d:0.5	error:inverse_gaussian: mean must be > 0, got 0
+validation.test:993	dist_inverse_gaussian_cdf	d:1.0 d:0.0 d:0.5	error:inverse_gaussian: shape must be > 0, got 0
+validation.test:998	dist_inverse_gaussian_pdf	d:nan d:2.0 d:0.5	error:inverse_gaussian: mean must be finite, got nan
+validation.test:1003	dist_inverse_gaussian_sample	d:inf d:2.0	error:inverse_gaussian: mean must be finite, got inf
+validation.test:1013	dist_inverse_gaussian_pdf	d:1.0 d:nan d:0.5	error:inverse_gaussian: shape must be finite, got nan
+validation.test:1018	dist_inverse_gaussian_sample	d:1.0 d:inf	error:inverse_gaussian: shape must be finite, got inf
+validation.test:1028	dist_inverse_gaussian_quantile	d:1.0 d:2.0 d:1.5	error:inverse_gaussian: Probability argument is 1.5, but must be >= 0 and <= 1
+validation.test:1033	dist_inverse_gaussian_quantile	d:1.0 d:2.0 d:nan	error:inverse_gaussian:
+validation.test:1038	dist_inverse_gaussian_quantile	d:1.0 d:2.0 d:0.0	value:0.0
+validation.test:1043	dist_inverse_gaussian_quantile	d:1.0 d:2.0 d:1.0	value:inf
+validation.test:1058	dist_inverse_gaussian_cdf	d:1.0 d:2.0 d:-inf	value:0.0
+validation.test:1058	dist_inverse_gaussian_cdf	d:1.0 d:2.0 d:inf	value:1.0
+validation.test:1058	dist_inverse_gaussian_pdf	d:1.0 d:2.0 d:-inf	value:0.0
+validation.test:1058	dist_inverse_gaussian_pdf	d:1.0 d:2.0 d:inf	value:0.0
+validation.test:1063	dist_inverse_gaussian_cdf	d:1.0 d:2.0 d:nan	error:inverse_gaussian:
+validation.test:1132	dist_laplace_cdf	d:0.0 d:0.0 d:0.5	error:laplace: scale must be > 0, got 0
+validation.test:1137	dist_laplace_pdf	d:nan d:1.0 d:0.5	error:laplace: location must be finite, got nan
+validation.test:1142	dist_laplace_sample	d:inf d:1.0	error:laplace: location must be finite, got inf
+validation.test:1152	dist_laplace_pdf	d:0.0 d:nan d:0.5	error:laplace: scale must be finite, got nan
+validation.test:1157	dist_laplace_sample	d:0.0 d:inf	error:laplace: scale must be finite, got inf
+validation.test:1167	dist_laplace_quantile	d:0.0 d:1.0 d:1.5	error:laplace: Probability argument is 1.5, but must be >= 0 and <= 1
+validation.test:1172	dist_laplace_quantile	d:0.0 d:1.0 d:nan	error:laplace:
+validation.test:1177	dist_laplace_quantile	d:0.0 d:1.0 d:0.0	value:-inf
+validation.test:1182	dist_laplace_quantile	d:0.0 d:1.0 d:1.0	value:inf
+validation.test:1197	dist_laplace_cdf	d:0.0 d:1.0 d:-inf	value:0.0
+validation.test:1197	dist_laplace_cdf	d:0.0 d:1.0 d:inf	value:1.0
+validation.test:1197	dist_laplace_pdf	d:0.0 d:1.0 d:-inf	value:0.0
+validation.test:1197	dist_laplace_pdf	d:0.0 d:1.0 d:inf	value:0.0
+validation.test:1202	dist_laplace_cdf	d:0.0 d:1.0 d:nan	error:laplace:
+validation.test:1209	dist_logistic_cdf	d:0.0 d:0.0 d:0.5	error:logistic: scale must be > 0, got 0
+validation.test:1214	dist_logistic_pdf	d:nan d:1.0 d:0.5	error:logistic: location must be finite, got nan
+validation.test:1219	dist_logistic_sample	d:inf d:1.0	error:logistic: location must be finite, got inf
+validation.test:1229	dist_logistic_pdf	d:0.0 d:nan d:0.5	error:logistic: scale must be finite, got nan
+validation.test:1234	dist_logistic_sample	d:0.0 d:inf	error:logistic: scale must be finite, got inf
+validation.test:1244	dist_logistic_quantile	d:0.0 d:1.0 d:1.5	error:logistic: Probability argument is 1.5, but must be >= 0 and <= 1
+validation.test:1249	dist_logistic_quantile	d:0.0 d:1.0 d:nan	error:logistic:
+validation.test:1254	dist_logistic_quantile	d:0.0 d:1.0 d:0.0	value:-inf
+validation.test:1259	dist_logistic_quantile	d:0.0 d:1.0 d:1.0	value:inf
+validation.test:1274	dist_logistic_cdf	d:0.0 d:1.0 d:-inf	value:0.0
+validation.test:1274	dist_logistic_cdf	d:0.0 d:1.0 d:inf	value:1.0
+validation.test:1274	dist_logistic_pdf	d:0.0 d:1.0 d:-inf	value:0.0
+validation.test:1274	dist_logistic_pdf	d:0.0 d:1.0 d:inf	value:0.0
+validation.test:1279	dist_logistic_cdf	d:0.0 d:1.0 d:nan	error:logistic:
+validation.test:1286	dist_lognormal_cdf	d:0.0 d:0.0 d:0.5	error:lognormal: stddev must be > 0, got 0
+validation.test:1291	dist_lognormal_pdf	d:nan d:1.0 d:0.5	error:lognormal: mean must be finite, got nan
+validation.test:1296	dist_lognormal_sample	d:inf d:1.0	error:lognormal: mean must be finite, got inf
+validation.test:1306	dist_lognormal_pdf	d:0.0 d:nan d:0.5	error:lognormal: stddev must be finite, got nan
+validation.test:1311	dist_lognormal_sample	d:0.0 d:inf	error:lognormal: stddev must be finite, got inf
+validation.test:1321	dist_lognormal_quantile	d:0.0 d:1.0 d:1.5	error:lognormal: Probability argument is 1.5, but must be >= 0 and <= 1
+validation.test:1326	dist_lognormal_quantile	d:0.0 d:1.0 d:nan	error:lognormal:
+validation.test:1331	dist_lognormal_quantile	d:0.0 d:1.0 d:0.0	value:0.0
+validation.test:1336	dist_lognormal_quantile	d:0.0 d:1.0 d:1.0	value:inf
+validation.test:1351	dist_lognormal_cdf	d:0.0 d:1.0 d:-inf	value:0.0
+validation.test:1351	dist_lognormal_cdf	d:0.0 d:1.0 d:inf	value:1.0
+validation.test:1351	dist_lognormal_pdf	d:0.0 d:1.0 d:-inf	value:0.0
+validation.test:1351	dist_lognormal_pdf	d:0.0 d:1.0 d:inf	value:0.0
+validation.test:1356	dist_lognormal_cdf	d:0.0 d:1.0 d:nan	error:lognormal:
+validation.test:1363	dist_negative_binomial_cdf	i:0 d:0.5 d:5.0	error:negative_binomial: successes must be > 0, got 0
+validation.test:1368	dist_negative_binomial_cdf	i:10 d:0.0 d:5.0	error:negative_binomial: prob must be > 0, got 0
+validation.test:1373	dist_negative_binomial_pdf	i:10 d:nan d:5.0	error:negative_binomial: prob must be finite, got nan
+validation.test:1378	dist_negative_binomial_sample	i:10 d:inf	error:negative_binomial: prob must be finite, got inf
+validation.test:1388	dist_negative_binomial_quantile	i:10 d:0.5 d:1.5	error:negative_binomial: Probability argument is 1.5, but must be >= 0 and <= 1
+validation.test:1393	dist_negative_binomial_quantile	i:10 d:0.5 d:nan	error:negative_binomial:
+validation.test:1398	dist_negative_binomial_quantile	i:10 d:0.5 d:0.0	int:0
+validation.test:1403	dist_negative_binomial_quantile	i:10 d:0.5 d:1.0	error:negative_binomial: quantile is inf and cannot be returned as BIGINT
+validation.test:1783	dist_normal_cdf	d:0.0 d:0.0 d:0.5	error:normal: stddev must be > 0, got 0
+validation.test:1788	dist_normal_pdf	d:nan d:1.0 d:0.5	error:normal: mean must be finite, got nan
+validation.test:1793	dist_normal_sample	d:inf d:1.0	error:normal: mean must be finite, got inf
+validation.test:1803	dist_normal_pdf	d:0.0 d:nan d:0.5	error:normal: stddev must be finite, got nan
+validation.test:1808	dist_normal_sample	d:0.0 d:inf	error:normal: stddev must be finite, got inf
+validation.test:1818	dist_normal_quantile	d:0.0 d:1.0 d:1.5	error:normal: Probability argument is 1.5, but must be >= 0 and <= 1
+validation.test:1823	dist_normal_quantile	d:0.0 d:1.0 d:nan	error:normal:
+validation.test:1828	dist_normal_quantile	d:0.0 d:1.0 d:0.0	value:-inf
+validation.test:1833	dist_normal_quantile	d:0.0 d:1.0 d:1.0	value:inf
+validation.test:1848	dist_normal_cdf	d:0.0 d:1.0 d:-inf	value:0.0
+validation.test:1848	dist_normal_cdf	d:0.0 d:1.0 d:inf	value:1.0
+validation.test:1848	dist_normal_pdf	d:0.0 d:1.0 d:-inf	value:0.0
+validation.test:1848	dist_normal_pdf	d:0.0 d:1.0 d:inf	value:0.0
+validation.test:1853	dist_normal_cdf	d:0.0 d:1.0 d:nan	error:normal:
+validation.test:1860	dist_pareto_cdf	d:0.0 d:3.0 d:1.5	error:pareto: scale must be > 0, got 0
+validation.test:1865	dist_pareto_cdf	d:1.0 d:0.0 d:1.5	error:pareto: shape must be > 0, got 0
+validation.test:1870	dist_pareto_pdf	d:nan d:3.0 d:1.5	error:pareto: scale must be finite, got nan
+validation.test:1875	dist_pareto_sample	d:inf d:3.0	error:pareto: scale must be finite, got inf
+validation.test:1885	dist_pareto_pdf	d:1.0 d:nan d:1.5	error:pareto: shape must be finite, got nan
+validation.test:1890	dist_pareto_sample	d:1.0 d:inf	error:pareto: shape must be finite, got inf
+validation.test:1900	dist_pareto_quantile	d:1.0 d:3.0 d:1.5	error:pareto: Probability argument is 1.5, but must be >= 0 and <= 1
+validation.test:1905	dist_pareto_quantile	d:1.0 d:3.0 d:nan	error:pareto:
+validation.test:1910	dist_pareto_quantile	d:1.0 d:3.0 d:0.0	value:1.0
+validation.test:1915	dist_pareto_quantile	d:1.0 d:3.0 d:1.0	value:inf
+validation.test:1930	dist_pareto_cdf	d:1.0 d:3.0 d:-inf	value:0.0
+validation.test:1930	dist_pareto_cdf	d:1.0 d:3.0 d:inf	value:1.0
+validation.test:1930	dist_pareto_pdf	d:1.0 d:3.0 d:-inf	value:0.0
+validation.test:1930	dist_pareto_pdf	d:1.0 d:3.0 d:inf	value:0.0
+validation.test:1935	dist_pareto_cdf	d:1.0 d:3.0 d:nan	error:pareto:
+validation.test:1942	dist_poisson_cdf	d:0.0 d:3.0	error:poisson: rate must be > 0, got 0
+validation.test:1947	dist_poisson_pdf	d:nan d:3.0	error:poisson: rate must be finite, got nan
+validation.test:1952	dist_poisson_sample	d:inf	error:poisson: rate must be finite, got inf
+validation.test:1962	dist_poisson_quantile	d:5.0 d:1.5	error:poisson: Probability argument is 1.5, but must be >= 0 and <= 1
+validation.test:1967	dist_poisson_quantile	d:5.0 d:nan	error:poisson:
+validation.test:1972	dist_poisson_quantile	d:5.0 d:0.0	value:0.0
+validation.test:1977	dist_poisson_quantile	d:5.0 d:1.0	value:inf
+validation.test:2148	dist_students_t_cdf	d:0.0 d:1.5	error:students_t: degrees_of_freedom must be > 0, got 0
+validation.test:2153	dist_students_t_pdf	d:nan d:1.5	error:students_t: degrees_of_freedom must be finite, got nan
+validation.test:2158	dist_students_t_sample	d:inf	error:students_t: degrees_of_freedom must be finite, got inf
+validation.test:2168	dist_students_t_quantile	d:10.0 d:1.5	error:students_t: Probability argument is 1.5, but must be >= 0 and <= 1
+validation.test:2173	dist_students_t_quantile	d:10.0 d:nan	error:students_t:
+validation.test:2178	dist_students_t_quantile	d:10.0 d:0.0	value:-inf
+validation.test:2183	dist_students_t_quantile	d:10.0 d:1.0	value:inf
+validation.test:2198	dist_students_t_cdf	d:10.0 d:-inf	value:0.0
+validation.test:2198	dist_students_t_cdf	d:10.0 d:inf	value:1.0
+validation.test:2198	dist_students_t_pdf	d:10.0 d:-inf	value:0.0
+validation.test:2198	dist_students_t_pdf	d:10.0 d:inf	value:0.0
+validation.test:2203	dist_students_t_cdf	d:10.0 d:nan	error:students_t:
+validation.test:2210	dist_triangular_cdf	d:0.0 d:2.0 d:1.0 d:0.25	error:triangular: parameters must satisfy lower <= mode <= upper and lower < upper
+validation.test:2215	dist_triangular_cdf	d:1.0 d:1.0 d:1.0 d:0.25	error:triangular: parameters must satisfy lower <= mode <= upper and lower < upper
+validation.test:2220	dist_triangular_pdf	d:nan d:0.5 d:1.0 d:0.25	error:triangular: lower must be finite, got nan
+validation.test:2225	dist_triangular_sample	d:inf d:0.5 d:1.0	error:triangular: lower must be finite, got inf
+validation.test:2235	dist_triangular_pdf	d:0.0 d:nan d:1.0 d:0.25	error:triangular: mode must be finite, got nan
+validation.test:2240	dist_triangular_sample	d:0.0 d:inf d:1.0	error:triangular: mode must be finite, got inf
+validation.test:2250	dist_triangular_pdf	d:0.0 d:0.5 d:nan d:0.25	error:triangular: upper must be finite, got nan
+validation.test:2255	dist_triangular_sample	d:0.0 d:0.5 d:inf	error:triangular: upper must be finite, got inf
+validation.test:2265	dist_triangular_quantile	d:0.0 d:0.5 d:1.0 d:1.5	error:triangular: Probability argument is 1.5, but must be >= 0 and <= 1
+validation.test:2270	dist_triangular_quantile	d:0.0 d:0.5 d:1.0 d:nan	error:triangular:
+validation.test:2275	dist_triangular_quantile	d:0.0 d:0.5 d:1.0 d:0.0	value:0.0
+validation.test:2280	dist_triangular_quantile	d:0.0 d:0.5 d:1.0 d:1.0	value:1.0
+validation.test:2295	dist_triangular_cdf	d:0.0 d:0.5 d:1.0 d:-inf	value:0.0
+validation.test:2295	dist_triangular_cdf	d:0.0 d:0.5 d:1.0 d:inf	value:1.0
+validation.test:2295	dist_triangular_pdf	d:0.0 d:0.5 d:1.0 d:-inf	value:0.0
+validation.test:2295	dist_triangular_pdf	d:0.0 d:0.5 d:1.0 d:inf	value:0.0
+validation.test:2300	dist_triangular_cdf	d:0.0 d:0.5 d:1.0 d:nan	error:triangular:
+validation.test:2307	dist_uniform_real_cdf	d:1.0 d:1.0 d:0.5	error:uniform_real: min must be < max, got min=1 max=1
+validation.test:2312	dist_uniform_real_pdf	d:nan d:1.0 d:0.5	error:uniform_real: min must be finite, got nan
+validation.test:2317	dist_uniform_real_sample	d:inf d:1.0	error:uniform_real: min must be finite, got inf
+validation.test:2327	dist_uniform_real_pdf	d:0.0 d:nan d:0.5	error:uniform_real: max must be finite, got nan
+validation.test:2332	dist_uniform_real_sample	d:0.0 d:inf	error:uniform_real: max must be finite, got inf
+validation.test:2342	dist_uniform_real_quantile	d:0.0 d:1.0 d:1.5	error:uniform_real: Probability argument is 1.5, but must be >= 0 and <= 1
+validation.test:2347	dist_uniform_real_quantile	d:0.0 d:1.0 d:nan	error:uniform_real:
+validation.test:2352	dist_uniform_real_quantile	d:0.0 d:1.0 d:0.0	value:0.0
+validation.test:2357	dist_uniform_real_quantile	d:0.0 d:1.0 d:1.0	value:1.0
+validation.test:2372	dist_uniform_real_cdf	d:0.0 d:1.0 d:-inf	value:0.0
+validation.test:2372	dist_uniform_real_cdf	d:0.0 d:1.0 d:inf	value:1.0
+validation.test:2372	dist_uniform_real_pdf	d:0.0 d:1.0 d:-inf	value:0.0
+validation.test:2372	dist_uniform_real_pdf	d:0.0 d:1.0 d:inf	value:0.0
+validation.test:2377	dist_uniform_real_cdf	d:0.0 d:1.0 d:nan	error:uniform_real:
+validation.test:2384	dist_weibull_cdf	d:0.0 d:1.0 d:0.5	error:weibull: shape must be > 0, got 0
+validation.test:2389	dist_weibull_cdf	d:1.5 d:0.0 d:0.5	error:weibull: scale must be > 0, got 0
+validation.test:2394	dist_weibull_pdf	d:nan d:1.0 d:0.5	error:weibull: shape must be finite, got nan
+validation.test:2399	dist_weibull_sample	d:inf d:1.0	error:weibull: shape must be finite, got inf
+validation.test:2409	dist_weibull_pdf	d:1.5 d:nan d:0.5	error:weibull: scale must be finite, got nan
+validation.test:2414	dist_weibull_sample	d:1.5 d:inf	error:weibull: scale must be finite, got inf
+validation.test:2424	dist_weibull_quantile	d:1.5 d:1.0 d:1.5	error:weibull: Probability argument is 1.5, but must be >= 0 and <= 1
+validation.test:2429	dist_weibull_quantile	d:1.5 d:1.0 d:nan	error:weibull:
+validation.test:2434	dist_weibull_quantile	d:1.5 d:1.0 d:0.0	value:0.0
+validation.test:2439	dist_weibull_quantile	d:1.5 d:1.0 d:1.0	value:inf
+validation.test:2454	dist_weibull_cdf	d:1.5 d:1.0 d:-inf	value:0.0
+validation.test:2454	dist_weibull_cdf	d:1.5 d:1.0 d:inf	value:1.0
+validation.test:2454	dist_weibull_pdf	d:1.5 d:1.0 d:-inf	value:0.0
+validation.test:2454	dist_weibull_pdf	d:1.5 d:1.0 d:inf	value:0.0
+validation.test:2459	dist_weibull_cdf	d:1.5 d:1.0 d:nan	error:weibull:
+weibull.test:8	dist_weibull_pdf	d:1.5 d:1.0 d:0.5	round:6:0.744783
+weibull.test:13	dist_weibull_pdf	d:1.5 d:1.0 d:1.0	round:6:0.551819
+weibull.test:18	dist_weibull_pdf	d:1.5 d:1.0 d:2.0	round:6:0.125382
+weibull.test:30	dist_weibull_cdf	d:1.5 d:1.0 d:0.5	round:6:0.297811
+weibull.test:35	dist_weibull_cdf	d:1.5 d:1.0 d:1.0	round:6:0.632121
+weibull.test:40	dist_weibull_cdf	d:1.5 d:1.0 d:2.0	round:6:0.940894
+weibull.test:70	dist_weibull_quantile	d:1.5 d:1.0 d:0.5	round:6:0.783220
+weibull.test:75	dist_weibull_quantile	d:1.5 d:1.0 d:0.95	round:6:2.078111
+uniform_int.test:33	dist_uniform_int_pdf	d:1.0 d:6.0 i:0	round:6:0.0
+uniform_int.test:33	dist_uniform_int_pdf	d:1.0 d:6.0 i:1	round:6:0.166667
+uniform_int.test:33	dist_uniform_int_pdf	d:1.0 d:6.0 i:6	round:6:0.166667
+uniform_int.test:33	dist_uniform_int_pdf	d:1.0 d:6.0 i:7	round:6:0.0
+uniform_int.test:33	dist_uniform_int_pdf	d:1.0 d:6.0 null	null
+uniform_int.test:33	dist_uniform_int_cdf	d:1.0 d:6.0 i:0	round:6:0.0
+uniform_int.test:33	dist_uniform_int_cdf	d:1.0 d:6.0 i:1	round:6:0.166667
+uniform_int.test:33	dist_uniform_int_cdf	d:1.0 d:6.0 i:3	round:6:0.5
+uniform_int.test:33	dist_uniform_int_cdf	d:1.0 d:6.0 i:6	round:6:1.0
+uniform_int.test:33	dist_uniform_int_cdf	d:1.0 d:6.0 i:7	round:6:1.0
+uniform_int.test:33	dist_uniform_int_cdf	d:1.0 d:6.0 null	null
+uniform_int.test:69	dist_uniform_int_quantile	d:1.0 d:6.0 d:0.0	int:1
+uniform_int.test:69	dist_uniform_int_quantile	d:1.0 d:6.0 d:0.05	int:1
+uniform_int.test:69	dist_uniform_int_quantile	d:1.0 d:6.0 d:0.5	int:3
+uniform_int.test:69	dist_uniform_int_quantile	d:1.0 d:6.0 d:0.95	int:6
+uniform_int.test:69	dist_uniform_int_quantile	d:1.0 d:6.0 d:1.0	int:6
+uniform_int.test:79	dist_uniform_int_quantile	d:1.0 d:6.0 d:0.16666666666666666	int:1
+uniform_int.test:128	dist_uniform_int_quantile	d:-9007199254740992.0 d:9007199254740992.0 d:0.0	int:-9007199254740992
+uniform_int.test:128	dist_uniform_int_quantile	d:-9007199254740992.0 d:9007199254740992.0 d:1.0	int:9007199254740992
+uniform_int.test:232	dist_uniform_int_quantile	d:-2.0 d:2.0 d:0.5	int:0
+uniform_int.test:232	dist_uniform_int_pdf	d:-2.0 d:2.0 i:0	round:9:0.2
+uniform_int.test:232	dist_uniform_int_cdf	d:-2.0 d:2.0 i:0	round:9:0.6
+uniform_int.test:232	dist_uniform_int_quantile	null d:2.0 d:0.5	null
+uniform_int.test:232	dist_uniform_int_quantile	d:1.0 d:6.0 null	null
+common_behavior.test:247	dist_normal_cdf	d:0.0 d:1.0 null	null
+common_behavior.test:247	dist_normal_cdf	d:0.0 d:1.0 d:0.0	value:0.5
+common_behavior.test:253	dist_normal_cdf	null d:1.0 d:0.0	null
+common_behavior.test:283	dist_normal_cdf	d:-1.0 d:1.0 d:0.0	round:6:0.841345
+common_behavior.test:283	dist_normal_cdf	d:1.0 d:1.0 d:0.0	round:6:0.158655
+common_behavior.test:291	dist_normal_pdf	d:0.0 d:-1.0 d:0.0	error:normal: stddev must be > 0, got -1
+edge_cases.test:33	dist_poisson_quantile	d:4.5 d:0.0	value:0.0
+edge_cases.test:33	dist_binomial_quantile	i:10 d:0.5 d:1.0	int:10
