@@ -28,23 +28,6 @@ template <typename T> constexpr ArrowType arrow_type() {
     }
 }
 
-/// Whether a column of this type has the values of a parameter of type T. Hosts give the types of the manifest; a
-/// DOUBLE also takes integers.
-template <typename T> bool accepts(ArrowType type) {
-    switch (type) {
-        case NANOARROW_TYPE_INT8:
-        case NANOARROW_TYPE_INT16:
-        case NANOARROW_TYPE_INT32:
-        case NANOARROW_TYPE_INT64:
-            return true;
-        case NANOARROW_TYPE_FLOAT:
-        case NANOARROW_TYPE_DOUBLE:
-            return std::is_same_v<T, double>;
-        default:
-            return false;
-    }
-}
-
 template <typename T> std::optional<T> value(const ArrowArrayView* column, int64_t row) {
     if (ArrowArrayViewIsNull(column, row)) return std::nullopt;
     if constexpr (std::is_same_v<T, double>) {
@@ -137,13 +120,13 @@ struct Scalar<F> : ScalarFunction {
    private:
     std::string what(size_t position) const { return "argument " + std::to_string(position + 1) + " of " + name_; }
 
-    /// The column of the argument at this position, of a type that has its values.
+    /// The column of the argument at this position, in the type of its parameter, which hosts give.
     template <typename T> Result<void> column(const Array& batch, size_t position, const ArrowArrayView*& found) const {
         const auto [constant, index] = sources_[position];
         const Array& values = constant ? *constants_ : batch;
         if (index >= values.columns()) return fail(what(position) + " is missing");
         found = values.column(index);
-        if (!accepts<T>(found->storage_type)) {
+        if (found->storage_type != arrow_type<T>()) {
             return fail(what(position) + std::string(" must be ") +
                         (std::is_same_v<T, double> ? "a DOUBLE" : "a BIGINT"));
         }

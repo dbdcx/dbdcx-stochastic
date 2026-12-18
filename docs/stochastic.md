@@ -57,7 +57,8 @@ Every distribution has four functions, `dist_<distribution>_<function>`:
 | `uniform_real` | `min`, `max` | DOUBLE | DOUBLE |
 | `weibull` | `shape`, `scale` | DOUBLE | DOUBLE |
 
-Parameters are DOUBLE unless the table says otherwise. A DOUBLE argument may also be an integer.
+Parameters are DOUBLE unless the table says otherwise. The host converts the arguments to these types, as SQL does: an
+integer for a DOUBLE is converted, a DOUBLE for a BIGINT or text is an error.
 
 A NULL argument gives NULL. Invalid parameters are an error that fails the query, with the message of DuckDB, which
 names the distribution: `normal: stddev must be > 0, got -1`, `normal: Probability argument is 1.5, but must be >= 0 and
@@ -70,9 +71,9 @@ repeated. Integer samples whose distribution reaches beyond 2^53 are an error, a
 
 ## Differences from DuckDB
 
-**100 functions.** The SDK allows an extension at most 100 functions (the manifest of `dbdcx.yaml`), and DuckDB's
-extension has about 800 scalar functions: 36 distributions with up to 24 functions each. The port has the four that
-queries use most, for the 25 distributions that are used most. Left out:
+**Fewer functions.** DuckDB's extension has about 800 scalar functions: 36 distributions with up to 24 functions each.
+The port has the four that queries use most, for the 25 distributions that are used most, 100 functions, the most that
+the SDK allowed when it was ported. Left out:
 
 - The functions `pmf` and `log_pmf` of discrete distributions, `log_pdf`, `cdf_complement`, `log_cdf`,
   `log_cdf_complement`, `quantile_complement`, `hazard`, `chf`, `mean`, `stddev`, `variance`, `mode`, `median`,
@@ -126,7 +127,7 @@ bazel test //...
 | --- | --- |
 | `driver_test` | The compiled extension on `dbdcx-driver`: DuckDB's cases and the references above, NULLs, constant and column arguments, and the mean and variance of 200000 samples of every distribution, as DuckDB's `sampling.test` |
 | `unit_test` | The distributions natively, without exceptions: the errors of Boost, the checks of parameters, discrete quantiles |
-| `browser_test_chromium`, `_firefox`, `_webkit` | The extension in browsers. The test context of the SDK calls only table functions, so it shows that the extension loads and answers |
+| `browser_test_chromium`, `_firefox`, `_webkit` | The extension in browsers: pdf, cdf and quantile of several distributions against the references, BIGINT and BOOLEAN results, errors, and arguments of other types, which the host rejects |
 | `clang_format_test`, `rustfmt_test`, `clippy_test` | Lint |
 
 The toolchain of the SDK has no exceptions. Boost.Math reports its errors to the handlers of `src/errors.h`, which keep

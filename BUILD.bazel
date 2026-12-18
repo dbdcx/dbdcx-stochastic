@@ -64,13 +64,11 @@ rust_test(
     name = "driver_test",
     srcs = ["tests/driver.rs"],
     data = [
-        "dbdcx.yaml",
         "tests/reference.tsv",
         "tests/upstream.tsv",
         ":stochastic",
     ],
     env = {
-        "MANIFEST": "$(rootpath dbdcx.yaml)",
         "REFERENCE_TSV": "$(rootpath tests/reference.tsv)",
         "STOCHASTIC_WASM": "$(rootpath :stochastic)",
         "UPSTREAM_TSV": "$(rootpath tests/upstream.tsv)",

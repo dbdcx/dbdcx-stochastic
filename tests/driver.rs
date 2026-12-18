@@ -6,7 +6,7 @@ use std::sync::{Arc, LazyLock, Mutex, PoisonError};
 
 use dbdcx::arrow_array::cast::AsArray;
 use dbdcx::arrow_array::types::{Float64Type, Int64Type};
-use dbdcx::arrow_array::{Array, ArrayRef, Float64Array, Int64Array, RecordBatch, RecordBatchOptions};
+use dbdcx::arrow_array::{Array, ArrayRef, Float64Array, Int64Array, NullArray, RecordBatch, RecordBatchOptions};
 use dbdcx::arrow_ipc::writer::StreamWriter;
 use dbdcx::arrow_schema::{DataType, Field, Schema};
 use dbdcx_driver::{Argument, Call, Extension, Kind, Output, Result, Session};
@@ -19,45 +19,6 @@ static SESSION: LazyLock<Mutex<Session>> = LazyLock::new(|| {
 fn run(call: &Call) -> Result<Output> {
     SESSION.lock().unwrap_or_else(PoisonError::into_inner).run(call, &())
 }
-
-/// A SQL type of the manifest.
-#[derive(Clone, Copy, Debug, PartialEq)]
-enum Type {
-    Double,
-    Bigint,
-    Bool,
-}
-
-/// The parameter types and the result type of every function, from dbdcx.yaml.
-static SIGNATURES: LazyLock<BTreeMap<String, (Vec<Type>, Type)>> = LazyLock::new(|| {
-    let types = |name: &str| match name {
-        "double" => Type::Double,
-        "bigint" => Type::Bigint,
-        "bool" => Type::Bool,
-        other => panic!("type {other}"),
-    };
-    let path = std::env::var_os("MANIFEST").expect("MANIFEST is set by bazel test");
-    let manifest = std::fs::read_to_string(path).unwrap();
-    let mut signatures = BTreeMap::new();
-    let mut function = None;
-    for line in manifest.lines() {
-        if let Some(name) = line.strip_prefix("  - name: ") {
-            function = Some(name.to_owned());
-            signatures.insert(name.to_owned(), (vec![], Type::Double));
-        } else if let Some(name) = line.strip_prefix("        type: ") {
-            signatures
-                .get_mut(function.as_ref().unwrap())
-                .unwrap()
-                .0
-                .push(types(name));
-        } else if let Some(name) = line.strip_prefix("    returns: ") {
-            signatures.get_mut(function.as_ref().unwrap()).unwrap().1 = types(name);
-        } else if line == "examples:" {
-            break;
-        }
-    }
-    signatures
-});
 
 /// An argument or a result.
 #[derive(Clone, Copy, Debug, PartialEq)]
@@ -77,23 +38,22 @@ fn value(text: &str) -> Value {
     }
 }
 
-/// The input stream of a scalar call: a column for each argument, a row for each of `rows`.
-fn input(types: &[Type], rows: &[Vec<Value>]) -> Vec<u8> {
-    let columns: Vec<ArrayRef> = types
-        .iter()
-        .enumerate()
-        .map(|(column, kind)| -> ArrayRef {
+/// The input stream of a scalar call: a column for each argument, a row for each of `rows`. A column has the type of its
+/// values, which the driver converts to that of the parameter as SQL does: doubles if one is a double, else integers.
+fn input(rows: &[Vec<Value>]) -> Vec<u8> {
+    let arguments = rows.first().map_or(0, Vec::len);
+    let columns: Vec<ArrayRef> = (0..arguments)
+        .map(|column| -> ArrayRef {
             let values = rows.iter().map(|row| row[column]);
-            match kind {
-                Type::Double => Arc::new(Float64Array::from_iter(values.map(|value| match value {
-                    Value::Double(number) => Some(number),
-                    Value::Integer(number) => Some(number as f64),
-                    _ => None,
-                }))),
-                _ => Arc::new(Int64Array::from_iter(values.map(|value| match value {
+            if values.clone().any(|value| matches!(value, Value::Double(_))) {
+                Arc::new(Float64Array::from_iter(values.map(number)))
+            } else if values.clone().any(|value| matches!(value, Value::Integer(_))) {
+                Arc::new(Int64Array::from_iter(values.map(|value| match value {
                     Value::Integer(number) => Some(number),
                     _ => None,
-                }))),
+                })))
+            } else {
+                Arc::new(NullArray::new(rows.len()))
             }
         })
         .collect();
@@ -118,9 +78,8 @@ fn stream(schema: Schema, columns: Vec<ArrayRef>, rows: usize) -> Vec<u8> {
 
 /// Calls a function for these rows of arguments, all of them columns; its results.
 fn call(function: &str, rows: &[Vec<Value>]) -> Result<Vec<Value>> {
-    let (types, _) = &SIGNATURES[function];
     let mut call = Call::new(Kind::Scalar, function);
-    call.arguments.push(Argument::Input(input(types, rows)));
+    call.arguments.push(Argument::Input(input(rows)));
     results(&run(&call)?)
 }
 
@@ -341,15 +300,27 @@ fn constants_and_columns_mix_and_nulls_give_null() {
         }
     }
 
-    // A NULL constant, and integers for a DOUBLE
+    // A NULL constant
     let mut call = Call::new(Kind::Scalar, "dist_poisson_pdf");
-    let x = Int64Array::from(vec![0, 2]);
-    let schema = Schema::new(vec![Field::new("x", DataType::Int64, true)]);
-    call.arguments
-        .push(Argument::Constant(Arc::new(Float64Array::from(vec![None::<f64>]))));
+    let x = Float64Array::from(vec![0.0, 2.0]);
+    let schema = Schema::new(vec![Field::new("x", DataType::Float64, true)]);
+    call.arguments.push(Argument::Null);
     call.arguments
         .push(Argument::Input(stream(schema, vec![Arc::new(x)], 2)));
     assert_eq!(results(&run(&call).unwrap()).unwrap(), [Value::Null, Value::Null]);
+
+    // Integers for a DOUBLE, which the host converts
+    let mut call = Call::new(Kind::Scalar, "dist_poisson_pdf");
+    let x = Int64Array::from(vec![0, 2]);
+    let schema = Schema::new(vec![Field::new("x", DataType::Int64, true)]);
+    call.arguments.push(Argument::Integer(5));
+    call.arguments
+        .push(Argument::Input(stream(schema, vec![Arc::new(x)], 2)));
+    let values = results(&run(&call).unwrap()).unwrap();
+    let expected = [0.006737946999085467, 0.08422433748856833];
+    for (actual, expected) in values.into_iter().zip(expected) {
+        assert!(close(number(actual).unwrap(), expected, 1e-12), "{actual:?}");
+    }
 }
 
 #[test]
@@ -361,16 +332,25 @@ fn an_error_in_any_row_fails_the_call() {
 }
 
 #[test]
-fn a_bigint_parameter_takes_no_double() {
+fn a_bigint_parameter_takes_no_double_and_a_double_no_text() {
     let rows = [vec![Value::Double(10.0), Value::Double(0.5), Value::Double(3.0)]];
-    let mut call = Call::new(Kind::Scalar, "dist_binomial_pdf");
-    call.arguments.push(Argument::Input(input(
-        &[Type::Double, Type::Double, Type::Double],
-        &rows,
-    )));
+    let error = call("dist_binomial_pdf", &rows).unwrap_err();
+    assert!(
+        error
+            .0
+            .contains("argument 1 of dist_binomial_pdf, trials, is Float64 and not Int64"),
+        "{}",
+        error.0
+    );
+    let mut call = Call::new(Kind::Scalar, "dist_normal_pdf");
+    call.arguments.push(Argument::Text("0".to_owned()));
+    call.arguments.push(Argument::Float(1.0));
+    call.arguments.push(Argument::Float(0.0));
     let error = run(&call).unwrap_err();
     assert!(
-        error.0.contains("argument 1 of dist_binomial_pdf must be a BIGINT"),
+        error
+            .0
+            .contains("argument 1 of dist_normal_pdf, mean, is Utf8 and not Float64"),
         "{}",
         error.0
     );
