@@ -65,22 +65,33 @@ inline std::string format_math_error(const char* message, double value) {
     return text;
 }
 
+/// An error that Boost reported, by the handler that it called.
+struct MathError {
+    enum class Kind { Domain, Pole, Evaluation, Rounding };
+    Kind kind;
+    std::string message;
+};
+
 namespace detail {
 
 /// The first error that Boost reported since `take_math_error`.
-inline std::optional<std::string>& math_error() {
-    static std::optional<std::string> error;
+inline std::optional<MathError>& math_error() {
+    static std::optional<MathError> error;
     return error;
 }
 
-inline void report_math_error(const char* message, double value) {
-    if (!math_error()) math_error() = format_math_error(message, value);
+inline void report_math_error(MathError::Kind kind, const char* message, double value) {
+    if (!math_error()) math_error() = MathError{kind, format_math_error(message, value)};
 }
 
 }  // namespace detail
 
-/// The error that Boost reported since the last call, and forgets it.
-inline std::optional<std::string> take_math_error() { return std::exchange(detail::math_error(), std::nullopt); }
+/// The message of the error that Boost reported since the last call, and forgets it.
+inline std::optional<std::string> take_math_error() {
+    auto error = std::exchange(detail::math_error(), std::nullopt);
+    if (!error) return std::nullopt;
+    return std::move(error->message);
+}
 
 /// The result of a call of Boost, or the error that it reported.
 template <typename F> auto boost_call(F&& call) -> Outcome<decltype(call())> {
@@ -90,47 +101,74 @@ template <typename F> auto boost_call(F&& call) -> Outcome<decltype(call())> {
     return value;
 }
 
+/// A property of a distribution that Boost computes, e.g. its mean: none where it is undefined for the parameters, like
+/// the mean of the Cauchy distribution, for which Boost reports a domain error or returns NaN, or where Boost does not
+/// implement it, like the skewness of the non-central beta distribution. Other errors are errors.
+template <typename F> Outcome<std::optional<double>> undefined_as_null(F&& call) {
+    detail::math_error().reset();
+    const double value = call();
+    if (auto error = std::exchange(detail::math_error(), std::nullopt)) {
+        if (error->kind == MathError::Kind::Domain) return std::nullopt;
+        if (error->kind == MathError::Kind::Evaluation &&
+            error->message.find("not yet implemented") != std::string::npos) {
+            return std::nullopt;
+        }
+        return fail(std::move(error->message));
+    }
+    if (std::isnan(value)) return std::nullopt;
+    return value;
+}
+
+// The policies are classes of their own, not aliases of Boost's, so that the names of the functions of the
+// distributions in the module stay short: the name section of the module has the name of every function.
+
+namespace policies = boost::math::policies;
+
 /// The policy of the continuous distributions: errors go to the handlers below, overflow returns +/-infinity (e.g. the
 /// normal quantile at p = 1). Calculations stay in DOUBLE, as in DuckDB.
-using Policy = boost::math::policies::policy<boost::math::policies::domain_error<boost::math::policies::user_error>,
-                                             boost::math::policies::pole_error<boost::math::policies::user_error>,
-                                             boost::math::policies::overflow_error<boost::math::policies::ignore_error>,
-                                             boost::math::policies::evaluation_error<boost::math::policies::user_error>,
-                                             boost::math::policies::rounding_error<boost::math::policies::user_error>,
-                                             boost::math::policies::promote_double<false>>;
+struct Policy
+    : policies::policy<policies::domain_error<policies::user_error>, policies::pole_error<policies::user_error>,
+                       policies::overflow_error<policies::ignore_error>,
+                       policies::evaluation_error<policies::user_error>, policies::rounding_error<policies::user_error>,
+                       policies::promote_double<false>> {};
+
+/// That of distributions with a property that is undefined for any parameters, e.g. the mean of the Cauchy
+/// distribution: Boost reports it as a domain error, instead of not compiling it.
+struct UndefinedPolicy
+    : policies::policy<policies::domain_error<policies::user_error>, policies::pole_error<policies::user_error>,
+                       policies::overflow_error<policies::ignore_error>,
+                       policies::evaluation_error<policies::user_error>, policies::rounding_error<policies::user_error>,
+                       policies::promote_double<false>, policies::assert_undefined<false>> {};
 
 /// That of the discrete distributions, whose quantiles are the smallest integer x with CDF(x) >= p.
-using DiscretePolicy =
-    boost::math::policies::policy<boost::math::policies::domain_error<boost::math::policies::user_error>,
-                                  boost::math::policies::pole_error<boost::math::policies::user_error>,
-                                  boost::math::policies::overflow_error<boost::math::policies::ignore_error>,
-                                  boost::math::policies::evaluation_error<boost::math::policies::user_error>,
-                                  boost::math::policies::rounding_error<boost::math::policies::user_error>,
-                                  boost::math::policies::promote_double<false>,
-                                  boost::math::policies::discrete_quantile<boost::math::policies::integer_round_up>>;
+struct DiscretePolicy
+    : policies::policy<policies::domain_error<policies::user_error>, policies::pole_error<policies::user_error>,
+                       policies::overflow_error<policies::ignore_error>,
+                       policies::evaluation_error<policies::user_error>, policies::rounding_error<policies::user_error>,
+                       policies::promote_double<false>, policies::discrete_quantile<policies::integer_round_up>> {};
 
 }  // namespace stochastic
 
 namespace boost::math::policies {
 
 template <class T> T user_domain_error(const char*, const char* message, const T& value) {
-    stochastic::detail::report_math_error(message, static_cast<double>(value));
+    stochastic::detail::report_math_error(stochastic::MathError::Kind::Domain, message, static_cast<double>(value));
     return std::numeric_limits<T>::quiet_NaN();
 }
 
 template <class T> T user_pole_error(const char*, const char* message, const T& value) {
-    stochastic::detail::report_math_error(message, static_cast<double>(value));
+    stochastic::detail::report_math_error(stochastic::MathError::Kind::Pole, message, static_cast<double>(value));
     return std::numeric_limits<T>::quiet_NaN();
 }
 
 template <class T> T user_evaluation_error(const char*, const char* message, const T& value) {
-    stochastic::detail::report_math_error(message, static_cast<double>(value));
+    stochastic::detail::report_math_error(stochastic::MathError::Kind::Evaluation, message, static_cast<double>(value));
     return std::numeric_limits<T>::quiet_NaN();
 }
 
 template <class T, class TargetType>
 TargetType user_rounding_error(const char*, const char* message, const T& value, const TargetType&) {
-    stochastic::detail::report_math_error(message, static_cast<double>(value));
+    stochastic::detail::report_math_error(stochastic::MathError::Kind::Rounding, message, static_cast<double>(value));
     return TargetType(0);
 }
 

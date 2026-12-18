@@ -1,6 +1,8 @@
-# Full-precision values of pdf, cdf and quantile, computed with mpmath at 50 digits from the formulas of the
-# distributions; the quantiles of discrete distributions are the smallest integer x with CDF(x) >= p. Columns: the
-# function, the arguments (d:<double> or i:<bigint>) and the value rounded to the nearest DOUBLE.
+# Full-precision values of the functions, computed with mpmath at 50 digits from the formulas of the distributions:
+# their densities, cumulative functions and moments, numeric integrals where these have no closed form, and the
+# quantiles of discrete distributions as the smallest integer x with CDF(x) >= p. Columns: the function, the arguments
+# (d:<double>, i:<bigint>, ld:<doubles>, li:<bigints>) and the value rounded to the nearest DOUBLE, [<min>,<max>] or
+# a list, or null; ~<tolerance> after a value that Boost finds by a search to less than 1e-12.
 dist_normal_pdf	d:0.0	d:1.0	d:-3.0	0.0044318484119380075
 dist_normal_cdf	d:0.0	d:1.0	d:-3.0	0.0013498980316300946
 dist_normal_pdf	d:0.0	d:1.0	d:-1.0	0.24197072451914334
@@ -723,3 +725,1315 @@ dist_uniform_int_quantile	d:-3.0	d:10.0	d:0.5	3.0
 dist_uniform_int_quantile	d:-3.0	d:10.0	d:0.9	9.0
 dist_uniform_int_quantile	d:-3.0	d:10.0	d:0.99	10.0
 dist_uniform_int_quantile	d:-3.0	d:10.0	d:0.9999999990686774	10.0
+dist_arcsine_log_pdf	d:0.0	d:1.0	d:0.25	-0.3077416690635644
+dist_arcsine_cdf_complement	d:0.0	d:1.0	d:0.25	0.6666666666666666
+dist_arcsine_log_cdf	d:0.0	d:1.0	d:0.25	-1.0986122886681098
+dist_arcsine_log_cdf_complement	d:0.0	d:1.0	d:0.25	-0.4054651081081644
+dist_arcsine_hazard	d:0.0	d:1.0	d:0.25	1.1026577908435842
+dist_arcsine_chf	d:0.0	d:1.0	d:0.25	0.4054651081081644
+dist_arcsine_log_pdf	d:0.0	d:1.0	d:0.9	0.05924291847653592
+dist_arcsine_cdf_complement	d:0.0	d:1.0	d:0.9	0.20483276469913342
+dist_arcsine_log_cdf	d:0.0	d:1.0	d:0.9	-0.22920282758111513
+dist_arcsine_log_cdf_complement	d:0.0	d:1.0	d:0.9	-1.5855614147303534
+dist_arcsine_hazard	d:0.0	d:1.0	d:0.9	5.179996254527232
+dist_arcsine_chf	d:0.0	d:1.0	d:0.9	1.5855614147303534
+dist_arcsine_quantile_complement	d:0.0	d:1.0	d:0.05	0.9938441702975689
+dist_arcsine_quantile_complement	d:0.0	d:1.0	d:0.7	0.2061073738537635
+dist_arcsine_quantile_complement	d:0.0	d:1.0	d:1e-10	1.0
+dist_arcsine_mean	d:0.0	d:1.0	0.5
+dist_arcsine_variance	d:0.0	d:1.0	0.125
+dist_arcsine_stddev	d:0.0	d:1.0	0.3535533905932738
+dist_arcsine_skewness	d:0.0	d:1.0	0.0
+dist_arcsine_kurtosis	d:0.0	d:1.0	1.5
+dist_arcsine_kurtosis_excess	d:0.0	d:1.0	-1.5
+dist_arcsine_median	d:0.0	d:1.0	0.5
+dist_arcsine_mode	d:0.0	d:1.0	null
+dist_arcsine_range	d:0.0	d:1.0	[0.0,1.0]
+dist_arcsine_support	d:0.0	d:1.0	[0.0,1.0]
+dist_arcsine_log_pdf	d:-1.0	d:3.0	d:-0.5	-1.4245377798171115
+dist_arcsine_cdf_complement	d:-1.0	d:3.0	d:-0.5	0.7699465438373841
+dist_arcsine_log_cdf	d:-1.0	d:3.0	d:-0.5	-1.4694435789655138
+dist_arcsine_log_cdf_complement	d:-1.0	d:3.0	d:-0.5	-0.2614341901321492
+dist_arcsine_hazard	d:-1.0	d:3.0	d:-0.5	0.3125147566361269
+dist_arcsine_chf	d:-1.0	d:3.0	d:-0.5	0.2614341901321492
+dist_arcsine_log_pdf	d:-1.0	d:3.0	d:2.9	-0.6739256159201782
+dist_arcsine_cdf_complement	d:-1.0	d:3.0	d:2.9	0.10108262410425992
+dist_arcsine_log_cdf	d:-1.0	d:3.0	d:2.9	-0.1065641554130152
+dist_arcsine_log_cdf_complement	d:-1.0	d:3.0	d:2.9	-2.2918170361317247
+dist_arcsine_hazard	d:-1.0	d:3.0	d:2.9	5.042446697856328
+dist_arcsine_chf	d:-1.0	d:3.0	d:2.9	2.2918170361317247
+dist_arcsine_quantile_complement	d:-1.0	d:3.0	d:0.05	2.9753766811902755
+dist_arcsine_quantile_complement	d:-1.0	d:3.0	d:0.7	-0.17557050458494602
+dist_arcsine_quantile_complement	d:-1.0	d:3.0	d:1e-10	3.0
+dist_arcsine_mean	d:-1.0	d:3.0	1.0
+dist_arcsine_variance	d:-1.0	d:3.0	2.0
+dist_arcsine_stddev	d:-1.0	d:3.0	1.4142135623730951
+dist_arcsine_skewness	d:-1.0	d:3.0	0.0
+dist_arcsine_kurtosis	d:-1.0	d:3.0	1.5
+dist_arcsine_kurtosis_excess	d:-1.0	d:3.0	-1.5
+dist_arcsine_median	d:-1.0	d:3.0	1.0
+dist_arcsine_mode	d:-1.0	d:3.0	null
+dist_arcsine_range	d:-1.0	d:3.0	[-1.0,3.0]
+dist_arcsine_support	d:-1.0	d:3.0	[-1.0,3.0]
+dist_beta_log_pdf	d:2.0	d:5.0	d:0.3	0.7705248015812899
+dist_beta_cdf_complement	d:2.0	d:5.0	d:0.3	0.420175
+dist_beta_log_cdf	d:2.0	d:5.0	d:0.3	-0.545028945107489
+dist_beta_log_cdf_complement	d:2.0	d:5.0	d:0.3	-0.8670839878195068
+dist_beta_hazard	d:2.0	d:5.0	d:0.3	5.142857142857142
+dist_beta_chf	d:2.0	d:5.0	d:0.3	0.8670839878195068
+dist_beta_log_pdf	d:2.0	d:5.0	d:0.9	-5.9145035059718545
+dist_beta_cdf_complement	d:2.0	d:5.0	d:0.9	5.499999999999994e-05
+dist_beta_log_cdf	d:2.0	d:5.0	d:0.9	-5.500151255546056e-05
+dist_beta_log_cdf_complement	d:2.0	d:5.0	d:0.9	-9.808177372731805
+dist_beta_hazard	d:2.0	d:5.0	d:0.9	49.0909090909091
+dist_beta_chf	d:2.0	d:5.0	d:0.9	9.808177372731805
+dist_beta_quantile_complement	d:2.0	d:5.0	d:0.05	0.5818034092520259
+dist_beta_quantile_complement	d:2.0	d:5.0	d:0.7	0.1818034713189492
+dist_beta_quantile_complement	d:2.0	d:5.0	d:1e-10	0.9930035513365678
+dist_beta_mean	d:2.0	d:5.0	0.2857142857142857
+dist_beta_variance	d:2.0	d:5.0	0.025510204081632654
+dist_beta_stddev	d:2.0	d:5.0	0.15971914124998499
+dist_beta_skewness	d:2.0	d:5.0	0.5962847939999439
+dist_beta_kurtosis	d:2.0	d:5.0	2.88
+dist_beta_kurtosis_excess	d:2.0	d:5.0	-0.12
+dist_beta_median	d:2.0	d:5.0	0.26444998329565994
+dist_beta_mode	d:2.0	d:5.0	0.2
+dist_beta_range	d:2.0	d:5.0	[0.0,1.0]
+dist_beta_support	d:2.0	d:5.0	[0.0,1.0]
+dist_cauchy_log_pdf	d:0.0	d:1.0	d:0.5	-1.3678734371636099
+dist_cauchy_cdf_complement	d:0.0	d:1.0	d:0.5	0.35241638234956674
+dist_cauchy_log_cdf	d:0.0	d:1.0	d:0.5	-0.4345073545177282
+dist_cauchy_log_cdf_complement	d:0.0	d:1.0	d:0.5	-1.0429418980620317
+dist_cauchy_hazard	d:0.0	d:1.0	d:0.5	0.7225768202070803
+dist_cauchy_chf	d:0.0	d:1.0	d:0.5	1.0429418980620317
+dist_cauchy_log_pdf	d:0.0	d:1.0	d:40.0	-8.523113598846114
+dist_cauchy_cdf_complement	d:0.0	d:1.0	d:40.0	0.007956089912025814
+dist_cauchy_log_cdf	d:0.0	d:1.0	d:40.0	-0.00798790847530824
+dist_cauchy_log_cdf_complement	d:0.0	d:1.0	d:40.0	-4.833817616894664
+dist_cauchy_hazard	d:0.0	d:1.0	d:40.0	0.024989588972454065
+dist_cauchy_chf	d:0.0	d:1.0	d:40.0	4.833817616894664
+dist_cauchy_quantile_complement	d:0.0	d:1.0	d:0.05	6.313751514675043
+dist_cauchy_quantile_complement	d:0.0	d:1.0	d:0.7	-0.7265425280053607
+dist_cauchy_quantile_complement	d:0.0	d:1.0	d:1e-10	3183098861.837907
+dist_cauchy_mean	d:0.0	d:1.0	null
+dist_cauchy_variance	d:0.0	d:1.0	null
+dist_cauchy_stddev	d:0.0	d:1.0	null
+dist_cauchy_skewness	d:0.0	d:1.0	null
+dist_cauchy_kurtosis	d:0.0	d:1.0	null
+dist_cauchy_kurtosis_excess	d:0.0	d:1.0	null
+dist_cauchy_median	d:0.0	d:1.0	0.0
+dist_cauchy_mode	d:0.0	d:1.0	0.0
+dist_cauchy_range	d:0.0	d:1.0	[-inf,inf]
+dist_cauchy_support	d:0.0	d:1.0	[-inf,inf]
+dist_cauchy_log_pdf	d:1.0	d:2.0	d:0.5	-1.8985016882257804
+dist_cauchy_cdf_complement	d:1.0	d:2.0	d:0.5	0.5779791303773694
+dist_cauchy_log_cdf	d:1.0	d:2.0	d:0.5	-0.8627005120868748
+dist_cauchy_log_cdf_complement	d:1.0	d:2.0	d:0.5	-0.5482175175751669
+dist_cauchy_hazard	d:1.0	d:2.0	d:0.5	0.25916660263857616
+dist_cauchy_chf	d:1.0	d:2.0	d:0.5	0.5482175175751669
+dist_cauchy_log_pdf	d:1.0	d:2.0	d:40.0	-7.781332394330967
+dist_cauchy_cdf_complement	d:1.0	d:2.0	d:40.0	0.01630929692456207
+dist_cauchy_log_cdf	d:1.0	d:2.0	d:40.0	-0.016443757483547646
+dist_cauchy_log_cdf_complement	d:1.0	d:2.0	d:40.0	-4.116019970294776
+dist_cauchy_hazard	d:1.0	d:2.0	d:40.0	0.025596173174642693
+dist_cauchy_chf	d:1.0	d:2.0	d:40.0	4.116019970294776
+dist_cauchy_quantile_complement	d:1.0	d:2.0	d:0.05	13.627503029350086
+dist_cauchy_quantile_complement	d:1.0	d:2.0	d:0.7	-0.45308505601072135
+dist_cauchy_quantile_complement	d:1.0	d:2.0	d:1e-10	6366197724.675814
+dist_cauchy_mean	d:1.0	d:2.0	null
+dist_cauchy_variance	d:1.0	d:2.0	null
+dist_cauchy_stddev	d:1.0	d:2.0	null
+dist_cauchy_skewness	d:1.0	d:2.0	null
+dist_cauchy_kurtosis	d:1.0	d:2.0	null
+dist_cauchy_kurtosis_excess	d:1.0	d:2.0	null
+dist_cauchy_median	d:1.0	d:2.0	1.0
+dist_cauchy_mode	d:1.0	d:2.0	1.0
+dist_cauchy_range	d:1.0	d:2.0	[-inf,inf]
+dist_cauchy_support	d:1.0	d:2.0	[-inf,inf]
+dist_chi_squared_log_pdf	d:5.0	d:3.0	-1.869632388870618
+dist_chi_squared_cdf_complement	d:5.0	d:3.0	0.6999858358786275
+dist_chi_squared_log_cdf	d:5.0	d:3.0	-1.203925591702561
+dist_chi_squared_log_cdf_complement	d:5.0	d:3.0	-0.35669517860255534
+dist_chi_squared_hazard	d:5.0	d:3.0	0.22026207088925015
+dist_chi_squared_chf	d:5.0	d:3.0	0.35669517860255534
+dist_chi_squared_log_pdf	d:5.0	d:25.0	-9.68923708457048
+dist_chi_squared_cdf_complement	d:5.0	d:25.0	0.00013933379118562619
+dist_chi_squared_log_cdf	d:5.0	d:25.0	-0.0001393434990400745
+dist_chi_squared_log_cdf_complement	d:5.0	d:25.0	-8.878638128091787
+dist_chi_squared_hazard	d:5.0	d:25.0	0.44459169538231075
+dist_chi_squared_chf	d:5.0	d:25.0	8.878638128091787
+dist_chi_squared_quantile_complement	d:5.0	d:0.05	11.070497693516353
+dist_chi_squared_quantile_complement	d:5.0	d:0.7	2.9999081327599066
+dist_chi_squared_quantile_complement	d:5.0	d:1e-10	55.5623985182385
+dist_chi_squared_mean	d:5.0	5.0
+dist_chi_squared_variance	d:5.0	10.0
+dist_chi_squared_stddev	d:5.0	3.1622776601683795
+dist_chi_squared_skewness	d:5.0	1.2649110640673518
+dist_chi_squared_kurtosis	d:5.0	5.4
+dist_chi_squared_kurtosis_excess	d:5.0	2.4
+dist_chi_squared_median	d:5.0	4.351460191095527
+dist_chi_squared_mode	d:5.0	3.0
+dist_chi_squared_range	d:5.0	[0.0,inf]
+dist_chi_squared_support	d:5.0	[0.0,inf]
+dist_exponential_log_pdf	d:2.0	d:0.5	-0.3068528194400547
+dist_exponential_cdf_complement	d:2.0	d:0.5	0.36787944117144233
+dist_exponential_log_cdf	d:2.0	d:0.5	-0.4586751453870819
+dist_exponential_log_cdf_complement	d:2.0	d:0.5	-1.0
+dist_exponential_hazard	d:2.0	d:0.5	2.0
+dist_exponential_chf	d:2.0	d:0.5	1.0
+dist_exponential_log_pdf	d:2.0	d:15.0	-29.306852819440056
+dist_exponential_cdf_complement	d:2.0	d:15.0	9.357622968840175e-14
+dist_exponential_log_cdf	d:2.0	d:15.0	-9.357622968840613e-14
+dist_exponential_log_cdf_complement	d:2.0	d:15.0	-30.0
+dist_exponential_hazard	d:2.0	d:15.0	2.0
+dist_exponential_chf	d:2.0	d:15.0	30.0
+dist_exponential_quantile_complement	d:2.0	d:0.05	1.4978661367769954
+dist_exponential_quantile_complement	d:2.0	d:0.7	0.17833747196936622
+dist_exponential_quantile_complement	d:2.0	d:1e-10	11.512925464970229
+dist_exponential_mean	d:2.0	0.5
+dist_exponential_variance	d:2.0	0.25
+dist_exponential_stddev	d:2.0	0.5
+dist_exponential_skewness	d:2.0	2.0
+dist_exponential_kurtosis	d:2.0	9.0
+dist_exponential_kurtosis_excess	d:2.0	6.0
+dist_exponential_median	d:2.0	0.34657359027997264
+dist_exponential_mode	d:2.0	0.0
+dist_exponential_range	d:2.0	[0.0,inf]
+dist_exponential_support	d:2.0	[0.0,inf]
+dist_extreme_value_log_pdf	d:1.0	d:2.0	d:0.5	-1.7271725972476868
+dist_extreme_value_cdf_complement	d:1.0	d:2.0	d:0.5	0.7230796659000911
+dist_extreme_value_log_cdf	d:1.0	d:2.0	d:0.5	-1.2840254166877414
+dist_extreme_value_log_cdf_complement	d:1.0	d:2.0	d:0.5	-0.32423587492668954
+dist_extreme_value_hazard	d:1.0	d:2.0	d:0.5	0.2458738394609164
+dist_extreme_value_chf	d:1.0	d:2.0	d:0.5	0.32423587492668954
+dist_extreme_value_log_pdf	d:1.0	d:2.0	d:30.0	-15.193147684907608
+dist_extreme_value_cdf_complement	d:1.0	d:2.0	d:30.0	5.043475353846271e-07
+dist_extreme_value_log_cdf	d:1.0	d:2.0	d:30.0	-5.04347662567888e-07
+dist_extreme_value_log_cdf_complement	d:1.0	d:2.0	d:30.0	-14.500000252173821~3e-11
+dist_extreme_value_hazard	d:1.0	d:2.0	d:30.0	0.49999987391309497
+dist_extreme_value_chf	d:1.0	d:2.0	d:30.0	14.500000252173821
+dist_extreme_value_quantile_complement	d:1.0	d:2.0	d:0.05	6.940390498084329
+dist_extreme_value_quantile_complement	d:1.0	d:2.0	d:0.7	0.628746482275269
+dist_extreme_value_quantile_complement	d:1.0	d:2.0	d:1e-10	47.05170185978091
+dist_extreme_value_mean	d:1.0	d:2.0	2.1544313298030655
+dist_extreme_value_variance	d:1.0	d:2.0	6.579736267392906
+dist_extreme_value_stddev	d:1.0	d:2.0	2.565099660323728
+dist_extreme_value_skewness	d:1.0	d:2.0	1.1395470994046486
+dist_extreme_value_kurtosis	d:1.0	d:2.0	5.4
+dist_extreme_value_kurtosis_excess	d:1.0	d:2.0	2.4
+dist_extreme_value_median	d:1.0	d:2.0	1.7330258411633286
+dist_extreme_value_mode	d:1.0	d:2.0	1.0
+dist_extreme_value_range	d:1.0	d:2.0	[-inf,inf]
+dist_extreme_value_support	d:1.0	d:2.0	[-inf,inf]
+dist_fisher_f_log_pdf	d:5.0	d:10.0	d:1.5	-1.2501611628154188
+dist_fisher_f_cdf_complement	d:5.0	d:10.0	d:1.5	0.27328651547577026
+dist_fisher_f_log_cdf	d:5.0	d:10.0	d:1.5	-0.31922298569816937
+dist_fisher_f_log_cdf_complement	d:5.0	d:10.0	d:1.5	-1.2972345269076153
+dist_fisher_f_hazard	d:5.0	d:10.0	d:1.5	1.0481989064200803
+dist_fisher_f_chf	d:5.0	d:10.0	d:1.5	1.2972345269076153
+dist_fisher_f_log_pdf	d:5.0	d:10.0	d:20.0	-11.151856551118788
+dist_fisher_f_cdf_complement	d:5.0	d:10.0	d:20.0	6.472349610750509e-05
+dist_fisher_f_log_cdf	d:5.0	d:10.0	d:20.0	-6.472559076336206e-05
+dist_fisher_f_log_cdf_complement	d:5.0	d:10.0	d:20.0	-9.645386267706614
+dist_fisher_f_hazard	d:5.0	d:10.0	d:20.0	0.22169110534113742
+dist_fisher_f_chf	d:5.0	d:10.0	d:20.0	9.645386267706614
+dist_fisher_f_quantile_complement	d:5.0	d:10.0	d:0.05	3.325834530413012
+dist_fisher_f_quantile_complement	d:5.0	d:10.0	d:0.7	0.6026031108360351
+dist_fisher_f_quantile_complement	d:5.0	d:10.0	d:1e-10	324.75846197134445
+dist_fisher_f_mean	d:5.0	d:10.0	1.25
+dist_fisher_f_variance	d:5.0	d:10.0	1.3541666666666667
+dist_fisher_f_stddev	d:5.0	d:10.0	1.1636866703140785
+dist_fisher_f_skewness	d:5.0	d:10.0	3.8670203198129376
+dist_fisher_f_kurtosis	d:5.0	d:10.0	53.86153846153846
+dist_fisher_f_kurtosis_excess	d:5.0	d:10.0	50.86153846153846
+dist_fisher_f_median	d:5.0	d:10.0	0.9319331608510479
+dist_fisher_f_mode	d:5.0	d:10.0	0.5
+dist_fisher_f_range	d:5.0	d:10.0	[0.0,inf]
+dist_fisher_f_quantile_complement	d:5.0	d:10.0	d:1e-300	3.2726010774973156e+60
+dist_fisher_f_support	d:5.0	d:10.0	[0.0,inf]
+dist_gamma_log_pdf	d:2.0	d:3.0	d:1.5	-2.291759469228055
+dist_gamma_cdf_complement	d:2.0	d:3.0	d:1.5	0.9097959895689501
+dist_gamma_log_cdf	d:2.0	d:3.0	d:1.5	-2.405681391360371
+dist_gamma_log_cdf_complement	d:2.0	d:3.0	d:1.5	-0.09453489189183562
+dist_gamma_hazard	d:2.0	d:3.0	d:1.5	0.1111111111111111
+dist_gamma_chf	d:2.0	d:3.0	d:1.5	0.09453489189183562
+dist_gamma_log_pdf	d:2.0	d:3.0	d:60.0	-18.102880015114117
+dist_gamma_cdf_complement	d:2.0	d:3.0	d:60.0	4.3284226071209714e-08
+dist_gamma_log_cdf	d:2.0	d:3.0	d:60.0	-4.328422700797185e-08
+dist_gamma_log_cdf_complement	d:2.0	d:3.0	d:60.0	-16.955477562276577
+dist_gamma_hazard	d:2.0	d:3.0	d:60.0	0.31746031746031744
+dist_gamma_chf	d:2.0	d:3.0	d:60.0	16.955477562276577
+dist_gamma_quantile_complement	d:2.0	d:3.0	d:0.05	14.231593555171735
+dist_gamma_quantile_complement	d:2.0	d:3.0	d:0.7	3.2920476321104752
+dist_gamma_quantile_complement	d:2.0	d:3.0	d:1e-10	79.00194481659261
+dist_gamma_mean	d:2.0	d:3.0	6.0
+dist_gamma_variance	d:2.0	d:3.0	18.0
+dist_gamma_stddev	d:2.0	d:3.0	4.242640687119285
+dist_gamma_skewness	d:2.0	d:3.0	1.4142135623730951
+dist_gamma_kurtosis	d:2.0	d:3.0	6.0
+dist_gamma_kurtosis_excess	d:2.0	d:3.0	3.0
+dist_gamma_median	d:2.0	d:3.0	5.035040970049982
+dist_gamma_mode	d:2.0	d:3.0	3.0
+dist_gamma_range	d:2.0	d:3.0	[0.0,inf]
+dist_gamma_support	d:2.0	d:3.0	[0.0,inf]
+dist_inverse_chi_squared_log_pdf	d:5.0	d:1.0	d:0.5	-0.567940908827723
+dist_inverse_chi_squared_cdf_complement	d:5.0	d:1.0	d:0.5	0.9247647538534878
+dist_inverse_chi_squared_log_cdf	d:5.0	d:1.0	d:0.5	-2.5871354590744855
+dist_inverse_chi_squared_log_cdf_complement	d:5.0	d:1.0	d:0.5	-0.07821589397295897
+dist_inverse_chi_squared_hazard	d:5.0	d:1.0	d:0.5	0.6127948805069525
+dist_inverse_chi_squared_chf	d:5.0	d:1.0	d:0.5	0.07821589397295897
+dist_inverse_chi_squared_log_pdf	d:5.0	d:1.0	d:9.0	-5.962019839242077
+dist_inverse_chi_squared_cdf_complement	d:5.0	d:1.0	d:9.0	0.010052377194570467
+dist_inverse_chi_squared_log_cdf	d:5.0	d:1.0	d:9.0	-0.010103243510228713
+dist_inverse_chi_squared_log_cdf_complement	d:5.0	d:1.0	d:9.0	-4.5999461356742835
+dist_inverse_chi_squared_hazard	d:5.0	d:1.0	d:9.0	0.25612909005571516
+dist_inverse_chi_squared_chf	d:5.0	d:1.0	d:9.0	4.5999461356742835
+dist_inverse_chi_squared_quantile_complement	d:5.0	d:1.0	d:0.05	4.364996746541274
+dist_inverse_chi_squared_quantile_complement	d:5.0	d:1.0	d:0.7	0.8244797966278713
+dist_inverse_chi_squared_quantile_complement	d:5.0	d:1.0	d:1e-10	15462.847179920855
+dist_inverse_chi_squared_mean	d:5.0	d:1.0	1.6666666666666667
+dist_inverse_chi_squared_variance	d:5.0	d:1.0	5.555555555555555
+dist_inverse_chi_squared_stddev	d:5.0	d:1.0	2.3570226039551585
+dist_inverse_chi_squared_skewness	d:5.0	d:1.0	null
+dist_inverse_chi_squared_kurtosis	d:5.0	d:1.0	null
+dist_inverse_chi_squared_kurtosis_excess	d:5.0	d:1.0	null
+dist_inverse_chi_squared_median	d:5.0	d:1.0	1.1490395822146302
+dist_inverse_chi_squared_mode	d:5.0	d:1.0	0.7142857142857143
+dist_inverse_chi_squared_range	d:5.0	d:1.0	[0.0,inf]
+dist_inverse_chi_squared_support	d:5.0	d:1.0	[0.0,inf]
+dist_inverse_chi_squared_log_pdf	d:20.0	d:0.5	d:0.5	0.9171706304189325
+dist_inverse_chi_squared_cdf_complement	d:20.0	d:0.5	d:0.5	0.5420702855281478
+dist_inverse_chi_squared_log_cdf	d:20.0	d:0.5	d:0.5	-0.781039568496278
+dist_inverse_chi_squared_log_cdf_complement	d:20.0	d:0.5	d:0.5	-0.6123596078537547
+dist_inverse_chi_squared_hazard	d:20.0	d:0.5	d:0.5	4.6160078890595
+dist_inverse_chi_squared_chf	d:20.0	d:0.5	d:0.5	0.6123596078537547
+dist_inverse_chi_squared_log_pdf	d:20.0	d:0.5	d:9.0	-21.432474261994436
+dist_inverse_chi_squared_cdf_complement	d:20.0	d:0.5	d:9.0	4.662768287565857e-10
+dist_inverse_chi_squared_log_cdf	d:20.0	d:0.5	d:9.0	-4.662768288652928e-10
+dist_inverse_chi_squared_log_cdf_complement	d:20.0	d:0.5	d:9.0	-21.48624160505689
+dist_inverse_chi_squared_hazard	d:20.0	d:0.5	d:9.0	1.055239064903998
+dist_inverse_chi_squared_chf	d:20.0	d:0.5	d:9.0	21.48624160505689
+dist_inverse_chi_squared_quantile_complement	d:20.0	d:0.5	d:0.05	0.9215900670212802
+dist_inverse_chi_squared_quantile_complement	d:20.0	d:0.5	d:0.7	0.4390867070083214
+dist_inverse_chi_squared_quantile_complement	d:20.0	d:0.5	d:1e-10	10.577038979567277
+dist_inverse_chi_squared_mean	d:20.0	d:0.5	0.5555555555555556
+dist_inverse_chi_squared_variance	d:20.0	d:0.5	0.038580246913580245
+dist_inverse_chi_squared_stddev	d:20.0	d:0.5	0.19641855032959654
+dist_inverse_chi_squared_skewness	d:20.0	d:0.5	1.6162440712835373
+dist_inverse_chi_squared_kurtosis	d:20.0	d:0.5	8.571428571428571
+dist_inverse_chi_squared_kurtosis_excess	d:20.0	d:0.5	5.571428571428571
+dist_inverse_chi_squared_median	d:20.0	d:0.5	0.5171318214719932
+dist_inverse_chi_squared_mode	d:20.0	d:0.5	0.45454545454545453
+dist_inverse_chi_squared_range	d:20.0	d:0.5	[0.0,inf]
+dist_inverse_chi_squared_support	d:20.0	d:0.5	[0.0,inf]
+dist_inverse_gamma_log_pdf	d:3.0	d:2.0	d:0.5	0.15888308335967186
+dist_inverse_gamma_cdf_complement	d:3.0	d:2.0	d:0.5	0.7618966944464557
+dist_inverse_gamma_log_cdf	d:3.0	d:2.0	d:0.5	-1.4350506425384633
+dist_inverse_gamma_log_cdf_complement	d:3.0	d:2.0	d:0.5	-0.27194430407872766
+dist_inverse_gamma_hazard	d:3.0	d:2.0	d:0.5	1.5385299574381697
+dist_inverse_gamma_chf	d:3.0	d:2.0	d:0.5	0.27194430407872766
+dist_inverse_gamma_log_pdf	d:3.0	d:2.0	d:30.0	-12.285161832195397
+dist_inverse_gamma_cdf_complement	d:3.0	d:2.0	d:30.0	4.6978221759707e-05
+dist_inverse_gamma_log_cdf	d:3.0	d:2.0	d:30.0	-4.697932527092766e-05
+dist_inverse_gamma_log_cdf_complement	d:3.0	d:2.0	d:30.0	-9.965826430456538
+dist_inverse_gamma_hazard	d:3.0	d:2.0	d:30.0	0.09833891976655064
+dist_inverse_gamma_chf	d:3.0	d:2.0	d:30.0	9.965826430456538
+dist_inverse_gamma_quantile_complement	d:3.0	d:2.0	d:0.05	2.4459103821334023
+dist_inverse_gamma_quantile_complement	d:3.0	d:2.0	d:0.7	0.5531634821501719
+dist_inverse_gamma_quantile_complement	d:3.0	d:2.0	d:1e-10	2370.762160811859
+dist_inverse_gamma_mean	d:3.0	d:2.0	1.0
+dist_inverse_gamma_variance	d:3.0	d:2.0	1.0
+dist_inverse_gamma_stddev	d:3.0	d:2.0	1.0
+dist_inverse_gamma_skewness	d:3.0	d:2.0	null
+dist_inverse_gamma_kurtosis	d:3.0	d:2.0	null
+dist_inverse_gamma_kurtosis_excess	d:3.0	d:2.0	null
+dist_inverse_gamma_median	d:3.0	d:2.0	0.7479262863802243
+dist_inverse_gamma_mode	d:3.0	d:2.0	0.5
+dist_inverse_gamma_range	d:3.0	d:2.0	[0.0,inf]
+dist_inverse_gamma_support	d:3.0	d:2.0	[0.0,inf]
+dist_inverse_gamma_log_pdf	d:6.0	d:2.0	d:0.5	0.22342160449724302
+dist_inverse_gamma_cdf_complement	d:6.0	d:2.0	d:0.5	0.2148696129695948
+dist_inverse_gamma_log_cdf	d:6.0	d:2.0	d:0.5	-0.24190547686459068
+dist_inverse_gamma_log_cdf_complement	d:6.0	d:2.0	d:0.5	-1.537723886124658
+dist_inverse_gamma_hazard	d:6.0	d:2.0	d:0.5	5.819099301776022
+dist_inverse_gamma_chf	d:6.0	d:2.0	d:0.5	1.537723886124658
+dist_inverse_gamma_log_pdf	d:6.0	d:2.0	d:30.0	-24.50365699772413
+dist_inverse_gamma_cdf_complement	d:6.0	d:2.0	d:30.0	1.1516431953847537e-10
+dist_inverse_gamma_log_cdf	d:6.0	d:2.0	d:30.0	-1.1516431954510677e-10
+dist_inverse_gamma_log_cdf_complement	d:6.0	d:2.0	d:30.0	-22.884661141870346
+dist_inverse_gamma_hazard	d:6.0	d:2.0	d:30.0	0.19809751770841655
+dist_inverse_gamma_chf	d:6.0	d:2.0	d:30.0	22.884661141870346
+dist_inverse_gamma_quantile_complement	d:6.0	d:2.0	d:0.05	0.7653994316113727
+dist_inverse_gamma_quantile_complement	d:6.0	d:2.0	d:0.7	0.28548793113442716
+dist_inverse_gamma_quantile_complement	d:6.0	d:2.0	d:1e-10	30.72118003459902
+dist_inverse_gamma_mean	d:6.0	d:2.0	0.4
+dist_inverse_gamma_variance	d:6.0	d:2.0	0.04
+dist_inverse_gamma_stddev	d:6.0	d:2.0	0.2
+dist_inverse_gamma_skewness	d:6.0	d:2.0	2.6666666666666665
+dist_inverse_gamma_kurtosis	d:6.0	d:2.0	22.0
+dist_inverse_gamma_kurtosis_excess	d:6.0	d:2.0	19.0
+dist_inverse_gamma_median	d:6.0	d:2.0	0.3527236587174135
+dist_inverse_gamma_mode	d:6.0	d:2.0	0.2857142857142857
+dist_inverse_gamma_range	d:6.0	d:2.0	[0.0,inf]
+dist_inverse_gamma_support	d:6.0	d:2.0	[0.0,inf]
+dist_inverse_gaussian_log_pdf	d:1.0	d:2.0	d:0.5	-0.032644172084782125
+dist_inverse_gaussian_cdf_complement	d:1.0	d:2.0	d:0.5	0.767642810808157
+dist_inverse_gaussian_log_cdf	d:1.0	d:2.0	d:0.5	-1.4594794827125048
+dist_inverse_gaussian_log_cdf_complement	d:1.0	d:2.0	d:0.5	-0.26443074411595413
+dist_inverse_gaussian_hazard	d:1.0	d:2.0	d:0.5	1.2608505993270598
+dist_inverse_gaussian_chf	d:1.0	d:2.0	d:0.5	0.26443074411595413
+dist_inverse_gaussian_log_pdf	d:1.0	d:2.0	d:6.0	-7.426670813433449
+dist_inverse_gaussian_cdf_complement	d:1.0	d:2.0	d:6.0	0.0004960467101750575
+dist_inverse_gaussian_log_cdf	d:1.0	d:2.0	d:6.0	-0.0004961697820456758
+dist_inverse_gaussian_log_cdf_complement	d:1.0	d:2.0	d:6.0	-7.608840461933379
+dist_inverse_gaussian_hazard	d:1.0	d:2.0	d:6.0	1.1998177238921477
+dist_inverse_gaussian_chf	d:1.0	d:2.0	d:6.0	7.608840461933379
+dist_inverse_gaussian_quantile_complement	d:1.0	d:2.0	d:0.05	2.3773929962780715
+dist_inverse_gaussian_quantile_complement	d:1.0	d:2.0	d:0.7	0.5703999337363393
+dist_inverse_gaussian_quantile_complement	d:1.0	d:2.0	d:1e-10	19.852964737483976
+dist_inverse_gaussian_mean	d:1.0	d:2.0	1.0
+dist_inverse_gaussian_variance	d:1.0	d:2.0	0.5
+dist_inverse_gaussian_stddev	d:1.0	d:2.0	0.7071067811865476
+dist_inverse_gaussian_skewness	d:1.0	d:2.0	2.1213203435596424
+dist_inverse_gaussian_kurtosis	d:1.0	d:2.0	10.5
+dist_inverse_gaussian_kurtosis_excess	d:1.0	d:2.0	7.5
+dist_inverse_gaussian_median	d:1.0	d:2.0	0.8043390412960016
+dist_inverse_gaussian_mode	d:1.0	d:2.0	0.5
+dist_inverse_gaussian_range	d:1.0	d:2.0	[0.0,inf]
+dist_inverse_gaussian_support	d:1.0	d:2.0	[0.0,inf]
+dist_kolmogorov_smirnov_log_pdf	d:10.0	d:0.3	1.3598274267253474
+dist_kolmogorov_smirnov_cdf_complement	d:10.0	d:0.3	0.3291047890978151
+dist_kolmogorov_smirnov_log_cdf	d:10.0	d:0.3	-0.3991423227571734
+dist_kolmogorov_smirnov_log_cdf_complement	d:10.0	d:0.3	-1.1113790710335425
+dist_kolmogorov_smirnov_hazard	d:10.0	d:0.3	11.83671921533359
+dist_kolmogorov_smirnov_chf	d:10.0	d:0.3	1.1113790710335425
+dist_kolmogorov_smirnov_log_pdf	d:10.0	d:0.6	-3.3287989907566677
+dist_kolmogorov_smirnov_cdf_complement	d:10.0	d:0.6	0.0014931716161319915
+dist_kolmogorov_smirnov_log_cdf	d:10.0	d:0.6	-0.0014942875078197955
+dist_kolmogorov_smirnov_log_cdf_complement	d:10.0	d:0.6	-6.506852819856194
+dist_kolmogorov_smirnov_hazard	d:10.0	d:0.6	23.999999970037937
+dist_kolmogorov_smirnov_chf	d:10.0	d:0.6	6.506852819856194
+dist_kolmogorov_smirnov_quantile_complement	d:10.0	d:0.05	0.4294684987434775
+dist_kolmogorov_smirnov_quantile_complement	d:10.0	d:0.7	0.22348848781016503
+dist_kolmogorov_smirnov_quantile_complement	d:10.0	d:1e-10	1.0890132715100491
+dist_kolmogorov_smirnov_mean	d:10.0	0.27471691419718736
+dist_kolmogorov_smirnov_variance	d:10.0	0.006777320396386508
+dist_kolmogorov_smirnov_stddev	d:10.0	0.08232448236330737
+dist_kolmogorov_smirnov_skewness	d:10.0	0.8604261371436682
+dist_kolmogorov_smirnov_kurtosis	d:10.0	3.8816189679105237
+dist_kolmogorov_smirnov_kurtosis_excess	d:10.0	0.8816189679105236
+dist_kolmogorov_smirnov_median	d:10.0	0.2617017365723168
+dist_kolmogorov_smirnov_mode	d:10.0	0.23257537349753504
+dist_kolmogorov_smirnov_range	d:10.0	[0.0,inf]
+dist_kolmogorov_smirnov_support	d:10.0	[0.0,inf]
+dist_laplace_log_pdf	d:1.0	d:2.0	d:0.0	-1.8862943611198906
+dist_laplace_cdf_complement	d:1.0	d:2.0	d:0.0	0.6967346701436833
+dist_laplace_log_cdf	d:1.0	d:2.0	d:0.0	-1.1931471805599454
+dist_laplace_log_cdf_complement	d:1.0	d:2.0	d:0.0	-0.3613506148087591
+dist_laplace_hazard	d:1.0	d:2.0	d:0.0	0.21763329919679192
+dist_laplace_chf	d:1.0	d:2.0	d:0.0	0.3613506148087591
+dist_laplace_log_pdf	d:1.0	d:2.0	d:40.0	-20.88629436111989
+dist_laplace_cdf_complement	d:1.0	d:2.0	d:40.0	1.6991339097475355e-09
+dist_laplace_log_cdf	d:1.0	d:2.0	d:40.0	-1.6991339111910637e-09
+dist_laplace_log_cdf_complement	d:1.0	d:2.0	d:40.0	-20.193147180559944
+dist_laplace_hazard	d:1.0	d:2.0	d:40.0	0.5
+dist_laplace_chf	d:1.0	d:2.0	d:40.0	20.193147180559944
+dist_laplace_quantile_complement	d:1.0	d:2.0	d:0.05	5.605170185988091
+dist_laplace_quantile_complement	d:1.0	d:2.0	d:0.7	-0.02165124753198107
+dist_laplace_quantile_complement	d:1.0	d:2.0	d:1e-10	45.66540749876102
+dist_laplace_mean	d:1.0	d:2.0	1.0
+dist_laplace_variance	d:1.0	d:2.0	8.0
+dist_laplace_stddev	d:1.0	d:2.0	2.8284271247461903
+dist_laplace_skewness	d:1.0	d:2.0	0.0
+dist_laplace_kurtosis	d:1.0	d:2.0	6.0
+dist_laplace_kurtosis_excess	d:1.0	d:2.0	3.0
+dist_laplace_median	d:1.0	d:2.0	1.0
+dist_laplace_mode	d:1.0	d:2.0	1.0
+dist_laplace_range	d:1.0	d:2.0	[-inf,inf]
+dist_laplace_support	d:1.0	d:2.0	[-inf,inf]
+dist_logistic_log_pdf	d:1.0	d:2.0	d:0.0	-2.1413011489201588
+dist_logistic_cdf_complement	d:1.0	d:2.0	d:0.0	0.6224593312018546
+dist_logistic_log_cdf	d:1.0	d:2.0	d:0.0	-0.9740769841801067
+dist_logistic_log_cdf_complement	d:1.0	d:2.0	d:0.0	-0.4740769841801067
+dist_logistic_hazard	d:1.0	d:2.0	d:0.0	0.18877033439907273
+dist_logistic_chf	d:1.0	d:2.0	d:0.0	0.4740769841801067
+dist_logistic_log_pdf	d:1.0	d:2.0	d:50.0	-25.19314718060574
+dist_logistic_cdf_complement	d:1.0	d:2.0	d:50.0	2.289734845593124e-11
+dist_logistic_log_cdf	d:1.0	d:2.0	d:50.0	-2.2897348456193385e-11
+dist_logistic_log_cdf_complement	d:1.0	d:2.0	d:50.0	-24.500000000022897
+dist_logistic_hazard	d:1.0	d:2.0	d:50.0	0.4999999999885513
+dist_logistic_chf	d:1.0	d:2.0	d:50.0	24.500000000022897
+dist_logistic_quantile_complement	d:1.0	d:2.0	d:0.05	6.8888779583328805
+dist_logistic_quantile_complement	d:1.0	d:2.0	d:0.7	-0.6945957207744068
+dist_logistic_quantile_complement	d:1.0	d:2.0	d:1e-10	47.05170185968091
+dist_logistic_mean	d:1.0	d:2.0	1.0
+dist_logistic_variance	d:1.0	d:2.0	13.159472534785811
+dist_logistic_stddev	d:1.0	d:2.0	3.6275987284684357
+dist_logistic_skewness	d:1.0	d:2.0	0.0
+dist_logistic_kurtosis	d:1.0	d:2.0	4.2
+dist_logistic_kurtosis_excess	d:1.0	d:2.0	1.2000000000000002
+dist_logistic_median	d:1.0	d:2.0	1.0
+dist_logistic_mode	d:1.0	d:2.0	1.0
+dist_logistic_range	d:1.0	d:2.0	[-inf,inf]
+dist_logistic_support	d:1.0	d:2.0	[-inf,inf]
+dist_lognormal_log_pdf	d:0.0	d:0.5	d:0.8	-0.10223389031675241
+dist_lognormal_cdf_complement	d:0.0	d:0.5	d:0.8	0.6723050642884575
+dist_lognormal_log_cdf	d:0.0	d:0.5	d:0.8	-1.1156721774354084
+dist_lognormal_log_cdf_complement	d:0.0	d:0.5	d:0.8	-0.39704307675482786
+dist_lognormal_hazard	d:0.0	d:0.5	d:0.8	1.3428700964115974
+dist_lognormal_chf	d:0.0	d:0.5	d:0.8	0.39704307675482786
+dist_lognormal_log_pdf	d:0.0	d:0.5	d:8.0	-10.953387144852188
+dist_lognormal_cdf_complement	d:0.0	d:0.5	d:8.0	1.5990376518432092e-05
+dist_lognormal_log_cdf	d:0.0	d:0.5	d:8.0	-1.599050436586558e-05~2e-11
+dist_lognormal_log_cdf_complement	d:0.0	d:0.5	d:8.0	-11.043523484276685
+dist_lognormal_hazard	d:0.0	d:0.5	d:8.0	1.0943234729673073
+dist_lognormal_chf	d:0.0	d:0.5	d:8.0	11.043523484276685
+dist_lognormal_quantile_complement	d:0.0	d:0.5	d:0.05	2.2760166085143174
+dist_lognormal_quantile_complement	d:0.0	d:0.5	d:0.7	0.769356939664259
+dist_lognormal_quantile_complement	d:0.0	d:0.5	d:1e-10	24.06288113266213
+dist_lognormal_mean	d:0.0	d:0.5	1.1331484530668263
+dist_lognormal_variance	d:0.0	d:0.5	0.3646958540123867
+dist_lognormal_stddev	d:0.0	d:0.5	0.6039005332108812
+dist_lognormal_skewness	d:0.0	d:0.5	1.7501896550697182
+dist_lognormal_kurtosis	d:0.0	d:0.5	8.89844567378478
+dist_lognormal_kurtosis_excess	d:0.0	d:0.5	5.898445673784779
+dist_lognormal_median	d:0.0	d:0.5	1.0
+dist_lognormal_mode	d:0.0	d:0.5	0.7788007830714049
+dist_lognormal_range	d:0.0	d:0.5	[0.0,inf]
+dist_lognormal_support	d:0.0	d:0.5	[0.0,inf]
+dist_non_central_beta_log_pdf	d:2.0	d:3.0	d:1.0	d:0.5	0.49685455090743286
+dist_non_central_beta_cdf_complement	d:2.0	d:3.0	d:1.0	d:0.5	0.4022095551815193
+dist_non_central_beta_log_cdf	d:2.0	d:3.0	d:1.0	d:0.5	-0.5145150131702465
+dist_non_central_beta_log_cdf_complement	d:2.0	d:3.0	d:1.0	d:0.5	-0.9107820446370749
+dist_non_central_beta_hazard	d:2.0	d:3.0	d:1.0	d:0.5	4.086286435162444
+dist_non_central_beta_chf	d:2.0	d:3.0	d:1.0	d:0.5	0.9107820446370749
+dist_non_central_beta_log_pdf	d:2.0	d:3.0	d:1.0	d:0.95	-2.978656546534872
+dist_non_central_beta_cdf_complement	d:2.0	d:3.0	d:1.0	d:0.95	0.0008702749559056982
+dist_non_central_beta_log_cdf	d:2.0	d:3.0	d:1.0	d:0.95	-0.000870653865007822
+dist_non_central_beta_log_cdf_complement	d:2.0	d:3.0	d:1.0	d:0.95	-7.04670135497525
+dist_non_central_beta_hazard	d:2.0	d:3.0	d:1.0	d:0.95	58.442584364984356
+dist_non_central_beta_chf	d:2.0	d:3.0	d:1.0	d:0.95	7.04670135497525
+dist_non_central_beta_quantile_complement	d:2.0	d:3.0	d:1.0	d:0.05	0.7897912840516764
+dist_non_central_beta_quantile_complement	d:2.0	d:3.0	d:1.0	d:0.7	0.32147997795350547
+dist_non_central_beta_quantile_complement	d:2.0	d:3.0	d:1.0	d:1e-10	0.9997630643028738
+dist_non_central_beta_mean	d:2.0	d:3.0	d:1.0	0.446639977907408
+dist_non_central_beta_variance	d:2.0	d:3.0	d:1.0	0.04163365802373482
+dist_non_central_beta_stddev	d:2.0	d:3.0	d:1.0	0.20404327487994994
+dist_non_central_beta_skewness	d:2.0	d:3.0	d:1.0	null
+dist_non_central_beta_kurtosis	d:2.0	d:3.0	d:1.0	null
+dist_non_central_beta_kurtosis_excess	d:2.0	d:3.0	d:1.0	null
+dist_non_central_beta_median	d:2.0	d:3.0	d:1.0	0.4416063918535663
+dist_non_central_beta_mode	d:2.0	d:3.0	d:1.0	0.4262676648801278~1e-7
+dist_non_central_beta_range	d:2.0	d:3.0	d:1.0	[0.0,1.0]
+dist_non_central_beta_support	d:2.0	d:3.0	d:1.0	[0.0,1.0]
+dist_non_central_chi_squared_log_pdf	d:4.0	d:2.0	d:3.0	-2.1133169618863707
+dist_non_central_chi_squared_cdf_complement	d:4.0	d:2.0	d:3.0	0.7537272985380186
+dist_non_central_chi_squared_log_cdf	d:4.0	d:2.0	d:3.0	-1.4013158145009568
+dist_non_central_chi_squared_log_cdf_complement	d:4.0	d:2.0	d:3.0	-0.28272464942014464
+dist_non_central_chi_squared_hazard	d:4.0	d:2.0	d:3.0	0.16031858095294424
+dist_non_central_chi_squared_chf	d:4.0	d:2.0	d:3.0	0.28272464942014464
+dist_non_central_chi_squared_log_pdf	d:4.0	d:2.0	d:30.0	-9.587649012720975
+dist_non_central_chi_squared_cdf_complement	d:4.0	d:2.0	d:30.0	0.00018657607661378572
+dist_non_central_chi_squared_log_cdf	d:4.0	d:2.0	d:30.0	-0.00018659348409521474
+dist_non_central_chi_squared_log_cdf_complement	d:4.0	d:2.0	d:30.0	-8.586671484555938
+dist_non_central_chi_squared_hazard	d:4.0	d:2.0	d:30.0	0.36752000436478177
+dist_non_central_chi_squared_chf	d:4.0	d:2.0	d:30.0	8.586671484555938
+dist_non_central_chi_squared_quantile_complement	d:4.0	d:2.0	d:0.05	13.700992145144284
+dist_non_central_chi_squared_quantile_complement	d:4.0	d:2.0	d:0.7	3.4425959299414024
+dist_non_central_chi_squared_quantile_complement	d:4.0	d:2.0	d:1e-10	66.69737325362476
+dist_non_central_chi_squared_mean	d:4.0	d:2.0	6.0
+dist_non_central_chi_squared_variance	d:4.0	d:2.0	16.0
+dist_non_central_chi_squared_stddev	d:4.0	d:2.0	4.0
+dist_non_central_chi_squared_skewness	d:4.0	d:2.0	1.25
+dist_non_central_chi_squared_kurtosis	d:4.0	d:2.0	5.25
+dist_non_central_chi_squared_kurtosis_excess	d:4.0	d:2.0	2.25
+dist_non_central_chi_squared_median	d:4.0	d:2.0	5.1667252359134155
+dist_non_central_chi_squared_mode	d:4.0	d:2.0	3.339560713128604~1e-7
+dist_non_central_chi_squared_range	d:4.0	d:2.0	[0.0,inf]
+dist_non_central_chi_squared_support	d:4.0	d:2.0	[0.0,inf]
+dist_non_central_f_log_pdf	d:5.0	d:10.0	d:2.0	d:1.5	-1.0854615006704569
+dist_non_central_f_cdf_complement	d:5.0	d:10.0	d:2.0	d:1.5	0.4359659494082658
+dist_non_central_f_log_cdf	d:5.0	d:10.0	d:2.0	d:1.5	-0.5726406559168782
+dist_non_central_f_log_cdf_complement	d:5.0	d:10.0	d:2.0	d:1.5	-0.8301911363703497
+dist_non_central_f_hazard	d:5.0	d:10.0	d:2.0	d:1.5	0.7747070165238954
+dist_non_central_f_chf	d:5.0	d:10.0	d:2.0	d:1.5	0.8301911363703497
+dist_non_central_f_log_pdf	d:5.0	d:10.0	d:2.0	d:12.0	-7.355551247518397
+dist_non_central_f_cdf_complement	d:5.0	d:10.0	d:2.0	d:12.0	0.0019709789896653457
+dist_non_central_f_log_cdf	d:5.0	d:10.0	d:2.0	d:12.0	-0.001972923924791908
+dist_non_central_f_log_cdf_complement	d:5.0	d:10.0	d:2.0	d:12.0	-6.229224910601832
+dist_non_central_f_hazard	d:5.0	d:10.0	d:2.0	d:12.0	0.3242221542390089
+dist_non_central_f_chf	d:5.0	d:10.0	d:2.0	d:12.0	6.229224910601832
+dist_non_central_f_quantile_complement	d:5.0	d:10.0	d:2.0	d:0.05	4.585656276068203
+dist_non_central_f_quantile_complement	d:5.0	d:10.0	d:2.0	d:0.7	0.864092075247046
+dist_non_central_f_quantile_complement	d:5.0	d:10.0	d:2.0	d:1e-10	437.32060731208185
+dist_non_central_f_mean	d:5.0	d:10.0	d:2.0	1.75
+dist_non_central_f_variance	d:5.0	d:10.0	d:2.0	2.5208333333333335
+dist_non_central_f_stddev	d:5.0	d:10.0	d:2.0	1.5877132402714709
+dist_non_central_f_skewness	d:5.0	d:10.0	d:2.0	3.776417312971361
+dist_non_central_f_kurtosis	d:5.0	d:10.0	d:2.0	51.64872617990574
+dist_non_central_f_kurtosis_excess	d:5.0	d:10.0	d:2.0	48.64872617990574
+dist_non_central_f_median	d:5.0	d:10.0	d:2.0	1.32219247749164
+dist_non_central_f_mode	d:5.0	d:10.0	d:2.0	0.7373059303424004~1e-7
+dist_non_central_f_range	d:5.0	d:10.0	d:2.0	[0.0,inf]
+dist_non_central_f_support	d:5.0	d:10.0	d:2.0	[0.0,inf]
+dist_non_central_t_log_pdf	d:10.0	d:1.0	d:1.5	-1.124718814764315
+dist_non_central_t_cdf_complement	d:10.0	d:1.0	d:1.5	0.3304831517846452
+dist_non_central_t_log_cdf	d:10.0	d:1.0	d:1.5	-0.4011989487973437
+dist_non_central_t_log_cdf_complement	d:10.0	d:1.0	d:1.5	-1.1071995989485297
+dist_non_central_t_hazard	d:10.0	d:1.0	d:1.5	0.9826333533821515
+dist_non_central_t_chf	d:10.0	d:1.0	d:1.5	1.1071995989485297
+dist_non_central_t_log_pdf	d:10.0	d:1.0	d:8.0	-9.21544405583137
+dist_non_central_t_cdf_complement	d:10.0	d:1.0	d:8.0	9.505635707033908e-05
+dist_non_central_t_log_cdf	d:10.0	d:1.0	d:8.0	-9.506087521216983e-05
+dist_non_central_t_log_cdf_complement	d:10.0	d:1.0	d:8.0	-9.261040609937107
+dist_non_central_t_hazard	d:10.0	d:1.0	d:8.0	1.0466520582888026
+dist_non_central_t_chf	d:10.0	d:1.0	d:8.0	9.261040609937107
+dist_non_central_t_quantile_complement	d:10.0	d:1.0	d:0.05	3.041741814969765
+dist_non_central_t_quantile_complement	d:10.0	d:1.0	d:0.7	0.4845897906885024
+dist_non_central_t_mean	d:10.0	d:1.0	1.0837223079391436
+dist_non_central_t_variance	d:10.0	d:1.0	1.325545959275056
+dist_non_central_t_stddev	d:10.0	d:1.0	1.1513235684528724
+dist_non_central_t_skewness	d:10.0	d:1.0	0.3999297299058123
+dist_non_central_t_kurtosis	d:10.0	d:1.0	4.2499413181413725
+dist_non_central_t_kurtosis_excess	d:10.0	d:1.0	1.2499413181413723
+dist_non_central_t_median	d:10.0	d:1.0	1.0257209228280022
+dist_non_central_t_mode	d:10.0	d:1.0	0.932910350503513~1e-7
+dist_non_central_t_range	d:10.0	d:1.0	[-inf,inf]
+dist_non_central_t_support	d:10.0	d:1.0	[-inf,inf]
+dist_normal_log_pdf	d:3.0	d:2.5	d:-1.5	-3.455229265078828
+dist_normal_cdf_complement	d:3.0	d:2.5	d:-1.5	0.9640696808870742
+dist_normal_log_cdf	d:3.0	d:2.5	d:-1.5	-3.3261737963785936
+dist_normal_log_cdf_complement	d:3.0	d:2.5	d:-1.5	-0.03659170390600943
+dist_normal_hazard	d:3.0	d:2.5	d:-1.5	0.03275703400536333
+dist_normal_chf	d:3.0	d:2.5	d:-1.5	0.03659170390600943
+dist_normal_log_pdf	d:3.0	d:2.5	d:12.0	-8.315229265078829
+dist_normal_cdf_complement	d:3.0	d:2.5	d:12.0	0.00015910859015753388
+dist_normal_log_cdf	d:3.0	d:2.5	d:12.0	-0.00015912124927206523
+dist_normal_log_cdf_complement	d:3.0	d:2.5	d:12.0	-8.745923631887399
+dist_normal_hazard	d:3.0	d:2.5	d:12.0	1.5383253148253686
+dist_normal_chf	d:3.0	d:2.5	d:12.0	8.745923631887399
+dist_normal_quantile_complement	d:3.0	d:2.5	d:0.05	7.1121340673786815
+dist_normal_quantile_complement	d:3.0	d:2.5	d:0.7	1.6889987182298984
+dist_normal_quantile_complement	d:3.0	d:2.5	d:1e-10	18.90335225601014
+dist_normal_mean	d:3.0	d:2.5	3.0
+dist_normal_variance	d:3.0	d:2.5	6.25
+dist_normal_stddev	d:3.0	d:2.5	2.5
+dist_normal_skewness	d:3.0	d:2.5	0.0
+dist_normal_kurtosis	d:3.0	d:2.5	3.0
+dist_normal_kurtosis_excess	d:3.0	d:2.5	0.0
+dist_normal_median	d:3.0	d:2.5	3.0
+dist_normal_mode	d:3.0	d:2.5	3.0
+dist_normal_range	d:3.0	d:2.5	[-inf,inf]
+dist_normal_support	d:3.0	d:2.5	[-inf,inf]
+dist_pareto_log_pdf	d:1.0	d:3.0	d:1.5	-0.5232481437645479
+dist_pareto_cdf_complement	d:1.0	d:3.0	d:1.5	0.2962962962962963
+dist_pareto_log_cdf	d:1.0	d:3.0	d:1.5	-0.35139788683788864
+dist_pareto_log_cdf_complement	d:1.0	d:3.0	d:1.5	-1.2163953243244932
+dist_pareto_hazard	d:1.0	d:3.0	d:1.5	2.0
+dist_pareto_chf	d:1.0	d:3.0	d:1.5	1.2163953243244932
+dist_pareto_log_pdf	d:1.0	d:3.0	d:30.0	-12.506177237980511
+dist_pareto_cdf_complement	d:1.0	d:3.0	d:30.0	3.7037037037037037e-05
+dist_pareto_log_cdf	d:1.0	d:3.0	d:30.0	-3.703772292502884e-05
+dist_pareto_log_cdf_complement	d:1.0	d:3.0	d:30.0	-10.203592144986466
+dist_pareto_hazard	d:1.0	d:3.0	d:30.0	0.1
+dist_pareto_chf	d:1.0	d:3.0	d:30.0	10.203592144986466
+dist_pareto_quantile_complement	d:1.0	d:3.0	d:0.05	2.7144176165949063
+dist_pareto_quantile_complement	d:1.0	d:3.0	d:0.7	1.1262478804436062
+dist_pareto_quantile_complement	d:1.0	d:3.0	d:1e-10	2154.4346900318837
+dist_pareto_mean	d:1.0	d:3.0	1.5
+dist_pareto_variance	d:1.0	d:3.0	0.75
+dist_pareto_stddev	d:1.0	d:3.0	0.8660254037844386
+dist_pareto_skewness	d:1.0	d:3.0	null
+dist_pareto_kurtosis	d:1.0	d:3.0	null
+dist_pareto_kurtosis_excess	d:1.0	d:3.0	null
+dist_pareto_median	d:1.0	d:3.0	1.2599210498948732
+dist_pareto_mode	d:1.0	d:3.0	1.0
+dist_pareto_range	d:1.0	d:3.0	[0.0,inf]
+dist_pareto_support	d:1.0	d:3.0	[1.0,inf]
+dist_pareto_log_pdf	d:2.0	d:5.0	d:3.0	-1.5164999167748312
+dist_pareto_cdf_complement	d:2.0	d:5.0	d:3.0	0.13168724279835392
+dist_pareto_log_cdf	d:2.0	d:5.0	d:3.0	-0.14120330986448196
+dist_pareto_log_cdf_complement	d:2.0	d:5.0	d:3.0	-2.0273255405408217
+dist_pareto_hazard	d:2.0	d:5.0	d:3.0	1.6666666666666667
+dist_pareto_chf	d:2.0	d:5.0	d:3.0	2.0273255405408217
+dist_pareto_log_pdf	d:2.0	d:5.0	d:60.0	-19.490893558098776
+dist_pareto_cdf_complement	d:2.0	d:5.0	d:60.0	4.11522633744856e-08
+dist_pareto_log_cdf	d:2.0	d:5.0	d:60.0	-4.115226422124001e-08
+dist_pareto_log_cdf_complement	d:2.0	d:5.0	d:60.0	-17.005986908310778
+dist_pareto_hazard	d:2.0	d:5.0	d:60.0	0.08333333333333333
+dist_pareto_chf	d:2.0	d:5.0	d:60.0	17.005986908310778
+dist_pareto_quantile_complement	d:2.0	d:5.0	d:0.05	3.6411284060521605
+dist_pareto_quantile_complement	d:2.0	d:5.0	d:0.7	2.1478818475715586
+dist_pareto_quantile_complement	d:2.0	d:5.0	d:1e-10	200.0
+dist_pareto_mean	d:2.0	d:5.0	2.5
+dist_pareto_variance	d:2.0	d:5.0	0.4166666666666667
+dist_pareto_stddev	d:2.0	d:5.0	0.6454972243679028
+dist_pareto_skewness	d:2.0	d:5.0	4.6475800154489
+dist_pareto_kurtosis	d:2.0	d:5.0	73.8
+dist_pareto_kurtosis_excess	d:2.0	d:5.0	70.8
+dist_pareto_median	d:2.0	d:5.0	2.29739670999407
+dist_pareto_mode	d:2.0	d:5.0	2.0
+dist_pareto_range	d:2.0	d:5.0	[0.0,inf]
+dist_pareto_support	d:2.0	d:5.0	[2.0,inf]
+dist_rayleigh_log_pdf	d:1.0	d:0.5	-0.8181471805599453
+dist_rayleigh_cdf_complement	d:1.0	d:0.5	0.8824969025845955
+dist_rayleigh_log_cdf	d:1.0	d:0.5	-2.141290584763201
+dist_rayleigh_log_cdf_complement	d:1.0	d:0.5	-0.125
+dist_rayleigh_hazard	d:1.0	d:0.5	0.5
+dist_rayleigh_chf	d:1.0	d:0.5	0.125
+dist_rayleigh_log_pdf	d:1.0	d:7.0	-22.55408985094469
+dist_rayleigh_cdf_complement	d:1.0	d:7.0	2.289734845645553e-11
+dist_rayleigh_log_cdf	d:1.0	d:7.0	-2.2897348456717672e-11
+dist_rayleigh_log_cdf_complement	d:1.0	d:7.0	-24.5
+dist_rayleigh_hazard	d:1.0	d:7.0	7.0
+dist_rayleigh_chf	d:1.0	d:7.0	24.5
+dist_rayleigh_quantile_complement	d:1.0	d:0.05	2.4477468306808166
+dist_rayleigh_quantile_complement	d:1.0	d:0.7	0.8446004309005916
+dist_rayleigh_quantile_complement	d:1.0	d:1e-10	6.786140424415112
+dist_rayleigh_mean	d:1.0	1.2533141373155003
+dist_rayleigh_variance	d:1.0	0.4292036732051034
+dist_rayleigh_stddev	d:1.0	0.6551363775620336
+dist_rayleigh_skewness	d:1.0	0.6311106578189372
+dist_rayleigh_kurtosis	d:1.0	3.245089300687638
+dist_rayleigh_kurtosis_excess	d:1.0	0.24508930068763807
+dist_rayleigh_median	d:1.0	1.1774100225154747
+dist_rayleigh_mode	d:1.0	1.0
+dist_rayleigh_range	d:1.0	[0.0,inf]
+dist_rayleigh_support	d:1.0	[0.0,inf]
+dist_rayleigh_log_pdf	d:2.5	d:1.25	-1.7344379124341003
+dist_rayleigh_cdf_complement	d:2.5	d:1.25	0.8824969025845955
+dist_rayleigh_log_cdf	d:2.5	d:1.25	-2.141290584763201
+dist_rayleigh_log_cdf_complement	d:2.5	d:1.25	-0.125
+dist_rayleigh_hazard	d:2.5	d:1.25	0.2
+dist_rayleigh_chf	d:2.5	d:1.25	0.125
+dist_rayleigh_log_pdf	d:2.5	d:17.5	-23.47038058281884
+dist_rayleigh_cdf_complement	d:2.5	d:17.5	2.289734845645553e-11
+dist_rayleigh_log_cdf	d:2.5	d:17.5	-2.2897348456717672e-11
+dist_rayleigh_log_cdf_complement	d:2.5	d:17.5	-24.5
+dist_rayleigh_hazard	d:2.5	d:17.5	2.8
+dist_rayleigh_chf	d:2.5	d:17.5	24.5
+dist_rayleigh_quantile_complement	d:2.5	d:0.05	6.119367076702042
+dist_rayleigh_quantile_complement	d:2.5	d:0.7	2.1115010772514786
+dist_rayleigh_quantile_complement	d:2.5	d:1e-10	16.96535106103778
+dist_rayleigh_mean	d:2.5	3.1332853432887506
+dist_rayleigh_variance	d:2.5	2.682522957531896
+dist_rayleigh_stddev	d:2.5	1.6378409439050838
+dist_rayleigh_skewness	d:2.5	0.6311106578189372
+dist_rayleigh_kurtosis	d:2.5	3.245089300687638
+dist_rayleigh_kurtosis_excess	d:2.5	0.24508930068763807
+dist_rayleigh_median	d:2.5	2.9435250562886868
+dist_rayleigh_mode	d:2.5	2.5
+dist_rayleigh_range	d:2.5	[0.0,inf]
+dist_rayleigh_support	d:2.5	[0.0,inf]
+dist_skew_normal_log_pdf	d:0.0	d:1.0	d:4.0	d:0.5	-0.37380426197369093
+dist_skew_normal_cdf_complement	d:0.0	d:1.0	d:4.0	d:0.5	0.6156503214118628
+dist_skew_normal_log_cdf	d:0.0	d:1.0	d:4.0	d:0.5	-0.9562025194352002
+dist_skew_normal_log_cdf_complement	d:0.0	d:1.0	d:4.0	d:0.5	-0.48507613667425803
+dist_skew_normal_hazard	d:0.0	d:1.0	d:4.0	d:0.5	1.117698739560516
+dist_skew_normal_chf	d:0.0	d:1.0	d:4.0	d:0.5	0.48507613667425803
+dist_skew_normal_log_pdf	d:0.0	d:1.0	d:4.0	d:3.0	-4.725791352644728
+dist_skew_normal_cdf_complement	d:0.0	d:1.0	d:4.0	d:3.0	0.002699796063260189
+dist_skew_normal_log_cdf	d:0.0	d:1.0	d:4.0	d:3.0	-0.002703447085475963
+dist_skew_normal_log_cdf_complement	d:0.0	d:1.0	d:4.0	d:3.0	-5.914579040950405
+dist_skew_normal_hazard	d:0.0	d:1.0	d:4.0	d:3.0	3.2830986549304364
+dist_skew_normal_chf	d:0.0	d:1.0	d:4.0	d:3.0	5.914579040950405
+dist_skew_normal_quantile_complement	d:0.0	d:1.0	d:4.0	d:0.05	1.959963984540054
+dist_skew_normal_quantile_complement	d:0.0	d:1.0	d:4.0	d:0.7	0.3785239705884075
+dist_skew_normal_quantile_complement	d:0.0	d:1.0	d:4.0	d:1e-10	6.466951087240516
+dist_skew_normal_mean	d:0.0	d:1.0	d:4.0	0.7740617226446519
+dist_skew_normal_variance	d:0.0	d:1.0	d:4.0	0.400828449536394
+dist_skew_normal_stddev	d:0.0	d:1.0	d:4.0	0.6331101401307627
+dist_skew_normal_skewness	d:0.0	d:1.0	d:4.0	0.7844267553823127
+dist_skew_normal_kurtosis	d:0.0	d:1.0	d:4.0	3.63278475482118
+dist_skew_normal_kurtosis_excess	d:0.0	d:1.0	d:4.0	0.6327847548211798
+dist_skew_normal_median	d:0.0	d:1.0	d:4.0	0.6742354765650023
+dist_skew_normal_mode	d:0.0	d:1.0	d:4.0	0.4169729949738886
+dist_skew_normal_range	d:0.0	d:1.0	d:4.0	[-inf,inf]
+dist_skew_normal_support	d:0.0	d:1.0	d:4.0	[-inf,inf]
+dist_skew_normal_log_pdf	d:1.0	d:2.0	d:-3.0	d:-1.0	-1.420289343169421
+dist_skew_normal_cdf_complement	d:1.0	d:2.0	d:-3.0	d:-1.0	0.6827457365707977
+dist_skew_normal_log_cdf	d:1.0	d:2.0	d:-3.0	d:-1.0	-1.1480517337728093
+dist_skew_normal_log_cdf_complement	d:1.0	d:2.0	d:-3.0	d:-1.0	-0.38163276314317257
+dist_skew_normal_hazard	d:1.0	d:2.0	d:-3.0	d:-1.0	0.3539298391346973
+dist_skew_normal_chf	d:1.0	d:2.0	d:-3.0	d:-1.0	0.38163276314317257
+dist_skew_normal_log_pdf	d:1.0	d:2.0	d:-3.0	d:2.0	-3.7498829340285624
+dist_skew_normal_cdf_complement	d:1.0	d:2.0	d:-3.0	d:2.0	0.006369452573950074
+dist_skew_normal_log_cdf	d:1.0	d:2.0	d:-3.0	d:2.0	-0.006389824086657001
+dist_skew_normal_log_cdf_complement	d:1.0	d:2.0	d:-3.0	d:2.0	-5.056241751246365
+dist_skew_normal_hazard	d:1.0	d:2.0	d:-3.0	d:2.0	3.6927033951274693
+dist_skew_normal_chf	d:1.0	d:2.0	d:-3.0	d:2.0	5.056241751246365
+dist_skew_normal_quantile_complement	d:1.0	d:2.0	d:-3.0	d:0.05	1.326266530391781
+dist_skew_normal_quantile_complement	d:1.0	d:2.0	d:-3.0	d:0.7	-1.0727095726122402
+dist_skew_normal_quantile_complement	d:1.0	d:2.0	d:-3.0	d:1e-10	4.705563722858962
+dist_skew_normal_mean	d:1.0	d:2.0	d:-3.0	-0.513879513212096
+dist_skew_normal_variance	d:1.0	d:2.0	d:-3.0	1.708168819476707
+dist_skew_normal_stddev	d:1.0	d:2.0	d:-3.0	1.3069693261422424
+dist_skew_normal_skewness	d:1.0	d:2.0	d:-3.0	-0.667023570152408
+dist_skew_normal_kurtosis	d:1.0	d:2.0	d:-3.0	3.5097701294494135
+dist_skew_normal_kurtosis_excess	d:1.0	d:2.0	d:-3.0	0.5097701294494136
+dist_skew_normal_median	d:1.0	d:2.0	d:-3.0	-0.343987958287836
+dist_skew_normal_mode	d:1.0	d:2.0	d:-3.0	0.05320874126637275
+dist_skew_normal_range	d:1.0	d:2.0	d:-3.0	[-inf,inf]
+dist_skew_normal_support	d:1.0	d:2.0	d:-3.0	[-inf,inf]
+dist_students_t_log_pdf	d:10.0	d:1.5	-2.0600719941327488
+dist_students_t_cdf_complement	d:10.0	d:1.5	0.0822536632227201
+dist_students_t_log_cdf	d:10.0	d:1.5	-0.08583424813886925
+dist_students_t_log_cdf_complement	d:10.0	d:1.5	-2.4979473526661775
+dist_students_t_hazard	d:10.0	d:1.5	1.5494117744276816
+dist_students_t_chf	d:10.0	d:1.5	2.4979473526661775
+dist_students_t_log_pdf	d:10.0	d:9.0	-13.089406626526376
+dist_students_t_cdf_complement	d:10.0	d:9.0	2.069024524841006e-06
+dist_students_t_log_cdf	d:10.0	d:9.0	-2.0690266652752007e-06
+dist_students_t_log_cdf_complement	d:10.0	d:9.0	-13.088433305795524
+dist_students_t_hazard	d:10.0	d:9.0	0.999027152792129
+dist_students_t_chf	d:10.0	d:9.0	13.088433305795524
+dist_students_t_quantile_complement	d:10.0	d:0.05	1.8124611228116765
+dist_students_t_quantile_complement	d:10.0	d:0.7	-0.5415280387550155
+dist_students_t_quantile_complement	d:10.0	d:1e-10	25.466008021697725
+dist_students_t_mean	d:10.0	0.0
+dist_students_t_variance	d:10.0	1.25
+dist_students_t_stddev	d:10.0	1.118033988749895
+dist_students_t_skewness	d:10.0	0.0
+dist_students_t_kurtosis	d:10.0	4.0
+dist_students_t_kurtosis_excess	d:10.0	1.0
+dist_students_t_median	d:10.0	0.0
+dist_students_t_mode	d:10.0	0.0
+dist_students_t_range	d:10.0	[-inf,inf]
+dist_students_t_support	d:10.0	[-inf,inf]
+dist_students_t_log_pdf	d:3.0	d:1.5	-2.120120425494355
+dist_students_t_cdf_complement	d:3.0	d:1.5	0.11529193262241152
+dist_students_t_log_cdf	d:3.0	d:1.5	-0.12249755576237246
+dist_students_t_log_cdf_complement	d:3.0	d:1.5	-2.1602878227377666
+dist_students_t_hazard	d:3.0	d:1.5	1.0409850176304298
+dist_students_t_chf	d:3.0	d:1.5	2.1602878227377666
+dist_students_t_log_pdf	d:3.0	d:9.0	-7.665297869973918
+dist_students_t_cdf_complement	d:3.0	d:9.0	0.0014479060809320734
+dist_students_t_log_cdf	d:3.0	d:9.0	-0.0014489553098539275
+dist_students_t_log_cdf_complement	d:3.0	d:9.0	-6.537636848356949
+dist_students_t_hazard	d:3.0	d:9.0	0.3237897085437371
+dist_students_t_chf	d:3.0	d:9.0	6.537636848356949
+dist_students_t_quantile_complement	d:3.0	d:0.05	2.3533634348018238
+dist_students_t_quantile_complement	d:3.0	d:0.7	-0.5843897274398185
+dist_students_t_quantile_complement	d:3.0	d:1e-10	2225.7692846830932
+dist_students_t_mean	d:3.0	0.0
+dist_students_t_variance	d:3.0	3.0
+dist_students_t_stddev	d:3.0	1.7320508075688772
+dist_students_t_skewness	d:3.0	null
+dist_students_t_kurtosis	d:3.0	null
+dist_students_t_kurtosis_excess	d:3.0	null
+dist_students_t_median	d:3.0	0.0
+dist_students_t_mode	d:3.0	0.0
+dist_students_t_range	d:3.0	[-inf,inf]
+dist_students_t_support	d:3.0	[-inf,inf]
+dist_triangular_log_pdf	d:0.0	d:0.5	d:1.0	d:0.25	0.0
+dist_triangular_cdf_complement	d:0.0	d:0.5	d:1.0	d:0.25	0.875
+dist_triangular_log_cdf	d:0.0	d:0.5	d:1.0	d:0.25	-2.0794415416798357
+dist_triangular_log_cdf_complement	d:0.0	d:0.5	d:1.0	d:0.25	-0.13353139262452263
+dist_triangular_hazard	d:0.0	d:0.5	d:1.0	d:0.25	1.1428571428571428
+dist_triangular_chf	d:0.0	d:0.5	d:1.0	d:0.25	0.13353139262452263
+dist_triangular_log_pdf	d:0.0	d:0.5	d:1.0	d:0.75	0.0
+dist_triangular_cdf_complement	d:0.0	d:0.5	d:1.0	d:0.75	0.125
+dist_triangular_log_cdf	d:0.0	d:0.5	d:1.0	d:0.75	-0.13353139262452263
+dist_triangular_log_cdf_complement	d:0.0	d:0.5	d:1.0	d:0.75	-2.0794415416798357
+dist_triangular_hazard	d:0.0	d:0.5	d:1.0	d:0.75	8.0
+dist_triangular_chf	d:0.0	d:0.5	d:1.0	d:0.75	2.0794415416798357
+dist_triangular_quantile_complement	d:0.0	d:0.5	d:1.0	d:0.05	0.841886116991581
+dist_triangular_quantile_complement	d:0.0	d:0.5	d:1.0	d:0.7	0.3872983346207417
+dist_triangular_quantile_complement	d:0.0	d:0.5	d:1.0	d:1e-10	0.9999929289321882
+dist_triangular_mean	d:0.0	d:0.5	d:1.0	0.5
+dist_triangular_variance	d:0.0	d:0.5	d:1.0	0.041666666666666664
+dist_triangular_stddev	d:0.0	d:0.5	d:1.0	0.2041241452319315
+dist_triangular_skewness	d:0.0	d:0.5	d:1.0	0.0
+dist_triangular_kurtosis	d:0.0	d:0.5	d:1.0	2.4
+dist_triangular_kurtosis_excess	d:0.0	d:0.5	d:1.0	-0.6
+dist_triangular_median	d:0.0	d:0.5	d:1.0	0.5
+dist_triangular_mode	d:0.0	d:0.5	d:1.0	0.5
+dist_triangular_range	d:0.0	d:0.5	d:1.0	[-inf,inf]
+dist_triangular_support	d:0.0	d:0.5	d:1.0	[0.0,1.0]
+dist_triangular_log_pdf	d:-1.0	d:2.0	d:5.0	d:0.5	-1.791759469228055
+dist_triangular_cdf_complement	d:-1.0	d:2.0	d:5.0	d:0.5	0.875
+dist_triangular_log_cdf	d:-1.0	d:2.0	d:5.0	d:0.5	-2.0794415416798357
+dist_triangular_log_cdf_complement	d:-1.0	d:2.0	d:5.0	d:0.5	-0.13353139262452263
+dist_triangular_hazard	d:-1.0	d:2.0	d:5.0	d:0.5	0.19047619047619047
+dist_triangular_chf	d:-1.0	d:2.0	d:5.0	d:0.5	0.13353139262452263
+dist_triangular_log_pdf	d:-1.0	d:2.0	d:5.0	d:3.5	-1.791759469228055
+dist_triangular_cdf_complement	d:-1.0	d:2.0	d:5.0	d:3.5	0.125
+dist_triangular_log_cdf	d:-1.0	d:2.0	d:5.0	d:3.5	-0.13353139262452263
+dist_triangular_log_cdf_complement	d:-1.0	d:2.0	d:5.0	d:3.5	-2.0794415416798357
+dist_triangular_hazard	d:-1.0	d:2.0	d:5.0	d:3.5	1.3333333333333333
+dist_triangular_chf	d:-1.0	d:2.0	d:5.0	d:3.5	2.0794415416798357
+dist_triangular_quantile_complement	d:-1.0	d:2.0	d:5.0	d:0.05	4.051316701949486
+dist_triangular_quantile_complement	d:-1.0	d:2.0	d:5.0	d:0.7	1.3237900077244502
+dist_triangular_quantile_complement	d:-1.0	d:2.0	d:5.0	d:1e-10	4.999957573593129
+dist_triangular_mean	d:-1.0	d:2.0	d:5.0	2.0
+dist_triangular_variance	d:-1.0	d:2.0	d:5.0	1.5
+dist_triangular_stddev	d:-1.0	d:2.0	d:5.0	1.224744871391589
+dist_triangular_skewness	d:-1.0	d:2.0	d:5.0	0.0
+dist_triangular_kurtosis	d:-1.0	d:2.0	d:5.0	2.4
+dist_triangular_kurtosis_excess	d:-1.0	d:2.0	d:5.0	-0.6
+dist_triangular_median	d:-1.0	d:2.0	d:5.0	2.0
+dist_triangular_mode	d:-1.0	d:2.0	d:5.0	2.0
+dist_triangular_range	d:-1.0	d:2.0	d:5.0	[-inf,inf]
+dist_triangular_support	d:-1.0	d:2.0	d:5.0	[-1.0,5.0]
+dist_uniform_real_log_pdf	d:0.0	d:1.0	d:0.25	0.0
+dist_uniform_real_cdf_complement	d:0.0	d:1.0	d:0.25	0.75
+dist_uniform_real_log_cdf	d:0.0	d:1.0	d:0.25	-1.3862943611198906
+dist_uniform_real_log_cdf_complement	d:0.0	d:1.0	d:0.25	-0.2876820724517809
+dist_uniform_real_hazard	d:0.0	d:1.0	d:0.25	1.3333333333333333
+dist_uniform_real_chf	d:0.0	d:1.0	d:0.25	0.2876820724517809
+dist_uniform_real_log_pdf	d:0.0	d:1.0	d:0.99	0.0
+dist_uniform_real_cdf_complement	d:0.0	d:1.0	d:0.99	0.010000000000000009
+dist_uniform_real_log_cdf	d:0.0	d:1.0	d:0.99	-0.01005033585350145
+dist_uniform_real_log_cdf_complement	d:0.0	d:1.0	d:0.99	-4.605170185988091
+dist_uniform_real_hazard	d:0.0	d:1.0	d:0.99	99.99999999999991
+dist_uniform_real_chf	d:0.0	d:1.0	d:0.99	4.605170185988091
+dist_uniform_real_quantile_complement	d:0.0	d:1.0	d:0.05	0.95
+dist_uniform_real_quantile_complement	d:0.0	d:1.0	d:0.7	0.30000000000000004
+dist_uniform_real_quantile_complement	d:0.0	d:1.0	d:1e-10	0.9999999999
+dist_uniform_real_mean	d:0.0	d:1.0	0.5
+dist_uniform_real_variance	d:0.0	d:1.0	0.08333333333333333
+dist_uniform_real_stddev	d:0.0	d:1.0	0.28867513459481287
+dist_uniform_real_skewness	d:0.0	d:1.0	0.0
+dist_uniform_real_kurtosis	d:0.0	d:1.0	1.8
+dist_uniform_real_kurtosis_excess	d:0.0	d:1.0	-1.2
+dist_uniform_real_median	d:0.0	d:1.0	0.5
+dist_uniform_real_mode	d:0.0	d:1.0	0.0
+dist_uniform_real_range	d:0.0	d:1.0	[-inf,inf]
+dist_uniform_real_support	d:0.0	d:1.0	[0.0,1.0]
+dist_uniform_real_log_pdf	d:-2.0	d:3.0	d:-0.75	-1.6094379124341003
+dist_uniform_real_cdf_complement	d:-2.0	d:3.0	d:-0.75	0.75
+dist_uniform_real_log_cdf	d:-2.0	d:3.0	d:-0.75	-1.3862943611198906
+dist_uniform_real_log_cdf_complement	d:-2.0	d:3.0	d:-0.75	-0.2876820724517809
+dist_uniform_real_hazard	d:-2.0	d:3.0	d:-0.75	0.26666666666666666
+dist_uniform_real_chf	d:-2.0	d:3.0	d:-0.75	0.2876820724517809
+dist_uniform_real_log_pdf	d:-2.0	d:3.0	d:2.95	-1.6094379124341003
+dist_uniform_real_cdf_complement	d:-2.0	d:3.0	d:2.95	0.009999999999999964
+dist_uniform_real_log_cdf	d:-2.0	d:3.0	d:2.95	-0.010050335853501405
+dist_uniform_real_log_cdf_complement	d:-2.0	d:3.0	d:2.95	-4.605170185988095
+dist_uniform_real_hazard	d:-2.0	d:3.0	d:2.95	20.00000000000007
+dist_uniform_real_chf	d:-2.0	d:3.0	d:2.95	4.605170185988095
+dist_uniform_real_quantile_complement	d:-2.0	d:3.0	d:0.05	2.75
+dist_uniform_real_quantile_complement	d:-2.0	d:3.0	d:0.7	-0.4999999999999998
+dist_uniform_real_quantile_complement	d:-2.0	d:3.0	d:1e-10	2.9999999995
+dist_uniform_real_mean	d:-2.0	d:3.0	0.5
+dist_uniform_real_variance	d:-2.0	d:3.0	2.0833333333333335
+dist_uniform_real_stddev	d:-2.0	d:3.0	1.4433756729740643
+dist_uniform_real_skewness	d:-2.0	d:3.0	0.0
+dist_uniform_real_kurtosis	d:-2.0	d:3.0	1.8
+dist_uniform_real_kurtosis_excess	d:-2.0	d:3.0	-1.2
+dist_uniform_real_median	d:-2.0	d:3.0	0.5
+dist_uniform_real_mode	d:-2.0	d:3.0	-2.0
+dist_uniform_real_range	d:-2.0	d:3.0	[-inf,inf]
+dist_uniform_real_support	d:-2.0	d:3.0	[-2.0,3.0]
+dist_weibull_log_pdf	d:1.5	d:2.0	d:1.0	-0.9878090533250273
+dist_weibull_cdf_complement	d:1.5	d:2.0	d:1.0	0.7021885013265596
+dist_weibull_log_cdf	d:1.5	d:2.0	d:1.0	-1.211294547411032
+dist_weibull_log_cdf_complement	d:1.5	d:2.0	d:1.0	-0.3535533905932738
+dist_weibull_hazard	d:1.5	d:2.0	d:1.0	0.5303300858899106
+dist_weibull_chf	d:1.5	d:2.0	d:1.0	0.3535533905932738
+dist_weibull_log_pdf	d:1.5	d:2.0	d:12.0	-14.088740794536822
+dist_weibull_cdf_complement	d:1.5	d:2.0	d:12.0	4.141910663349469e-07
+dist_weibull_log_cdf	d:1.5	d:2.0	d:12.0	-4.141911521120903e-07
+dist_weibull_log_cdf_complement	d:1.5	d:2.0	d:12.0	-14.696938456699069
+dist_weibull_hazard	d:1.5	d:2.0	d:12.0	1.8371173070873836
+dist_weibull_chf	d:1.5	d:2.0	d:12.0	14.696938456699069
+dist_weibull_quantile_complement	d:1.5	d:2.0	d:0.05	4.156221275069114
+dist_weibull_quantile_complement	d:1.5	d:2.0	d:0.7	1.0058774298314368
+dist_weibull_quantile_complement	d:1.5	d:2.0	d:1e-10	16.187276612878954
+dist_weibull_mean	d:1.5	d:2.0	1.8054905859018673
+dist_weibull_variance	d:1.5	d:2.0	1.502761139255728
+dist_weibull_stddev	d:1.5	d:2.0	1.2258715835093528
+dist_weibull_skewness	d:1.5	d:2.0	1.0719865728909563
+dist_weibull_kurtosis	d:1.5	d:2.0	4.390403561595789
+dist_weibull_kurtosis_excess	d:1.5	d:2.0	1.3904035615957884
+dist_weibull_median	d:1.5	d:2.0	1.5664395375493028
+dist_weibull_mode	d:1.5	d:2.0	0.9614997135382722
+dist_weibull_range	d:1.5	d:2.0	[0.0,inf]
+dist_weibull_support	d:1.5	d:2.0	[0.0,inf]
+dist_bernoulli_log_pdf	d:0.3	d:0.0	-0.35667494393873234
+dist_bernoulli_cdf_complement	d:0.3	d:0.0	0.3
+dist_bernoulli_log_cdf	d:0.3	d:0.0	-0.35667494393873234
+dist_bernoulli_log_cdf_complement	d:0.3	d:0.0	-1.2039728043259361
+dist_bernoulli_hazard	d:0.3	d:0.0	2.3333333333333335
+dist_bernoulli_chf	d:0.3	d:0.0	1.2039728043259361
+dist_bernoulli_pmf	d:0.3	d:0.0	0.7
+dist_bernoulli_log_pmf	d:0.3	d:0.0	-0.35667494393873234
+dist_bernoulli_log_pdf	d:0.3	d:1.0	-1.2039728043259361
+dist_bernoulli_cdf_complement	d:0.3	d:1.0	0.0
+dist_bernoulli_log_cdf	d:0.3	d:1.0	0.0
+dist_bernoulli_log_cdf_complement	d:0.3	d:1.0	-inf
+dist_bernoulli_hazard	d:0.3	d:1.0	inf
+dist_bernoulli_chf	d:0.3	d:1.0	inf
+dist_bernoulli_pmf	d:0.3	d:1.0	0.3
+dist_bernoulli_log_pmf	d:0.3	d:1.0	-1.2039728043259361
+dist_bernoulli_quantile_complement	d:0.3	d:0.05	1.0
+dist_bernoulli_quantile_complement	d:0.3	d:0.7	0.0
+dist_bernoulli_quantile_complement	d:0.3	d:1e-10	1.0
+dist_bernoulli_mean	d:0.3	0.3
+dist_bernoulli_variance	d:0.3	0.21
+dist_bernoulli_stddev	d:0.3	0.458257569495584
+dist_bernoulli_skewness	d:0.3	0.8728715609439696
+dist_bernoulli_kurtosis	d:0.3	1.761904761904762
+dist_bernoulli_kurtosis_excess	d:0.3	-1.238095238095238
+dist_bernoulli_median	d:0.3	0.0
+dist_bernoulli_mode	d:0.3	0.0
+dist_bernoulli_range	d:0.3	[0.0,1.0]
+dist_bernoulli_support	d:0.3	[0.0,1.0]
+dist_binomial_log_pdf	i:20	d:0.3	d:4.0	-2.0369877959985954
+dist_binomial_cdf_complement	i:20	d:0.3	d:4.0	0.7624922211223983
+dist_binomial_log_cdf	i:20	d:0.3	d:4.0	-1.4375549028749652
+dist_binomial_log_cdf_complement	i:20	d:0.3	d:4.0	-0.27116297235929987
+dist_binomial_hazard	i:20	d:0.3	d:4.0	0.1710456457928047
+dist_binomial_chf	i:20	d:0.3	d:4.0	0.27116297235929987
+dist_binomial_pmf	i:20	d:0.3	d:4.0	0.13042097437387065
+dist_binomial_log_pmf	i:20	d:0.3	d:4.0	-2.0369877959985954
+dist_binomial_log_pdf	i:20	d:0.3	d:15.0	-10.194113450452155
+dist_binomial_cdf_complement	i:20	d:0.3	d:15.0	5.550253078298757e-06
+dist_binomial_log_cdf	i:20	d:0.3	d:15.0	-5.550268481010366e-06
+dist_binomial_log_cdf_complement	i:20	d:0.3	d:15.0	-12.101667031552095
+dist_binomial_hazard	i:20	d:0.3	d:15.0	6.736588106492888
+dist_binomial_chf	i:20	d:0.3	d:15.0	12.101667031552095
+dist_binomial_pmf	i:20	d:0.3	d:15.0	3.738976887529294e-05
+dist_binomial_log_pmf	i:20	d:0.3	d:15.0	-10.194113450452155
+dist_binomial_quantile_complement	i:20	d:0.3	d:0.05	9.0
+dist_binomial_quantile_complement	i:20	d:0.3	d:0.7	5.0
+dist_binomial_quantile_complement	i:20	d:0.3	d:1e-10	19.0
+dist_binomial_mean	i:20	d:0.3	6.0
+dist_binomial_variance	i:20	d:0.3	4.2
+dist_binomial_stddev	i:20	d:0.3	2.04939015319192
+dist_binomial_skewness	i:20	d:0.3	0.19518001458970666
+dist_binomial_kurtosis	i:20	d:0.3	2.9380952380952383
+dist_binomial_kurtosis_excess	i:20	d:0.3	-0.0619047619047619
+dist_binomial_median	i:20	d:0.3	6.0
+dist_binomial_mode	i:20	d:0.3	6.0
+dist_binomial_range	i:20	d:0.3	[0.0,20.0]
+dist_binomial_support	i:20	d:0.3	[0.0,20.0]
+dist_geometric_log_pdf	d:0.3	d:2.0	-1.9173226922034008
+dist_geometric_cdf_complement	d:0.3	d:2.0	0.343
+dist_geometric_log_cdf	d:0.3	d:2.0	-0.4200712604975266
+dist_geometric_log_cdf_complement	d:0.3	d:2.0	-1.0700248318161971
+dist_geometric_hazard	d:0.3	d:2.0	0.42857142857142855
+dist_geometric_chf	d:0.3	d:2.0	1.0700248318161971
+dist_geometric_pmf	d:0.3	d:2.0	0.147
+dist_geometric_log_pmf	d:0.3	d:2.0	-1.9173226922034008
+dist_geometric_log_pdf	d:0.3	d:40.0	-15.47097056187523
+dist_geometric_cdf_complement	d:0.3	d:40.0	4.4567640326363226e-07
+dist_geometric_log_cdf	d:0.3	d:40.0	-4.4567650257739e-07
+dist_geometric_log_cdf_complement	d:0.3	d:40.0	-14.623672701488028
+dist_geometric_hazard	d:0.3	d:40.0	0.42857142857142855
+dist_geometric_chf	d:0.3	d:40.0	14.623672701488028
+dist_geometric_pmf	d:0.3	d:40.0	1.9100417282727095e-07
+dist_geometric_log_pmf	d:0.3	d:40.0	-15.47097056187523
+dist_geometric_quantile_complement	d:0.3	d:0.05	8.0
+dist_geometric_quantile_complement	d:0.3	d:0.7	1.0
+dist_geometric_quantile_complement	d:0.3	d:1e-10	64.0
+dist_geometric_mean	d:0.3	2.3333333333333335
+dist_geometric_variance	d:0.3	7.777777777777779
+dist_geometric_stddev	d:0.3	2.7888667551135855
+dist_geometric_skewness	d:0.3	2.0318886358684694
+dist_geometric_kurtosis	d:0.3	9.128571428571428
+dist_geometric_kurtosis_excess	d:0.3	6.128571428571429
+dist_geometric_median	d:0.3	1.0
+dist_geometric_mode	d:0.3	0.0
+dist_geometric_range	d:0.3	[0.0,inf]
+dist_geometric_support	d:0.3	[0.0,inf]
+dist_hypergeometric_log_pdf	i:10	i:5	i:50	d:1.0	-0.8408651346034782
+dist_hypergeometric_cdf_complement	i:10	i:5	i:50	d:1.0	0.2581000207668636
+dist_hypergeometric_log_cdf	i:10	i:5	i:50	d:1.0	-0.2985408437781165
+dist_hypergeometric_log_cdf_complement	i:10	i:5	i:50	d:1.0	-1.354408091797039
+dist_hypergeometric_hazard	i:10	i:5	i:50	d:1.0	1.6712017145406801
+dist_hypergeometric_chf	i:10	i:5	i:50	d:1.0	1.354408091797039
+dist_hypergeometric_pmf	i:10	i:5	i:50	d:1.0	0.43133719722856767
+dist_hypergeometric_log_pmf	i:10	i:5	i:50	d:1.0	-0.8408651346034782
+dist_hypergeometric_log_pdf	i:10	i:5	i:50	d:4.0	-5.5303545850323665
+dist_hypergeometric_cdf_complement	i:10	i:5	i:50	d:4.0	0.00011893749174045196
+dist_hypergeometric_log_cdf	i:10	i:5	i:50	d:4.0	-0.00011894456536480771
+dist_hypergeometric_log_cdf_complement	i:10	i:5	i:50	d:4.0	-9.036912482352347
+dist_hypergeometric_hazard	i:10	i:5	i:50	d:4.0	33.333333333333336
+dist_hypergeometric_chf	i:10	i:5	i:50	d:4.0	9.036912482352347
+dist_hypergeometric_pmf	i:10	i:5	i:50	d:4.0	0.003964583058015066
+dist_hypergeometric_log_pmf	i:10	i:5	i:50	d:4.0	-5.5303545850323665
+dist_hypergeometric_quantile_complement	i:10	i:5	i:50	d:0.05	2.0
+dist_hypergeometric_quantile_complement	i:10	i:5	i:50	d:0.7	0.0
+dist_hypergeometric_quantile_complement	i:10	i:5	i:50	d:1e-10	5.0
+dist_hypergeometric_mean	i:10	i:5	i:50	1.0
+dist_hypergeometric_variance	i:10	i:5	i:50	0.7346938775510204
+dist_hypergeometric_stddev	i:10	i:5	i:50	0.8571428571428571
+dist_hypergeometric_skewness	i:10	i:5	i:50	0.5833333333333334
+dist_hypergeometric_kurtosis	i:10	i:5	i:50	2.9249408983451537
+dist_hypergeometric_kurtosis_excess	i:10	i:5	i:50	-0.07505910165484633
+dist_hypergeometric_median	i:10	i:5	i:50	1.0
+dist_hypergeometric_mode	i:10	i:5	i:50	1.0
+dist_hypergeometric_range	i:10	i:5	i:50	[0.0,5.0]
+dist_hypergeometric_support	i:10	i:5	i:50	[0.0,5.0]
+dist_hypergeometric_log_pdf	i:30	i:20	i:60	d:1.0	-14.754675550741771
+dist_hypergeometric_cdf_complement	i:30	i:20	i:60	d:1.0	0.9999996018783587
+dist_hypergeometric_log_cdf	i:30	i:20	i:60	d:1.0	-14.736508246786322
+dist_hypergeometric_log_cdf_complement	i:30	i:20	i:60	d:1.0	-3.981217206158852e-07~2e-9
+dist_hypergeometric_hazard	i:30	i:20	i:60	d:1.0	3.9095430428773935e-07
+dist_hypergeometric_chf	i:30	i:20	i:60	d:1.0	3.981217206158852e-07~2e-9
+dist_hypergeometric_pmf	i:30	i:20	i:60	d:1.0	3.9095414864037004e-07
+dist_hypergeometric_log_pmf	i:30	i:20	i:60	d:1.0	-14.754675550741771
+dist_hypergeometric_log_pdf	i:30	i:20	i:60	d:19.0	-14.754675550741771
+dist_hypergeometric_cdf_complement	i:30	i:20	i:60	d:19.0	7.16749272507345e-09
+dist_hypergeometric_log_cdf	i:30	i:20	i:60	d:19.0	-7.167492750759927e-09~3e-8
+dist_hypergeometric_log_cdf_complement	i:30	i:20	i:60	d:19.0	-18.753709933159545
+dist_hypergeometric_hazard	i:30	i:20	i:60	d:19.0	54.54545454545455
+dist_hypergeometric_chf	i:30	i:20	i:60	d:19.0	18.753709933159545
+dist_hypergeometric_pmf	i:30	i:20	i:60	d:19.0	3.9095414864037004e-07
+dist_hypergeometric_log_pmf	i:30	i:20	i:60	d:19.0	-14.754675550741771
+dist_hypergeometric_quantile_complement	i:30	i:20	i:60	d:0.05	13.0
+dist_hypergeometric_quantile_complement	i:30	i:20	i:60	d:0.7	9.0
+dist_hypergeometric_quantile_complement	i:30	i:20	i:60	d:1e-10	20.0
+dist_hypergeometric_mean	i:30	i:20	i:60	10.0
+dist_hypergeometric_variance	i:30	i:20	i:60	3.389830508474576
+dist_hypergeometric_stddev	i:30	i:20	i:60	1.8411492357966468
+dist_hypergeometric_skewness	i:30	i:20	i:60	0.0
+dist_hypergeometric_kurtosis	i:30	i:20	i:60	2.95
+dist_hypergeometric_kurtosis_excess	i:30	i:20	i:60	-0.05
+dist_hypergeometric_median	i:30	i:20	i:60	10.0
+dist_hypergeometric_mode	i:30	i:20	i:60	10.0
+dist_hypergeometric_range	i:30	i:20	i:60	[0.0,20.0]
+dist_hypergeometric_support	i:30	i:20	i:60	[0.0,20.0]
+dist_negative_binomial_log_pdf	i:5	d:0.4	d:7.0	-2.3581403712721842
+dist_negative_binomial_cdf_complement	i:5	d:0.4	d:7.0	0.43817822207999996
+dist_negative_binomial_log_cdf	i:5	d:0.4	d:7.0	-0.5765706005207772
+dist_negative_binomial_log_cdf_complement	i:5	d:0.4	d:7.0	-0.8251295516409076
+dist_negative_binomial_hazard	i:5	d:0.4	d:7.0	0.21588469794541554
+dist_negative_binomial_chf	i:5	d:0.4	d:7.0	0.8251295516409076
+dist_negative_binomial_pmf	i:5	d:0.4	d:7.0	0.09459597312
+dist_negative_binomial_log_pmf	i:5	d:0.4	d:7.0	-2.3581403712721842
+dist_negative_binomial_log_pdf	i:5	d:0.4	d:40.0	-13.19590100575885
+dist_negative_binomial_cdf_complement	i:5	d:0.4	d:40.0	3.545227661312674e-06
+dist_negative_binomial_log_cdf	i:5	d:0.4	d:40.0	-3.545233945647112e-06
+dist_negative_binomial_log_cdf_complement	i:5	d:0.4	d:40.0	-12.549908179643728
+dist_negative_binomial_hazard	i:5	d:0.4	d:40.0	0.524141901928512
+dist_negative_binomial_chf	i:5	d:0.4	d:40.0	12.549908179643728
+dist_negative_binomial_pmf	i:5	d:0.4	d:40.0	1.8582023691699954e-06
+dist_negative_binomial_log_pmf	i:5	d:0.4	d:40.0	-13.19590100575885
+dist_negative_binomial_quantile_complement	i:5	d:0.4	d:0.05	16.0
+dist_negative_binomial_quantile_complement	i:5	d:0.4	d:0.7	5.0
+dist_negative_binomial_quantile_complement	i:5	d:0.4	d:1e-10	64.0
+dist_negative_binomial_mean	i:5	d:0.4	7.499999999999999
+dist_negative_binomial_variance	i:5	d:0.4	18.749999999999996
+dist_negative_binomial_stddev	i:5	d:0.4	4.330127018922193
+dist_negative_binomial_skewness	i:5	d:0.4	0.9237604307034012
+dist_negative_binomial_kurtosis	i:5	d:0.4	4.253333333333333
+dist_negative_binomial_kurtosis_excess	i:5	d:0.4	1.2533333333333334
+dist_negative_binomial_median	i:5	d:0.4	7.0
+dist_negative_binomial_mode	i:5	d:0.4	5.0
+dist_negative_binomial_range	i:5	d:0.4	[0.0,inf]
+dist_negative_binomial_support	i:5	d:0.4	[0.0,inf]
+dist_poisson_log_pdf	d:4.5	d:3.0	-1.7795272788992327
+dist_poisson_cdf_complement	d:4.5	d:3.0	0.657704044165409
+dist_poisson_log_cdf	d:4.5	d:3.0	-1.072079548197091
+dist_poisson_log_cdf_complement	d:4.5	d:3.0	-0.4190002297422252
+dist_poisson_hazard	d:4.5	d:3.0	0.2565255397488835
+dist_poisson_chf	d:4.5	d:3.0	0.4190002297422252
+dist_poisson_pmf	d:4.5	d:3.0	0.16871788492455503
+dist_poisson_log_pmf	d:4.5	d:3.0	-1.7795272788992327
+dist_poisson_log_pdf	d:4.5	d:20.0	-16.754068525228003
+dist_poisson_cdf_complement	d:4.5	d:20.0	1.4222869966938925e-08
+dist_poisson_log_cdf	d:4.5	d:20.0	-1.422287006808394e-08
+dist_poisson_log_cdf_complement	d:4.5	d:20.0	-18.068414606849743
+dist_poisson_hazard	d:4.5	d:20.0	3.722316098322932
+dist_poisson_chf	d:4.5	d:20.0	18.068414606849743
+dist_poisson_pmf	d:4.5	d:20.0	5.2942017842290516e-08
+dist_poisson_log_pmf	d:4.5	d:20.0	-16.754068525228003
+dist_poisson_quantile_complement	d:4.5	d:0.05	8.0
+dist_poisson_quantile_complement	d:4.5	d:0.7	3.0
+dist_poisson_quantile_complement	d:4.5	d:1e-10	24.0
+dist_poisson_mean	d:4.5	4.5
+dist_poisson_variance	d:4.5	4.5
+dist_poisson_stddev	d:4.5	2.1213203435596424
+dist_poisson_skewness	d:4.5	0.4714045207910317
+dist_poisson_kurtosis	d:4.5	3.2222222222222223
+dist_poisson_kurtosis_excess	d:4.5	0.2222222222222222
+dist_poisson_median	d:4.5	4.0
+dist_poisson_mode	d:4.5	4.0
+dist_poisson_range	d:4.5	[0.0,inf]
+dist_poisson_support	d:4.5	[0.0,inf]
+dist_uniform_int_pmf	d:1.0	d:6.0	i:3	0.16666666666666666
+dist_uniform_int_log_pdf	d:1.0	d:6.0	i:3	-1.791759469228055
+dist_uniform_int_log_pmf	d:1.0	d:6.0	i:3	-1.791759469228055
+dist_uniform_int_cdf_complement	d:1.0	d:6.0	i:3	0.5
+dist_uniform_int_log_cdf	d:1.0	d:6.0	i:3	-0.6931471805599453
+dist_uniform_int_log_cdf_complement	d:1.0	d:6.0	i:3	-0.6931471805599453
+dist_uniform_int_hazard	d:1.0	d:6.0	i:3	0.25
+dist_uniform_int_chf	d:1.0	d:6.0	i:3	0.6931471805599453
+dist_uniform_int_pmf	d:1.0	d:6.0	i:6	0.16666666666666666
+dist_uniform_int_log_pdf	d:1.0	d:6.0	i:6	-1.791759469228055
+dist_uniform_int_log_pmf	d:1.0	d:6.0	i:6	-1.791759469228055
+dist_uniform_int_cdf_complement	d:1.0	d:6.0	i:6	0.0
+dist_uniform_int_log_cdf	d:1.0	d:6.0	i:6	0.0
+dist_uniform_int_log_cdf_complement	d:1.0	d:6.0	i:6	-inf
+dist_uniform_int_hazard	d:1.0	d:6.0	i:6	1.0
+dist_uniform_int_chf	d:1.0	d:6.0	i:6	inf
+dist_uniform_int_quantile_complement	d:1.0	d:6.0	d:0.05	6.0
+dist_uniform_int_quantile_complement	d:1.0	d:6.0	d:0.7	2.0
+dist_uniform_int_mean	d:1.0	d:6.0	3.5
+dist_uniform_int_median	d:1.0	d:6.0	3.5
+dist_uniform_int_variance	d:1.0	d:6.0	2.9166666666666665
+dist_uniform_int_stddev	d:1.0	d:6.0	1.707825127659933
+dist_uniform_int_skewness	d:1.0	d:6.0	0.0
+dist_uniform_int_kurtosis	d:1.0	d:6.0	1.7314285714285715
+dist_uniform_int_kurtosis_excess	d:1.0	d:6.0	-1.2685714285714285
+dist_uniform_int_mode	d:1.0	d:6.0	1.0
+dist_uniform_int_range	d:1.0	d:6.0	[1.0,6.0]
+dist_uniform_int_support	d:1.0	d:6.0	[1.0,6.0]
+dist_uniform_int_pmf	d:-3.0	d:10.0	i:-3	0.07142857142857142
+dist_uniform_int_log_pdf	d:-3.0	d:10.0	i:-3	-2.6390573296152584
+dist_uniform_int_log_pmf	d:-3.0	d:10.0	i:-3	-2.6390573296152584
+dist_uniform_int_cdf_complement	d:-3.0	d:10.0	i:-3	0.9285714285714286
+dist_uniform_int_log_cdf	d:-3.0	d:10.0	i:-3	-2.6390573296152584
+dist_uniform_int_log_cdf_complement	d:-3.0	d:10.0	i:-3	-0.07410797215372188
+dist_uniform_int_hazard	d:-3.0	d:10.0	i:-3	0.07142857142857142
+dist_uniform_int_chf	d:-3.0	d:10.0	i:-3	0.07410797215372188
+dist_uniform_int_pmf	d:-3.0	d:10.0	i:4	0.07142857142857142
+dist_uniform_int_log_pdf	d:-3.0	d:10.0	i:4	-2.6390573296152584
+dist_uniform_int_log_pmf	d:-3.0	d:10.0	i:4	-2.6390573296152584
+dist_uniform_int_cdf_complement	d:-3.0	d:10.0	i:4	0.42857142857142855
+dist_uniform_int_log_cdf	d:-3.0	d:10.0	i:4	-0.5596157879354227
+dist_uniform_int_log_cdf_complement	d:-3.0	d:10.0	i:4	-0.8472978603872036
+dist_uniform_int_hazard	d:-3.0	d:10.0	i:4	0.14285714285714285
+dist_uniform_int_chf	d:-3.0	d:10.0	i:4	0.8472978603872036
+dist_uniform_int_quantile_complement	d:-3.0	d:10.0	d:0.05	10.0
+dist_uniform_int_quantile_complement	d:-3.0	d:10.0	d:0.7	1.0
+dist_uniform_int_mean	d:-3.0	d:10.0	3.5
+dist_uniform_int_median	d:-3.0	d:10.0	3.5
+dist_uniform_int_variance	d:-3.0	d:10.0	16.25
+dist_uniform_int_stddev	d:-3.0	d:10.0	4.031128874149275
+dist_uniform_int_skewness	d:-3.0	d:10.0	0.0
+dist_uniform_int_kurtosis	d:-3.0	d:10.0	1.7876923076923077
+dist_uniform_int_kurtosis_excess	d:-3.0	d:10.0	-1.2123076923076923
+dist_uniform_int_mode	d:-3.0	d:10.0	-3.0
+dist_uniform_int_range	d:-3.0	d:10.0	[-3.0,10.0]
+dist_uniform_int_support	d:-3.0	d:10.0	[-3.0,10.0]
+dist_dirichlet_pdf	ld:2.0,3.0,5.0	ld:0.2,0.3,0.5	8.504999999999999
+dist_dirichlet_log_pdf	ld:2.0,3.0,5.0	ld:0.2,0.3,0.5	2.140654225847825
+dist_dirichlet_mean	ld:2.0,3.0,5.0	[0.2,0.3,0.5]
+dist_dirichlet_variance	ld:2.0,3.0,5.0	[0.014545454545454545,0.019090909090909092,0.022727272727272728]
+dist_dirichlet_pdf	ld:0.5,1.0,4.0	ld:0.1,0.6,0.3	0.42023705468331346
+dist_dirichlet_log_pdf	ld:0.5,1.0,4.0	ld:0.1,0.6,0.3	-0.866936311014824
+dist_dirichlet_mean	ld:0.5,1.0,4.0	[0.09090909090909091,0.18181818181818182,0.7272727272727273]
+dist_dirichlet_variance	ld:0.5,1.0,4.0	[0.012714558169103624,0.02288620470438652,0.030514939605848695]
+dist_dirichlet_pdf	ld:1.5,2.5	ld:0.25,0.75	1.653986686265376
+dist_dirichlet_log_pdf	ld:1.5,2.5	ld:0.25,0.75	0.5031885471527644
+dist_dirichlet_mean	ld:1.5,2.5	[0.375,0.625]
+dist_dirichlet_variance	ld:1.5,2.5	[0.046875,0.046875]
+dist_multinomial_pmf	i:10	ld:0.2,0.3,0.5	li:2,3,5	0.08505
+dist_multinomial_pdf	i:10	ld:0.2,0.3,0.5	li:2,3,5	0.08505
+dist_multinomial_log_pmf	i:10	ld:0.2,0.3,0.5	li:2,3,5	-2.4645159601402664
+dist_multinomial_log_pdf	i:10	ld:0.2,0.3,0.5	li:2,3,5	-2.4645159601402664
+dist_multinomial_mean	i:10	ld:0.2,0.3,0.5	[2.0,3.0,5.0]
+dist_multinomial_variance	i:10	ld:0.2,0.3,0.5	[1.6,2.1,2.5]
+dist_multinomial_pmf	i:10	ld:0.2,0.3,0.5	li:1,4,5	0.0637875
+dist_multinomial_pdf	i:10	ld:0.2,0.3,0.5	li:1,4,5	0.0637875
+dist_multinomial_log_pmf	i:10	ld:0.2,0.3,0.5	li:1,4,5	-2.752198032592047
+dist_multinomial_log_pdf	i:10	ld:0.2,0.3,0.5	li:1,4,5	-2.752198032592047
+dist_multinomial_mean	i:10	ld:0.2,0.3,0.5	[2.0,3.0,5.0]
+dist_multinomial_variance	i:10	ld:0.2,0.3,0.5	[1.6,2.1,2.5]
+dist_multinomial_pmf	i:7	ld:0.25,0.75	li:3,4	0.17303466796875
+dist_multinomial_pdf	i:7	ld:0.25,0.75	li:3,4	0.17303466796875
+dist_multinomial_log_pmf	i:7	ld:0.25,0.75	li:3,4	-1.7542633116773818
+dist_multinomial_log_pdf	i:7	ld:0.25,0.75	li:3,4	-1.7542633116773818
+dist_multinomial_mean	i:7	ld:0.25,0.75	[1.75,5.25]
+dist_multinomial_variance	i:7	ld:0.25,0.75	[1.3125,1.3125]
+dist_multinomial_pmf	i:25	ld:0.1,0.2,0.3,0.4	li:1,6,8,10	0.006483052687498338
+dist_multinomial_pdf	i:25	ld:0.1,0.2,0.3,0.4	li:1,6,8,10	0.006483052687498338
+dist_multinomial_log_pmf	i:25	ld:0.1,0.2,0.3,0.4	li:1,6,8,10	-5.038563785798033
+dist_multinomial_log_pdf	i:25	ld:0.1,0.2,0.3,0.4	li:1,6,8,10	-5.038563785798033
+dist_multinomial_mean	i:25	ld:0.1,0.2,0.3,0.4	[2.5,5.0,7.499999999999999,10.0]
+dist_multinomial_variance	i:25	ld:0.1,0.2,0.3,0.4	[2.25,4.0,5.25,6.0]
+dist_uniform_int_pmf	d:1.0	d:6.0	i:3	0.16666666666666666
+dist_uniform_int_log_pdf	d:1.0	d:6.0	i:3	-1.791759469228055
+dist_uniform_int_log_pmf	d:1.0	d:6.0	i:3	-1.791759469228055
+dist_uniform_int_cdf_complement	d:1.0	d:6.0	i:3	0.5
+dist_uniform_int_log_cdf	d:1.0	d:6.0	i:3	-0.6931471805599453
+dist_uniform_int_log_cdf_complement	d:1.0	d:6.0	i:3	-0.6931471805599453
+dist_uniform_int_hazard	d:1.0	d:6.0	i:3	0.25
+dist_uniform_int_chf	d:1.0	d:6.0	i:3	0.6931471805599453
+dist_uniform_int_pmf	d:1.0	d:6.0	i:6	0.16666666666666666
+dist_uniform_int_log_pdf	d:1.0	d:6.0	i:6	-1.791759469228055
+dist_uniform_int_log_pmf	d:1.0	d:6.0	i:6	-1.791759469228055
+dist_uniform_int_cdf_complement	d:1.0	d:6.0	i:6	0.0
+dist_uniform_int_log_cdf	d:1.0	d:6.0	i:6	0.0
+dist_uniform_int_log_cdf_complement	d:1.0	d:6.0	i:6	-inf
+dist_uniform_int_hazard	d:1.0	d:6.0	i:6	1.0
+dist_uniform_int_chf	d:1.0	d:6.0	i:6	inf
+dist_uniform_int_quantile_complement	d:1.0	d:6.0	d:0.05	6.0
+dist_uniform_int_quantile_complement	d:1.0	d:6.0	d:0.7	2.0
+dist_uniform_int_mean	d:1.0	d:6.0	3.5
+dist_uniform_int_median	d:1.0	d:6.0	3.5
+dist_uniform_int_variance	d:1.0	d:6.0	2.9166666666666665
+dist_uniform_int_stddev	d:1.0	d:6.0	1.707825127659933
+dist_uniform_int_skewness	d:1.0	d:6.0	0.0
+dist_uniform_int_kurtosis	d:1.0	d:6.0	1.7314285714285715
+dist_uniform_int_kurtosis_excess	d:1.0	d:6.0	-1.2685714285714285
+dist_uniform_int_mode	d:1.0	d:6.0	1.0
+dist_uniform_int_range	d:1.0	d:6.0	[1.0,6.0]
+dist_uniform_int_support	d:1.0	d:6.0	[1.0,6.0]
+dist_uniform_int_pmf	d:-3.0	d:10.0	i:-3	0.07142857142857142
+dist_uniform_int_log_pdf	d:-3.0	d:10.0	i:-3	-2.6390573296152584
+dist_uniform_int_log_pmf	d:-3.0	d:10.0	i:-3	-2.6390573296152584
+dist_uniform_int_cdf_complement	d:-3.0	d:10.0	i:-3	0.9285714285714286
+dist_uniform_int_log_cdf	d:-3.0	d:10.0	i:-3	-2.6390573296152584
+dist_uniform_int_log_cdf_complement	d:-3.0	d:10.0	i:-3	-0.07410797215372188
+dist_uniform_int_hazard	d:-3.0	d:10.0	i:-3	0.07142857142857142
+dist_uniform_int_chf	d:-3.0	d:10.0	i:-3	0.07410797215372188
+dist_uniform_int_pmf	d:-3.0	d:10.0	i:4	0.07142857142857142
+dist_uniform_int_log_pdf	d:-3.0	d:10.0	i:4	-2.6390573296152584
+dist_uniform_int_log_pmf	d:-3.0	d:10.0	i:4	-2.6390573296152584
+dist_uniform_int_cdf_complement	d:-3.0	d:10.0	i:4	0.42857142857142855
+dist_uniform_int_log_cdf	d:-3.0	d:10.0	i:4	-0.5596157879354227
+dist_uniform_int_log_cdf_complement	d:-3.0	d:10.0	i:4	-0.8472978603872036
+dist_uniform_int_hazard	d:-3.0	d:10.0	i:4	0.14285714285714285
+dist_uniform_int_chf	d:-3.0	d:10.0	i:4	0.8472978603872036
+dist_uniform_int_quantile_complement	d:-3.0	d:10.0	d:0.05	10.0
+dist_uniform_int_quantile_complement	d:-3.0	d:10.0	d:0.7	1.0
+dist_uniform_int_mean	d:-3.0	d:10.0	3.5
+dist_uniform_int_median	d:-3.0	d:10.0	3.5
+dist_uniform_int_variance	d:-3.0	d:10.0	16.25
+dist_uniform_int_stddev	d:-3.0	d:10.0	4.031128874149275
+dist_uniform_int_skewness	d:-3.0	d:10.0	0.0
+dist_uniform_int_kurtosis	d:-3.0	d:10.0	1.7876923076923077
+dist_uniform_int_kurtosis_excess	d:-3.0	d:10.0	-1.2123076923076923
+dist_uniform_int_mode	d:-3.0	d:10.0	-3.0
+dist_uniform_int_range	d:-3.0	d:10.0	[-3.0,10.0]
+dist_uniform_int_support	d:-3.0	d:10.0	[-3.0,10.0]
+dist_dirichlet_pdf	ld:2.0,3.0,5.0	ld:0.2,0.3,0.5	8.504999999999999
+dist_dirichlet_log_pdf	ld:2.0,3.0,5.0	ld:0.2,0.3,0.5	2.140654225847825
+dist_dirichlet_mean	ld:2.0,3.0,5.0	[0.2,0.3,0.5]
+dist_dirichlet_variance	ld:2.0,3.0,5.0	[0.014545454545454545,0.019090909090909092,0.022727272727272728]
+dist_dirichlet_pdf	ld:0.5,1.0,4.0	ld:0.1,0.6,0.3	0.42023705468331346
+dist_dirichlet_log_pdf	ld:0.5,1.0,4.0	ld:0.1,0.6,0.3	-0.866936311014824
+dist_dirichlet_mean	ld:0.5,1.0,4.0	[0.09090909090909091,0.18181818181818182,0.7272727272727273]
+dist_dirichlet_variance	ld:0.5,1.0,4.0	[0.012714558169103624,0.02288620470438652,0.030514939605848695]
+dist_dirichlet_pdf	ld:1.5,2.5	ld:0.25,0.75	1.653986686265376
+dist_dirichlet_log_pdf	ld:1.5,2.5	ld:0.25,0.75	0.5031885471527644
+dist_dirichlet_mean	ld:1.5,2.5	[0.375,0.625]
+dist_dirichlet_variance	ld:1.5,2.5	[0.046875,0.046875]
+dist_multinomial_pmf	i:10	ld:0.2,0.3,0.5	li:2,3,5	0.08505
+dist_multinomial_pdf	i:10	ld:0.2,0.3,0.5	li:2,3,5	0.08505
+dist_multinomial_log_pmf	i:10	ld:0.2,0.3,0.5	li:2,3,5	-2.4645159601402664
+dist_multinomial_log_pdf	i:10	ld:0.2,0.3,0.5	li:2,3,5	-2.4645159601402664
+dist_multinomial_mean	i:10	ld:0.2,0.3,0.5	[2.0,3.0,5.0]
+dist_multinomial_variance	i:10	ld:0.2,0.3,0.5	[1.6,2.1,2.5]
+dist_multinomial_pmf	i:10	ld:0.2,0.3,0.5	li:1,4,5	0.0637875
+dist_multinomial_pdf	i:10	ld:0.2,0.3,0.5	li:1,4,5	0.0637875
+dist_multinomial_log_pmf	i:10	ld:0.2,0.3,0.5	li:1,4,5	-2.752198032592047
+dist_multinomial_log_pdf	i:10	ld:0.2,0.3,0.5	li:1,4,5	-2.752198032592047
+dist_multinomial_mean	i:10	ld:0.2,0.3,0.5	[2.0,3.0,5.0]
+dist_multinomial_variance	i:10	ld:0.2,0.3,0.5	[1.6,2.1,2.5]
+dist_multinomial_pmf	i:7	ld:0.25,0.75	li:3,4	0.17303466796875
+dist_multinomial_pdf	i:7	ld:0.25,0.75	li:3,4	0.17303466796875
+dist_multinomial_log_pmf	i:7	ld:0.25,0.75	li:3,4	-1.7542633116773818
+dist_multinomial_log_pdf	i:7	ld:0.25,0.75	li:3,4	-1.7542633116773818
+dist_multinomial_mean	i:7	ld:0.25,0.75	[1.75,5.25]
+dist_multinomial_variance	i:7	ld:0.25,0.75	[1.3125,1.3125]
+dist_multinomial_pmf	i:25	ld:0.1,0.2,0.3,0.4	li:1,6,8,10	0.006483052687498338
+dist_multinomial_pdf	i:25	ld:0.1,0.2,0.3,0.4	li:1,6,8,10	0.006483052687498338
+dist_multinomial_log_pmf	i:25	ld:0.1,0.2,0.3,0.4	li:1,6,8,10	-5.038563785798033
+dist_multinomial_log_pdf	i:25	ld:0.1,0.2,0.3,0.4	li:1,6,8,10	-5.038563785798033
+dist_multinomial_mean	i:25	ld:0.1,0.2,0.3,0.4	[2.5,5.0,7.499999999999999,10.0]
+dist_multinomial_variance	i:25	ld:0.1,0.2,0.3,0.4	[2.25,4.0,5.25,6.0]

@@ -1,11 +1,13 @@
-// The distributions natively: the errors without exceptions, the checks of parameters and the quantiles of discrete
-// distributions. The values are tested on the extension, by driver_test.
+// The distributions natively: the errors without exceptions, the checks of parameters, the quantiles of discrete
+// distributions, the properties and the lists. The values are tested on the extension, by driver_test.
 
 #include <cmath>
 #include <cstdio>
 #include <cstdlib>
 #include <limits>
+#include <optional>
 #include <string>
+#include <vector>
 
 #include "src/functions.h"
 
@@ -156,6 +158,59 @@ void samples_are_in_range_or_refused() {
     CHECK(*UniformInt::sample(random_numbers, 7, 7) == 7);
 }
 
+void undefined_properties_are_null_and_others_errors() {
+    // Boost reports these as domain errors, and the skewness of the non-central beta distribution as not implemented
+    CHECK(*Functions<Cauchy>::mean(random_numbers, 0, 1) == std::nullopt);
+    CHECK(*Functions<StudentsT>::variance(random_numbers, 1.5) == std::nullopt);
+    CHECK(*Functions<Arcsine>::mode(random_numbers, 0, 1) == std::nullopt);
+    CHECK(*Functions<NonCentralBeta>::skewness(random_numbers, 2, 3, 1) == std::nullopt);
+    CHECK(**Functions<StudentsT>::variance(random_numbers, 5) == 5.0 / 3);
+    CHECK(error(Functions<Gamma>::mean(random_numbers, NaN, 1)) == "gamma: shape must be finite, got nan");
+    // Every distribution has a median: an error of Boost is no NULL (edge_cases.test of DuckDB)
+    CHECK(error(Functions<InverseGaussian>::median(random_numbers, 5e-324, 1e300)) ==
+          "inverse_gaussian: Random variate x is nan, but must be finite");
+    CHECK(**Functions<Cauchy>::median(random_numbers, 1, 2) == 1);
+}
+
+void the_kurtosis_is_the_excess_kurtosis_plus_3() {
+    // Boost.Math 1.93 errs by 3 for these three distributions
+    CHECK(std::abs(**Functions<InverseGaussian>::kurtosis(random_numbers, 1, 2) - 10.5) < 1e-14);
+    CHECK(std::abs(**Functions<InverseGaussian>::kurtosis_excess(random_numbers, 1, 2) - 7.5) < 1e-14);
+    CHECK(std::abs(**Functions<Hypergeometric>::kurtosis_excess(random_numbers, 30, 20, 60) + 0.05) < 1e-14);
+    CHECK(std::abs(**Functions<Hypergeometric>::kurtosis(random_numbers, 30, 20, 60) - 2.95) < 1e-14);
+    // The central F distribution in the limit
+    const double central = **Functions<FisherF>::kurtosis_excess(random_numbers, 5, 10);
+    const double non_central = **Functions<NonCentralF>::kurtosis_excess(random_numbers, 5, 10, 0);
+    CHECK(std::abs(non_central - central) < 1e-12 * central);
+}
+
+void list_parameters_are_checked_as_in_duckdb() {
+    const List<double> alpha = {2.0, 3.0, 5.0};
+    CHECK(std::abs(*Dirichlet::pdf(random_numbers, alpha, {0.2, 0.3, 0.5}) - 8.505) < 1e-12 * 8.505);
+    CHECK(error(Dirichlet::pdf(random_numbers, alpha, {0.5, 0.5})) ==
+          "dirichlet: x must have the same length as alpha (3), got 2");
+    CHECK(error(Dirichlet::mean(random_numbers, {1.0, std::nullopt})) ==
+          "dirichlet: alpha must not contain NULL elements");
+    CHECK(error(Dirichlet::mean(random_numbers, {1.0, INF})) == "dirichlet: alpha must be finite, got inf");
+    CHECK(error(Dirichlet::sample(random_numbers, {1.0})) == "dirichlet: alpha must have at least 2 elements, got 1");
+    CHECK(error(Multinomial::sample(random_numbers, -1, {0.5, 0.5})) == "multinomial: trials must be >= 0, got -1");
+    CHECK(error(Multinomial::mean(random_numbers, 10, {0.2, 0.3})) == "multinomial: probs must sum to 1, got 0.5");
+    CHECK(error(Multinomial::pmf(random_numbers, 10, {0.5, 0.5}, {5, std::nullopt})) ==
+          "multinomial: x must not contain NULL elements");
+    CHECK(*Multinomial::pmf(random_numbers, 10, {0.5, 0.5}, {5, 4}) == 0);
+    const auto counts = *Multinomial::sample(random_numbers, 5, {0.0, 1.0, 0.0});
+    CHECK(counts == std::vector<int64_t>({0, 5, 0}));
+}
+
+void samples_are_lists_of_n() {
+    CHECK(Functions<Normal>::samples(random_numbers, 0, 1, 3)->size() == 3);
+    CHECK(Functions<Poisson>::samples(random_numbers, 4.5, 0)->empty());
+    CHECK(error(Functions<Normal>::samples(random_numbers, 0, 1, -1)) ==
+          "normal: n must be between 0 and 10000000, got -1");
+    CHECK(error(UniformInt::samples(random_numbers, 1, 6, 10000001)) ==
+          "uniform_int: n must be between 0 and 10000000, got 10000001");
+}
+
 }  // namespace
 
 int main() {
@@ -167,5 +222,9 @@ int main() {
     discrete_quantiles_are_the_smallest_x_with_cdf_x_at_least_p();
     the_discrete_uniform_quantile_is_exact();
     samples_are_in_range_or_refused();
+    undefined_properties_are_null_and_others_errors();
+    the_kurtosis_is_the_excess_kurtosis_plus_3();
+    list_parameters_are_checked_as_in_duckdb();
+    samples_are_lists_of_n();
     std::printf("passed\n");
 }

@@ -1,10 +1,16 @@
 // The extension: the functions of functions.h on Arrow batches, and their registrations under the names of DuckDB.
+//
+// One scalar function type evaluates all of them: it finds the function of a call by the name in its metadata, so the
+// coroutines of the SDK are there once. Each function adds a kernel, which computes a range of rows.
 
+#include <algorithm>
 #include <array>
 #include <cstdint>
+#include <iterator>
 #include <optional>
 #include <random>
 #include <string>
+#include <string_view>
 #include <tuple>
 #include <type_traits>
 #include <utility>
@@ -17,56 +23,208 @@ using namespace dbdcx;
 
 namespace {
 
-template <typename T> constexpr ArrowType arrow_type() {
-    static_assert(std::is_same_v<T, double> || std::is_same_v<T, int64_t> || std::is_same_v<T, bool>);
-    if constexpr (std::is_same_v<T, double>) {
-        return NANOARROW_TYPE_DOUBLE;
-    } else if constexpr (std::is_same_v<T, int64_t>) {
-        return NANOARROW_TYPE_INT64;
+/// The types of arguments and results: those of the manifest, `double`, `bigint`, `bool` and arrays of them.
+enum class Type : uint8_t { Double, BigInt, Bool, DoubleList, BigIntList, BoolList };
+
+template <typename T> constexpr Type type_of() {
+    using V = std::remove_cvref_t<T>;
+    if constexpr (std::is_same_v<V, double> || std::is_same_v<V, std::optional<double>>) {
+        return Type::Double;
+    } else if constexpr (std::is_same_v<V, int64_t>) {
+        return Type::BigInt;
+    } else if constexpr (std::is_same_v<V, bool>) {
+        return Type::Bool;
+    } else if constexpr (std::is_same_v<V, stochastic::Interval<double>> || std::is_same_v<V, std::vector<double>> ||
+                         std::is_same_v<V, stochastic::List<double>>) {
+        return Type::DoubleList;
+    } else if constexpr (std::is_same_v<V, stochastic::Interval<int64_t>> || std::is_same_v<V, std::vector<int64_t>> ||
+                         std::is_same_v<V, stochastic::List<int64_t>>) {
+        return Type::BigIntList;
     } else {
-        return NANOARROW_TYPE_BOOL;
+        static_assert(std::is_same_v<V, std::vector<bool>>);
+        return Type::BoolList;
     }
 }
 
-template <typename T> std::optional<T> value(const ArrowArrayView* column, int64_t row) {
+bool is_list(Type type) { return type == Type::DoubleList || type == Type::BigIntList || type == Type::BoolList; }
+
+/// The Arrow type of the values of a type, or of the elements of a list.
+ArrowType element_type(Type type) {
+    switch (type) {
+        case Type::Double:
+        case Type::DoubleList:
+            return NANOARROW_TYPE_DOUBLE;
+        case Type::BigInt:
+        case Type::BigIntList:
+            return NANOARROW_TYPE_INT64;
+        case Type::Bool:
+        case Type::BoolList:
+            return NANOARROW_TYPE_BOOL;
+    }
+    return NANOARROW_TYPE_NA;
+}
+
+const char* sql_name(Type type) {
+    switch (type) {
+        case Type::Double:
+            return "a DOUBLE";
+        case Type::BigInt:
+            return "a BIGINT";
+        case Type::Bool:
+            return "a BOOLEAN";
+        case Type::DoubleList:
+            return "a DOUBLE[]";
+        case Type::BigIntList:
+            return "a BIGINT[]";
+        case Type::BoolList:
+            return "a BOOLEAN[]";
+    }
+    return "";
+}
+
+/// Makes a field of this type; a list has the field `element`, as in the manifest.
+ArrowErrorCode set_type(ArrowSchema* schema, Type type) {
+    if (!is_list(type)) return ArrowSchemaSetType(schema, element_type(type));
+    NANOARROW_RETURN_NOT_OK(ArrowSchemaSetType(schema, NANOARROW_TYPE_LIST));
+    NANOARROW_RETURN_NOT_OK(ArrowSchemaSetType(schema->children[0], element_type(type)));
+    return ArrowSchemaSetName(schema->children[0], "element");
+}
+
+/// Where an evaluator finds the arguments of its rows, the columns of its batch or the constants of the call (functions
+/// contract, Metadata), and its random numbers.
+struct Rows {
+    static constexpr size_t MAX_ARITY = 4;
+    std::array<const ArrowArrayView*, MAX_ARITY> columns{};
+    std::array<bool, MAX_ARITY> constant{};
+    stochastic::Random random;
+};
+
+template <typename T> std::optional<T> read(const ArrowArrayView* column, int64_t row) {
     if (ArrowArrayViewIsNull(column, row)) return std::nullopt;
     if constexpr (std::is_same_v<T, double>) {
         return ArrowArrayViewGetDoubleUnsafe(column, row);
-    } else {
+    } else if constexpr (std::is_same_v<T, int64_t>) {
         return ArrowArrayViewGetIntUnsafe(column, row);
+    } else {
+        using Element = typename T::value_type::value_type;
+        const int64_t end = ArrowArrayViewListChildOffset(column, row + 1);
+        T list;
+        for (int64_t at = ArrowArrayViewListChildOffset(column, row); at < end; at++) {
+            list.push_back(read<Element>(column->children[0], at));
+        }
+        return list;
     }
 }
 
-/// Where an evaluator finds an argument: a column of its batches, or a constant of the call (functions contract,
-/// Metadata).
-struct Source {
-    bool constant;
-    int64_t index;
+template <typename T> void append(ArrayBuilder::Appender& results, const T& value) {
+    if constexpr (requires { value.begin(); }) {
+        ArrowArray* elements = results.array()->children[0];
+        for (auto element : value) {
+            if constexpr (std::is_same_v<decltype(+element), double>) {
+                results.check(ArrowArrayAppendDouble(elements, element));
+            } else {
+                results.check(ArrowArrayAppendInt(elements, element));
+            }
+        }
+        results.check(ArrowArrayFinishElement(results.array()));
+    } else {
+        results.append(value);
+    }
+}
+
+/// Computes the rows from `begin` to `end` of a batch: NULL for a row with a NULL argument, and the first error fails
+/// the call, as in DuckDB.
+using Kernel = stochastic::Outcome<void> (*)(Rows& rows, int64_t begin, int64_t end, ArrayBuilder::Appender& results);
+
+/// The types of a function of functions.h, and its kernel.
+struct Signature {
+    std::vector<Type> arguments;
+    Type result;
+    Kernel kernel;
 };
+
+template <auto F> struct Function;
+
+template <typename R, typename... A, stochastic::Outcome<R> (*F)(stochastic::Random&, A...)> struct Function<F> {
+    static_assert(sizeof...(A) <= Rows::MAX_ARITY);
+
+    static stochastic::Outcome<void> kernel(Rows& rows, int64_t begin, int64_t end, ArrayBuilder::Appender& results) {
+        for (int64_t row = begin; row < end; row++) {
+            auto result = [&]<size_t... I>(std::index_sequence<I...>) -> std::optional<stochastic::Outcome<R>> {
+                std::tuple<std::optional<std::remove_cvref_t<A>>...> values{
+                    read<std::remove_cvref_t<A>>(rows.columns[I], rows.constant[I] ? 0 : row)...};
+                if (!(std::get<I>(values) && ...)) return std::nullopt;
+                return F(rows.random, *std::get<I>(values)...);
+            }(std::index_sequence_for<A...>{});
+            if (!result) {
+                results.append_null();
+            } else if (!*result) {
+                return stochastic::fail(std::move(result->error()));
+            } else {
+                append(results, **result);
+            }
+        }
+        return {};
+    }
+
+    static Signature signature() { return {{type_of<A>()...}, type_of<R>(), kernel}; }
+};
+
+/// A function by its name.
+struct Entry {
+    std::string_view name;
+    Signature (*signature)();
+};
+
+namespace entries {
+using namespace stochastic;
+
+constexpr Entry ALL[] = {
+#define STOCHASTIC_SCALAR(name, function) {name, Function<&function>::signature},
+#include "registrations.inc"
+#undef STOCHASTIC_SCALAR
+};
+
+}  // namespace entries
+
+std::optional<Signature> find(std::string_view name) {
+    const auto* entry = std::find_if(std::begin(entries::ALL), std::end(entries::ALL),
+                                     [&](const Entry& entry) { return entry.name == name; });
+    if (entry == std::end(entries::ALL)) return std::nullopt;
+    return entry->signature();
+}
 
 /// The rows that an evaluator computes before it asks whether the host wants its thread back.
 constexpr int64_t ROWS_BETWEEN_YIELDS = 1024;
 
-template <auto F> struct Scalar;
-
-/// A function of functions.h: NULL for a row with a NULL argument, and the first error fails the call, as in DuckDB.
-template <typename R, typename... A, stochastic::Outcome<R> (*F)(stochastic::Random&, A...)>
-struct Scalar<F> : ScalarFunction {
-    static constexpr size_t ARITY = sizeof...(A);
-
-    static Future<Description> describe_call(const Metadata&, const HostContext&) {
-        co_return co_await Description::scalar(arrow_type<R>());
+/// Every function of the extension.
+struct Stochastic : ScalarFunction {
+    static Future<Description> describe_call(const Metadata& metadata, const HostContext&) {
+        const std::string name(metadata.name());
+        auto signature = find(name);
+        if (!signature) co_return fail("there is no function " + name);
+        nanoarrow::UniqueSchema schema;
+        ArrowSchemaInit(schema.get());
+        if (ArrowSchemaSetTypeStruct(schema.get(), 1) || set_type(schema->children[0], signature->result) ||
+            ArrowSchemaSetName(schema->children[0], detail::RESULT)) {
+            co_return fail("cannot describe the result of " + name);
+        }
+        co_return co_await Description::from_schema(schema.get());
     }
 
-    static Future<Scalar> prepare_evaluator(const Metadata& metadata, const Buffer&, const HostContext&) {
-        Scalar evaluator;
+    static Future<Stochastic> prepare_evaluator(const Metadata& metadata, const Buffer&, const HostContext&) {
+        Stochastic evaluator;
         evaluator.name_ = metadata.name();
+        auto signature = find(evaluator.name_);
+        if (!signature) co_return fail("there is no function " + evaluator.name_);
+        evaluator.signature_ = std::move(*signature);
+        const size_t arity = evaluator.signature_.arguments.size();
         const auto* arguments = metadata.root()->arguments();
-        if (!arguments || arguments->size() != ARITY) {
-            co_return fail(evaluator.name_ + " takes " + std::to_string(ARITY) + " arguments");
+        if (!arguments || arguments->size() != arity) {
+            co_return fail(evaluator.name_ + " takes " + std::to_string(arity) + " arguments");
         }
         bool constants = false;
-        for (size_t position = 0; position < ARITY; position++) {
+        for (size_t position = 0; position < arity; position++) {
             const auto* argument =
                 arguments->Get(static_cast<flatbuffers::uoffset_t>(position))->data_as_ScalarArgument();
             if (!argument) co_return fail(evaluator.what(position) + " is not a scalar");
@@ -78,6 +236,7 @@ struct Scalar<F> : ScalarFunction {
                 evaluator.sources_[position] = {true, argument->field()};
                 constants = true;
             }
+            evaluator.rows_.constant[position] = evaluator.sources_[position].constant;
         }
         if (constants) {
             const auto* stream = metadata.root()->scalar_arguments();
@@ -86,160 +245,62 @@ struct Scalar<F> : ScalarFunction {
         }
         // Every evaluator draws its own random numbers, seeded from those of the host (WASI random_get)
         std::random_device device;
-        evaluator.random_.seed((static_cast<uint64_t>(device()) << 32) | device());
+        evaluator.rows_.random.seed((static_cast<uint64_t>(device()) << 32) | device());
         co_return evaluator;
     }
 
     Future<Array> evaluate(const Array& batch, Reporter& cx) {
-        std::array<const ArrowArrayView*, ARITY> columns;
-        auto found = [&]<size_t... I>(std::index_sequence<I...>) -> Result<void> {
-            Result<void> ok;
-            ((ok = ok ? column<A>(batch, I, columns[I]) : ok), ...);
-            return ok;
-        }(std::index_sequence_for<A...>{});
-        co_await found;
-        ArrayBuilder results(arrow_type<R>());
-        for (int64_t row = 0; row < batch.length(); row++) {
-            auto result = [&]<size_t... I>(std::index_sequence<I...>) -> std::optional<stochastic::Outcome<R>> {
-                std::tuple<std::optional<A>...> values{value<A>(columns[I], sources_[I].constant ? 0 : row)...};
-                if (!(std::get<I>(values) && ...)) return std::nullopt;
-                return F(random_, *std::get<I>(values)...);
-            }(std::index_sequence_for<A...>{});
-            if (!result) {
-                results.values().append_null();
-            } else if (!*result) {
-                co_return fail(std::move(result->error()));
-            } else {
-                results.values().append(**result);
-            }
-            if (row % ROWS_BETWEEN_YIELDS == ROWS_BETWEEN_YIELDS - 1 && cx.should_yield()) co_await cx.yield_now();
+        for (size_t position = 0; position < signature_.arguments.size(); position++) {
+            co_await column(batch, position);
+        }
+        nanoarrow::UniqueSchema schema;
+        ArrowSchemaInit(schema.get());
+        if (set_type(schema.get(), signature_.result)) co_return fail("cannot make the result of " + name_);
+        ArrayBuilder results(std::move(schema));
+        auto values = results.values();
+        for (int64_t begin = 0; begin < batch.length(); begin += ROWS_BETWEEN_YIELDS) {
+            const int64_t end = std::min(batch.length(), begin + ROWS_BETWEEN_YIELDS);
+            auto computed = signature_.kernel(rows_, begin, end, values);
+            if (!computed) co_return fail(std::move(computed.error()));
+            if (end < batch.length() && cx.should_yield()) co_await cx.yield_now();
         }
         co_return co_await results.finish();
     }
 
    private:
+    /// Where an argument is: a column of the batches, or a constant of the call.
+    struct Source {
+        bool constant;
+        int64_t index;
+    };
+
     std::string what(size_t position) const { return "argument " + std::to_string(position + 1) + " of " + name_; }
 
-    /// The column of the argument at this position, in the type of its parameter, which hosts give.
-    template <typename T> Result<void> column(const Array& batch, size_t position, const ArrowArrayView*& found) const {
+    /// Finds the column of the argument at this position, in the type of its parameter, which hosts give.
+    Result<void> column(const Array& batch, size_t position) {
         const auto [constant, index] = sources_[position];
         const Array& values = constant ? *constants_ : batch;
         if (index >= values.columns()) return fail(what(position) + " is missing");
-        found = values.column(index);
-        if (found->storage_type != arrow_type<T>()) {
-            return fail(what(position) + std::string(" must be ") +
-                        (std::is_same_v<T, double> ? "a DOUBLE" : "a BIGINT"));
-        }
+        const ArrowArrayView* found = values.column(index);
+        const Type type = signature_.arguments[position];
+        const bool matches = is_list(type) ? found->storage_type == NANOARROW_TYPE_LIST &&
+                                                 found->children[0]->storage_type == element_type(type)
+                                           : found->storage_type == element_type(type);
+        if (!matches) return fail(what(position) + " must be " + sql_name(type));
+        rows_.columns[position] = found;
         return {};
     }
 
     std::string name_;
-    std::array<Source, ARITY> sources_;
+    Signature signature_;
+    std::array<Source, Rows::MAX_ARITY> sources_{};
     std::optional<Array> constants_;
-    stochastic::Random random_;
+    Rows rows_;
 };
 
 }  // namespace
 
-using namespace stochastic;
-
-DBDCX_SCALAR("dist_bernoulli_pdf", Scalar<&Functions<Bernoulli>::pdf>)
-DBDCX_SCALAR("dist_bernoulli_cdf", Scalar<&Functions<Bernoulli>::cdf>)
-DBDCX_SCALAR("dist_bernoulli_quantile", Scalar<&Functions<Bernoulli>::quantile>)
-DBDCX_SCALAR("dist_bernoulli_sample", Scalar<&Functions<Bernoulli>::sample>)
-DBDCX_SCALAR("dist_beta_pdf", Scalar<&Functions<Beta>::pdf>)
-DBDCX_SCALAR("dist_beta_cdf", Scalar<&Functions<Beta>::cdf>)
-DBDCX_SCALAR("dist_beta_quantile", Scalar<&Functions<Beta>::quantile>)
-DBDCX_SCALAR("dist_beta_sample", Scalar<&Functions<Beta>::sample>)
-DBDCX_SCALAR("dist_binomial_pdf", Scalar<&Functions<Binomial>::pdf>)
-DBDCX_SCALAR("dist_binomial_cdf", Scalar<&Functions<Binomial>::cdf>)
-DBDCX_SCALAR("dist_binomial_quantile", Scalar<&Functions<Binomial>::quantile>)
-DBDCX_SCALAR("dist_binomial_sample", Scalar<&Functions<Binomial>::sample>)
-DBDCX_SCALAR("dist_cauchy_pdf", Scalar<&Functions<Cauchy>::pdf>)
-DBDCX_SCALAR("dist_cauchy_cdf", Scalar<&Functions<Cauchy>::cdf>)
-DBDCX_SCALAR("dist_cauchy_quantile", Scalar<&Functions<Cauchy>::quantile>)
-DBDCX_SCALAR("dist_cauchy_sample", Scalar<&Functions<Cauchy>::sample>)
-DBDCX_SCALAR("dist_chi_squared_pdf", Scalar<&Functions<ChiSquared>::pdf>)
-DBDCX_SCALAR("dist_chi_squared_cdf", Scalar<&Functions<ChiSquared>::cdf>)
-DBDCX_SCALAR("dist_chi_squared_quantile", Scalar<&Functions<ChiSquared>::quantile>)
-DBDCX_SCALAR("dist_chi_squared_sample", Scalar<&Functions<ChiSquared>::sample>)
-DBDCX_SCALAR("dist_exponential_pdf", Scalar<&Functions<Exponential>::pdf>)
-DBDCX_SCALAR("dist_exponential_cdf", Scalar<&Functions<Exponential>::cdf>)
-DBDCX_SCALAR("dist_exponential_quantile", Scalar<&Functions<Exponential>::quantile>)
-DBDCX_SCALAR("dist_exponential_sample", Scalar<&Functions<Exponential>::sample>)
-DBDCX_SCALAR("dist_extreme_value_pdf", Scalar<&Functions<ExtremeValue>::pdf>)
-DBDCX_SCALAR("dist_extreme_value_cdf", Scalar<&Functions<ExtremeValue>::cdf>)
-DBDCX_SCALAR("dist_extreme_value_quantile", Scalar<&Functions<ExtremeValue>::quantile>)
-DBDCX_SCALAR("dist_extreme_value_sample", Scalar<&Functions<ExtremeValue>::sample>)
-DBDCX_SCALAR("dist_fisher_f_pdf", Scalar<&Functions<FisherF>::pdf>)
-DBDCX_SCALAR("dist_fisher_f_cdf", Scalar<&Functions<FisherF>::cdf>)
-DBDCX_SCALAR("dist_fisher_f_quantile", Scalar<&Functions<FisherF>::quantile>)
-DBDCX_SCALAR("dist_fisher_f_sample", Scalar<&Functions<FisherF>::sample>)
-DBDCX_SCALAR("dist_gamma_pdf", Scalar<&Functions<Gamma>::pdf>)
-DBDCX_SCALAR("dist_gamma_cdf", Scalar<&Functions<Gamma>::cdf>)
-DBDCX_SCALAR("dist_gamma_quantile", Scalar<&Functions<Gamma>::quantile>)
-DBDCX_SCALAR("dist_gamma_sample", Scalar<&Functions<Gamma>::sample>)
-DBDCX_SCALAR("dist_geometric_pdf", Scalar<&Functions<Geometric>::pdf>)
-DBDCX_SCALAR("dist_geometric_cdf", Scalar<&Functions<Geometric>::cdf>)
-DBDCX_SCALAR("dist_geometric_quantile", Scalar<&Functions<Geometric>::quantile>)
-DBDCX_SCALAR("dist_geometric_sample", Scalar<&Functions<Geometric>::sample>)
-DBDCX_SCALAR("dist_hypergeometric_pdf", Scalar<&Functions<Hypergeometric>::pdf>)
-DBDCX_SCALAR("dist_hypergeometric_cdf", Scalar<&Functions<Hypergeometric>::cdf>)
-DBDCX_SCALAR("dist_hypergeometric_quantile", Scalar<&Functions<Hypergeometric>::quantile>)
-DBDCX_SCALAR("dist_hypergeometric_sample", Scalar<&Functions<Hypergeometric>::sample>)
-DBDCX_SCALAR("dist_inverse_gamma_pdf", Scalar<&Functions<InverseGamma>::pdf>)
-DBDCX_SCALAR("dist_inverse_gamma_cdf", Scalar<&Functions<InverseGamma>::cdf>)
-DBDCX_SCALAR("dist_inverse_gamma_quantile", Scalar<&Functions<InverseGamma>::quantile>)
-DBDCX_SCALAR("dist_inverse_gamma_sample", Scalar<&Functions<InverseGamma>::sample>)
-DBDCX_SCALAR("dist_inverse_gaussian_pdf", Scalar<&Functions<InverseGaussian>::pdf>)
-DBDCX_SCALAR("dist_inverse_gaussian_cdf", Scalar<&Functions<InverseGaussian>::cdf>)
-DBDCX_SCALAR("dist_inverse_gaussian_quantile", Scalar<&Functions<InverseGaussian>::quantile>)
-DBDCX_SCALAR("dist_inverse_gaussian_sample", Scalar<&Functions<InverseGaussian>::sample>)
-DBDCX_SCALAR("dist_laplace_pdf", Scalar<&Functions<Laplace>::pdf>)
-DBDCX_SCALAR("dist_laplace_cdf", Scalar<&Functions<Laplace>::cdf>)
-DBDCX_SCALAR("dist_laplace_quantile", Scalar<&Functions<Laplace>::quantile>)
-DBDCX_SCALAR("dist_laplace_sample", Scalar<&Functions<Laplace>::sample>)
-DBDCX_SCALAR("dist_logistic_pdf", Scalar<&Functions<Logistic>::pdf>)
-DBDCX_SCALAR("dist_logistic_cdf", Scalar<&Functions<Logistic>::cdf>)
-DBDCX_SCALAR("dist_logistic_quantile", Scalar<&Functions<Logistic>::quantile>)
-DBDCX_SCALAR("dist_logistic_sample", Scalar<&Functions<Logistic>::sample>)
-DBDCX_SCALAR("dist_lognormal_pdf", Scalar<&Functions<Lognormal>::pdf>)
-DBDCX_SCALAR("dist_lognormal_cdf", Scalar<&Functions<Lognormal>::cdf>)
-DBDCX_SCALAR("dist_lognormal_quantile", Scalar<&Functions<Lognormal>::quantile>)
-DBDCX_SCALAR("dist_lognormal_sample", Scalar<&Functions<Lognormal>::sample>)
-DBDCX_SCALAR("dist_negative_binomial_pdf", Scalar<&Functions<NegativeBinomial>::pdf>)
-DBDCX_SCALAR("dist_negative_binomial_cdf", Scalar<&Functions<NegativeBinomial>::cdf>)
-DBDCX_SCALAR("dist_negative_binomial_quantile", Scalar<&Functions<NegativeBinomial>::quantile>)
-DBDCX_SCALAR("dist_negative_binomial_sample", Scalar<&Functions<NegativeBinomial>::sample>)
-DBDCX_SCALAR("dist_normal_pdf", Scalar<&Functions<Normal>::pdf>)
-DBDCX_SCALAR("dist_normal_cdf", Scalar<&Functions<Normal>::cdf>)
-DBDCX_SCALAR("dist_normal_quantile", Scalar<&Functions<Normal>::quantile>)
-DBDCX_SCALAR("dist_normal_sample", Scalar<&Functions<Normal>::sample>)
-DBDCX_SCALAR("dist_pareto_pdf", Scalar<&Functions<Pareto>::pdf>)
-DBDCX_SCALAR("dist_pareto_cdf", Scalar<&Functions<Pareto>::cdf>)
-DBDCX_SCALAR("dist_pareto_quantile", Scalar<&Functions<Pareto>::quantile>)
-DBDCX_SCALAR("dist_pareto_sample", Scalar<&Functions<Pareto>::sample>)
-DBDCX_SCALAR("dist_poisson_pdf", Scalar<&Functions<Poisson>::pdf>)
-DBDCX_SCALAR("dist_poisson_cdf", Scalar<&Functions<Poisson>::cdf>)
-DBDCX_SCALAR("dist_poisson_quantile", Scalar<&Functions<Poisson>::quantile>)
-DBDCX_SCALAR("dist_poisson_sample", Scalar<&Functions<Poisson>::sample>)
-DBDCX_SCALAR("dist_students_t_pdf", Scalar<&Functions<StudentsT>::pdf>)
-DBDCX_SCALAR("dist_students_t_cdf", Scalar<&Functions<StudentsT>::cdf>)
-DBDCX_SCALAR("dist_students_t_quantile", Scalar<&Functions<StudentsT>::quantile>)
-DBDCX_SCALAR("dist_students_t_sample", Scalar<&Functions<StudentsT>::sample>)
-DBDCX_SCALAR("dist_triangular_pdf", Scalar<&Functions<Triangular>::pdf>)
-DBDCX_SCALAR("dist_triangular_cdf", Scalar<&Functions<Triangular>::cdf>)
-DBDCX_SCALAR("dist_triangular_quantile", Scalar<&Functions<Triangular>::quantile>)
-DBDCX_SCALAR("dist_triangular_sample", Scalar<&Functions<Triangular>::sample>)
-DBDCX_SCALAR("dist_uniform_int_pdf", Scalar<&UniformInt::pdf>)
-DBDCX_SCALAR("dist_uniform_int_cdf", Scalar<&UniformInt::cdf>)
-DBDCX_SCALAR("dist_uniform_int_quantile", Scalar<&UniformInt::quantile>)
-DBDCX_SCALAR("dist_uniform_int_sample", Scalar<&UniformInt::sample>)
-DBDCX_SCALAR("dist_uniform_real_pdf", Scalar<&Functions<UniformReal>::pdf>)
-DBDCX_SCALAR("dist_uniform_real_cdf", Scalar<&Functions<UniformReal>::cdf>)
-DBDCX_SCALAR("dist_uniform_real_quantile", Scalar<&Functions<UniformReal>::quantile>)
-DBDCX_SCALAR("dist_uniform_real_sample", Scalar<&Functions<UniformReal>::sample>)
-DBDCX_SCALAR("dist_weibull_pdf", Scalar<&Functions<Weibull>::pdf>)
-DBDCX_SCALAR("dist_weibull_cdf", Scalar<&Functions<Weibull>::cdf>)
-DBDCX_SCALAR("dist_weibull_quantile", Scalar<&Functions<Weibull>::quantile>)
-DBDCX_SCALAR("dist_weibull_sample", Scalar<&Functions<Weibull>::sample>)
+// The registrations, one per line of registrations.inc, which misc/generate.py writes with dbdcx.yaml
+#define STOCHASTIC_SCALAR(name, function) DBDCX_SCALAR(name, Stochastic)
+#include "registrations.inc"
+#undef STOCHASTIC_SCALAR

@@ -38,10 +38,13 @@ cc_library(
     deps = ["@boost.math"],
 )
 
-# The extension: stochastic.wasm
+# The extension: stochastic.wasm. misc/generate.py writes the registrations with dbdcx.yaml
 dbdcx_cc(
     name = "stochastic",
-    srcs = ["src/extension.cc"],
+    srcs = [
+        "src/extension.cc",
+        "src/registrations.inc",
+    ],
     # Optimized in every compilation mode: Boost.Math is slow without
     copts = WARNINGS + ["-O2"],
     deps = [":distributions"],
@@ -64,11 +67,13 @@ rust_test(
     name = "driver_test",
     srcs = ["tests/driver.rs"],
     data = [
+        "dbdcx.yaml",
         "tests/reference.tsv",
         "tests/upstream.tsv",
         ":stochastic",
     ],
     env = {
+        "MANIFEST_YAML": "$(rootpath dbdcx.yaml)",
         "REFERENCE_TSV": "$(rootpath tests/reference.tsv)",
         "STOCHASTIC_WASM": "$(rootpath :stochastic)",
         "UPSTREAM_TSV": "$(rootpath tests/upstream.tsv)",
