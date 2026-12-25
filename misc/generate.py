@@ -379,9 +379,9 @@ def manifest(functions):
         wrap(DESCRIPTION, "  "),
         "version: 0.0.1",
         "logo:",
-        "  light_theme: logo.svg",
-        "  dark_theme: logo-dark.svg",
-        "  monochrome: logo-monochrome.svg",
+        "  light_theme: logo/light.svg",
+        "  dark_theme: logo/dark.svg",
+        "  monochrome: logo/monochrome.svg",
         "",
         "functions:",
     ]
