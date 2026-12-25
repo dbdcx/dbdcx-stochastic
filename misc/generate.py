@@ -377,7 +377,7 @@ def manifest(functions):
         "title: Stochastic",
         "description: >",
         wrap(DESCRIPTION, "  "),
-        "version: 0.0.1",
+        "version: 0.0.2",
         "logo:",
         "  light_theme: logo/light.svg",
         "  dark_theme: logo/dark.svg",
