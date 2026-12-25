@@ -179,6 +179,7 @@ bazel test //...
 | `driver_test` | The compiled extension on `dbdcx-driver`: DuckDB's cases and the references above, that every function has a tested value, NULLs, constant and column arguments, lists, and the moments of samples |
 | `unit_test` | The distributions natively, without exceptions: the errors of Boost, the checks of parameters, discrete quantiles, undefined properties, the kurtosis, lists |
 | `browser_test_chromium`, `_firefox`, `_webkit` | The extension in browsers: functions of several distributions against the references, BIGINT and BOOLEAN results, lists as arguments and results, errors, and arguments of other types, which the host rejects |
+| `hyper_test_chromium` | SQL on the extension in Hyper, with the hyperdb-wasm of the SDK |
 | `clang_format_test`, `rustfmt_test`, `clippy_test` | Lint |
 
 `misc/generate.py` writes `dbdcx.yaml` and `src/registrations.inc` from its table of distributions: change the table
