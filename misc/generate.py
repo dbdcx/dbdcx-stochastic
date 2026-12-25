@@ -381,6 +381,7 @@ def manifest(functions):
         "logo:",
         "  light_theme: logo.svg",
         "  dark_theme: logo-dark.svg",
+        "  monochrome: logo-monochrome.svg",
         "",
         "functions:",
     ]
