@@ -1,0 +1,26 @@
+# To 12 digits
+query I
+SELECT 1e12 * dist_normal_cdf(0, 1, x)
+FROM (VALUES (1, 0::double precision), (2, 2), (3, NULL)) AS t(i, x)
+ORDER BY i
+----
+500000000000
+977249868052
+NULL
+
+# The rolls of a die
+query tsv NNN
+SELECT count(*), min(x), max(x)
+FROM (SELECT dist_uniform_int_sample(1, 6) AS x FROM generate_series(1, 10000)) AS t
+----
+10000	1	6
+
+# Lists as arguments and results
+query I
+SELECT 1e12 * (dist_dirichlet_mean(ARRAY[2, 3, 5]::double precision[]))[2]
+----
+300000000000
+
+# The standard deviation must be positive
+statement error 22000 user
+SELECT dist_normal_pdf(0, x, 0) FROM (VALUES (-1::double precision)) AS t(x)
