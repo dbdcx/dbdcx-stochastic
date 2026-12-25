@@ -198,7 +198,7 @@ std::optional<Signature> find(std::string_view name) {
 constexpr int64_t ROWS_BETWEEN_YIELDS = 1024;
 
 /// Every function of the extension.
-struct Stochastic : ScalarFunction {
+struct Stochastic {
     static Future<Description> describe_call(const Metadata& metadata, const HostContext&) {
         const std::string name(metadata.name());
         auto signature = find(name);
@@ -212,7 +212,12 @@ struct Stochastic : ScalarFunction {
         co_return co_await Description::from_schema(schema.get());
     }
 
-    static Future<Stochastic> prepare_evaluator(const Metadata& metadata, const Buffer&, const HostContext&) {
+    static Future<void> run(const Metadata& metadata, ScalarRunContext& cx) {
+        co_await cx.yield_work(ScalarWork::from_worker<run_batches>().constant_state(metadata.bytes()));
+    }
+
+    static Future<Buffer> run_batches(const Buffer& state, ScalarWorker& worker) {
+        auto metadata = co_await Metadata::parse(state);
         Stochastic evaluator;
         evaluator.name_ = metadata.name();
         auto signature = find(evaluator.name_);
@@ -246,7 +251,8 @@ struct Stochastic : ScalarFunction {
         // Every evaluator draws its own random numbers, seeded from those of the host (WASI random_get)
         std::random_device device;
         evaluator.rows_.random.seed((static_cast<uint64_t>(device()) << 32) | device());
-        co_return evaluator;
+        co_await worker.map_batches([&](const Array& batch, Reporter& cx) { return evaluator.evaluate(batch, cx); });
+        co_return Buffer();
     }
 
     Future<Array> evaluate(const Array& batch, Reporter& cx) {
