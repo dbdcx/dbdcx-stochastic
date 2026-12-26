@@ -5,7 +5,7 @@ description: >
   Probability distributions, as the stochastic extension of DuckDB has them: the density, the cumulative and quantile
   functions, the hazard, the moments and random samples of 36 distributions, e.g. dist_normal_cdf(mean, stddev, x). The
   functions have DuckDB's names and arguments, and compute with Boost.Math like it.
-version: 0.0.4
+version: 0.0.5
 logo:
   light_theme: logo/light.svg
   dark_theme: logo/dark.svg
