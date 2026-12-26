@@ -88,6 +88,64 @@ def array(element):
     return {"name": "array", "element": element}
 
 
+# What the parameters of the distributions are, by name, or by distribution and name where that differs. The limits are
+# those that src/distributions.h and src/functions.h check.
+PARAMETERS = {
+    "alpha": "The first shape, above 0.",
+    "beta": "The second shape, above 0.",
+    "d1": "The degrees of freedom of the numerator, above 0.",
+    "d2": "The degrees of freedom of the denominator, above 0.",
+    "degrees_of_freedom": "The degrees of freedom, above 0.",
+    "location": "The location, which moves the distribution along x.",
+    "max": "The upper end, above min.",
+    "mean": "The mean.",
+    "min": "The lower end.",
+    "noncentrality": "The noncentrality, from 0 to 1e8. 0 is the central distribution.",
+    "prob": "The probability of success, from 0 to 1.",
+    "rate": "The rate, above 0.",
+    "sample_size": "The size of the sample, above 0.",
+    "scale": "The scale, above 0.",
+    "shape": "The shape, above 0.",
+    "stddev": "The standard deviation, above 0.",
+    "trials": "The number of trials, above 0.",
+    ("cauchy", "location"): "The location, the median.",
+    ("dirichlet", "alpha"): "The concentration of each component, at least two values above 0.",
+    ("extreme_value", "location"): "The location, the mode.",
+    ("geometric", "prob"): "The probability of success, above 0 and up to 1.",
+    ("hypergeometric", "draws"): "How many are drawn, from 0 to population.",
+    ("hypergeometric", "population"): "The size of the population, from 1 to 4294967295.",
+    ("hypergeometric", "successes"): "How many of the population are successes, from 0 to population.",
+    ("laplace", "location"): "The location, the mean.",
+    ("logistic", "location"): "The location, the mean.",
+    ("inverse_gaussian", "mean"): "The mean, above 0.",
+    ("lognormal", "mean"): "The mean of the logarithm.",
+    ("lognormal", "stddev"): "The standard deviation of the logarithm, above 0.",
+    ("multinomial", "probs"): "The probability of each outcome, which sum to 1.",
+    ("multinomial", "trials"): "The number of draws, at least 0.",
+    ("negative_binomial", "prob"): "The probability of success, above 0 and up to 1.",
+    ("negative_binomial", "successes"): "The number of successes to reach, above 0.",
+    ("non_central_t", "noncentrality"): "The noncentrality, from -1000 to 1000. 0 is the central distribution.",
+    ("pareto", "scale"): "The scale, the smallest value, above 0.",
+    ("poisson", "rate"): "The mean number of events, above 0.",
+    ("skew_normal", "shape"): "The shape: above 0 skews to the right, below 0 to the left, and 0 is the normal "
+    "distribution.",
+    ("triangular", "lower"): "The lower end.",
+    ("triangular", "mode"): "The most likely value, from lower to upper.",
+    ("triangular", "upper"): "The upper end, above lower.",
+    ("uniform_int", "max"): "The largest value, an integer, at least min.",
+    ("uniform_int", "min"): "The smallest value, an integer.",
+}
+
+# What the other parameters are: the point, the probability of a quantile and the length of a list
+ARGUMENTS = {
+    "n": "The number of values, from 0 to 10000000.",
+    "p": "The probability, from 0 to 1.",
+    "x": "The value.",
+    ("dirichlet", "x"): "A value for each component, from 0 to 1, which sum to 1.",
+    ("multinomial", "x"): "The count of each outcome.",
+}
+
+
 NULL_IF_UNDEFINED = "NULL where it is undefined for the parameters"
 
 
@@ -359,6 +417,21 @@ examples:
 """
 
 
+def parameter_description(function, parameter):
+    """What a parameter of a function is, from the distribution in the name of the function."""
+    texts = PARAMETERS | ARGUMENTS
+    distributions = [key[0] for key in texts if isinstance(key, tuple) and key[1] == parameter]
+    for distribution in distributions:
+        if function.startswith(f"dist_{distribution}_"):
+            return texts[distribution, parameter]
+    return texts[parameter]
+
+
+def yaml_text(text):
+    """A text of one line, in quotes where it would not be a plain scalar of YAML."""
+    return f'"{text}"' if ": " in text else text
+
+
 def yaml_type(t):
     if isinstance(t, str):
         return t
@@ -395,7 +468,10 @@ def manifest(functions):
             "    parameters:",
         ]
         for parameter, t in parameters:
-            lines += [f"      - name: {parameter}", f"        type: {yaml_type(t)}"]
+            lines += [
+                f"      - name: {parameter}", f"        type: {yaml_type(t)}",
+                f"        description: {yaml_text(parameter_description(name, parameter))}"
+            ]
         lines += [f"    returns: {yaml_type(result)}", ""]
     return "\n".join(lines) + "\n" + EXAMPLES
 
